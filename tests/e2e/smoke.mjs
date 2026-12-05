@@ -73,13 +73,15 @@ async function decodePngInPage(page, buffer) {
 
 async function run() {
   const outDir = path.join(ROOT, `.e2e-${process.pid}`);
+  // Resolve the browser before building/serving so a missing Chromium fails fast
+  // without leaving a listening server (and a hung process) behind.
+  const { executablePath, env } = resolveChromium();
   await buildSite({ prod: true, outDir, quiet: true });
 
   const server = createStaticServer(outDir, { basePath: BASE });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
   const appUrl = `${origin}${BASE}/`;
-  const { executablePath, env } = resolveChromium();
 
   const browser = await chromium.launch({
     executablePath,

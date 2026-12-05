@@ -1,0 +1,22 @@
+{
+  "note": "فقط هویت‌هایی که در داده‌های واقعی GitHub/Repository شواهد دارند. هیچ عضو یا نامی حدس زده نشده است. اگر هویت مشخص نیست، «نامشخص» ثبت می‌شود.",
+  "members": [
+    {
+      "id": "mrosram",
+      "name": "Arman (MrOsram)",
+      "type": "human",
+      "github": "MrOsram",
+      "evidence": "مالک Repository (gh repo view: owner MrOsram)؛ نویسندهٔ PRهای ۱ تا ۴؛ Merge کنندهٔ PRهای ۱ تا ۴ (mergedBy در gh pr view)؛ نویسندهٔ کامیت‌ها (Co-authored-by).",
+      "roles": ["نویسنده PR", "Merge کننده", "مالک Repository", "Co-author کامیت‌ها"]
+    },
+    {
+      "id": "arena-agent",
+      "name": "arena-agent",
+      "type": "agent",
+      "github": "arena-agent",
+      "evidence": "Co-author کامیت‌های PRهای ۱ تا ۴ (فیلد authors در gh pr view برای هر کامیت). هیچ PRای را به‌تنهایی نویسندگی یا Merge نکرده است.",
+      "roles": ["Co-author کامیت‌ها (اجرا)"]
+    }
+  ],
+  "unknownNote": "در داده‌های در دسترس (۴ PR، کامیت‌ها، README) هیچ هویت دیگری شواهد ندارد. نویسندهٔ پرامپت‌های این نشست‌ها از روی چت قابل اثبات نیست و «نامشخص» ثبت شده است — حدس زده نشده که کاربر همان مالک Repository است."
+}

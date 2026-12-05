@@ -1,0 +1,84 @@
+{
+  "note": "امتیازهای عملکرد تیم بر اساس شواهد واقعی (PRهای ۱ تا ۴، docs/PERFORMANCE.md، چک‌های CI). تعداد PR/کامیت به‌تنهایی معیار نیست. سطح اطمینان برای هر عضو اعلام شده است؛ با دادهٔ کم، امتیازها تقریبی‌اند و برای تنبیه نیستند.",
+  "members": [
+    {
+      "id": "mrosram",
+      "name": "Arman (MrOsram)",
+      "type": "human",
+      "github": "MrOsram",
+      "confidence": "medium",
+      "confidenceNote": "نمونه کوچک (۴ PR) و هیچ Review ثبت‌شده‌ای وجود ندارد؛ امتیازها بر اساس شواهد موجود تقریبی‌اند.",
+      "stats": { "approvedPRs": 0, "mergedPRs": 4 },
+      "scores": {
+        "technicalQuality": 85,
+        "problemSolving": 90,
+        "projectImpact": 90,
+        "codeQuality": 85,
+        "creativity": 80,
+        "testQuality": 80,
+        "teamwork": 60,
+        "responsibility": 90,
+        "documentation": 85
+      },
+      "evidence": {
+        "technicalQuality": "PR #1 (ماژولارسازی esbuild) و PR #4 (پایپ‌لاین AVIF/WebP تطبیق‌یافته با DPR) از نظر فنی قوی‌اند؛ هر دو چک verify-and-build سبز.",
+        "problemSolving": "حل کندی مونولیت (Lighthouse ۴۱→۹۶)، oversized تصاویر (۹۹→۰ مورد) و مشکلات CI/Pages در PRهای ۲ و ۳.",
+        "projectImpact": "کاهش ۸۶٪ حجم انتقال اولیه (PR #1) و ۶۱٪ بایت تصاویر (PR #4) با اندازه‌گیری مستند در docs/PERFORMANCE.md و docs/benchmarks/.",
+        "codeQuality": "lint سبز، ۱۲ تست واحد سبز، بودجهٔ HTML (۲۰KB) و ممنوعیت srcdoc/base64 در CI کنترل می‌شود.",
+        "creativity": "معماری ماژولار با code-splitting و طراحی آپدیت اتمیک PWA (PR #4) راهکارهای نو هستند؛ سهم دقیق با Agent مشترک است (اطمینان کمتر).",
+        "testQuality": "افزودن تست‌های واحد و e2e در PR #4 (image-pipeline، auto-update) و رفع باگ‌های normalize/QR/favicon.",
+        "teamwork": "هیچ Review/Approval ثبت‌شده‌ای در GitHub نیست؛ همکاری فقط از Co-authorship دیده می‌شود. امتیاز پایین بازتاب «نبود شاهد» است نه عملکرد منفی (اطمینان پایین).",
+        "responsibility": "نویسنده و Merge کنندهٔ هر ۴ PR؛ مالک Repository. شواهد مستقیم از gh.",
+        "documentation": "docs/PERFORMANCE.md و شرح‌های مفصل PRها (به‌ویژه PR #4) مستندسازی قوی است."
+      },
+      "strengths": [
+        "بهترین کار: PR #1 — استخراج ماژولار با کاهش ۸۶٪ حجم اولیه و Lighthouse ۹۶.",
+        "مهم‌ترین مشکل حل‌شده: کندی ریشه‌ای مونولیت تک‌فایلی (۳.۴۷ مگابایت).",
+        "بیشترین تأثیر مثبت: ترکیب PR #1 و PR #4 (حجم اولیه −۸۶٪ و بایت تصاویر −۶۱٪)."
+      ],
+      "improvements": [
+        "ثبت Review/Approval در GitHub تا «تأیید» از «Merge» قابل تفکیک شود (در حال حاضر هر ۴ PR بدون Approval ثبت‌شده Merge شده‌اند).",
+        "ثبت رکورد پرامپت برای مأموریت‌ها تا امتیاز کیفیت پرامپت قابل محاسبه شود."
+      ]
+    },
+    {
+      "id": "arena-agent",
+      "name": "arena-agent",
+      "type": "agent",
+      "github": "arena-agent",
+      "confidence": "medium-low",
+      "confidenceNote": "فقط Co-authorship کامیت‌ها شواهد است؛ تفکیک سهم از MrOsram از روی دادهٔ موجود ممکن نیست.",
+      "stats": { "approvedPRs": 0, "mergedPRs": 0 },
+      "scores": {
+        "technicalQuality": 80,
+        "problemSolving": 85,
+        "projectImpact": 85,
+        "codeQuality": 80,
+        "creativity": 75,
+        "testQuality": 80,
+        "teamwork": 70,
+        "responsibility": 75,
+        "documentation": 80
+      },
+      "evidence": {
+        "technicalQuality": "Co-author کامیت‌های هر ۴ PR (شواهد authors در gh)؛ کیفیت نهایی با چک‌های سبز تأیید شده است.",
+        "problemSolving": "در اجرای اصلاحات PRهای ۱ تا ۴ مشارکت داشته است؛ تفکیک سهم از روی دادهٔ موجود ممکن نیست.",
+        "projectImpact": "همان PRهای ۱ تا ۴ با تأثیر مستند (PERFORMANCE.md)؛ سهم دقیق قابل تفکیک نیست.",
+        "codeQuality": "کد تحویلی lint و تست‌ها را سبز نگه داشته است (شواهد CI).",
+        "creativity": "در طراحی‌های PR #1 و PR #4 مشارکت داشته؛ شواهد تفکیکی برای خلاقیت فردی وجود ندارد (اطمینان پایین).",
+        "testQuality": "تست‌های image-pipeline و auto-update در PR #4 با Co-authorship ثبت شده‌اند.",
+        "teamwork": "Co-authorship در هر ۴ PR نشان‌دهندهٔ همکاری مستمر است؛ هیچ Review ثبت‌شده‌ای وجود ندارد.",
+        "responsibility": "اجرا را انجام داده ولی نویسندگی PR و Merge با انسان بوده است؛ مسئولیت نهایی مشترک است.",
+        "documentation": "شرح PR #4 و docs/PERFORMANCE.md با Co-authorship ثبت شده‌اند."
+      },
+      "strengths": [
+        "مشارکت اجرایی مستمر در هر ۴ PR (Co-author همهٔ کامیت‌ها).",
+        "تحویل کد با چک‌های سبز و مستندات اندازه‌گیری‌شده."
+      ],
+      "improvements": [
+        "ثبت تفکیک سهم در کامیت‌ها (مثلاً Co-authored-by با شرح نقش) تا ارزیابی دقیق‌تر شود.",
+        "مشارکت در Review (ثبت‌شده در GitHub) برای تقویت شواهد همکاری."
+      ]
+    }
+  ]
+}

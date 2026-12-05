@@ -122,6 +122,9 @@ function createSwitchableServer(state) {
 }
 
 async function run() {
+  // Fail fast on a missing browser before any build or listening server starts,
+  // so the process cannot hang with an open server handle.
+  const { executablePath, env } = resolveChromium();
   const workRoot = path.join(ROOT, `.e2e-update-${process.pid}`);
   const baseDist = path.join(workRoot, "base");
   await buildSite({ prod: true, outDir: baseDist, quiet: true });
@@ -141,7 +144,6 @@ async function run() {
   const server = createSwitchableServer(state);
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const appUrl = `http://127.0.0.1:${server.address().port}${BASE}/`;
-  const { executablePath, env } = resolveChromium();
   const browser = await chromium.launch({
     executablePath, env, headless: true,
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
