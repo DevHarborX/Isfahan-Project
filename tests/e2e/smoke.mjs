@@ -101,7 +101,10 @@ async function run() {
   const watch = (p, label) => {
     p.on("pageerror", (err) => errors.push(`${label} pageerror: ${err.message}`));
     p.on("console", (msg) => {
-      if (msg.type() === "error") errors.push(`${label} console.error: ${msg.text()}`);
+      if (msg.type() === "error") {
+        const loc = msg.location()?.url;
+        errors.push(`${label} console.error: ${msg.text()}${loc ? ` (${loc})` : ""}`);
+      }
     });
     p.on("response", (res) => {
       if (res.status() >= 400 && res.url().startsWith(origin)) badResponses.push(`${res.status()} ${res.url()}`);
