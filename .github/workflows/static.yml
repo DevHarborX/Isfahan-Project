@@ -63,8 +63,22 @@ jobs:
 
       - name: Browser E2E (smoke + atomic silent auto-update)
         run: |
-          CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser)" \
-            npm run test:e2e
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          echo "Using browser: ${CHROMIUM_PATH}"
+          for suite in smoke auto-update; do
+            if ! node "tests/e2e/${suite}.mjs" > "/tmp/e2e-${suite}.log" 2>&1; then
+              cat "/tmp/e2e-${suite}.log"
+              {
+                echo "### E2E ${suite} failed"
+                echo '```'
+                tail -n 30 "/tmp/e2e-${suite}.log"
+                echo '```'
+              } >> "$GITHUB_STEP_SUMMARY"
+              printf '::error title=E2E %s failed::%s\n' "$suite" "$(tail -n 12 "/tmp/e2e-${suite}.log" | sed -e 's/%/%25/g' -e 's/\r/%0D/g' -e ':a;N;$!ba;s/\n/%0A/g' | cut -c1-3500)"
+              exit 1
+            fi
+            cat "/tmp/e2e-${suite}.log"
+          done
 
       - name: Upload verified build artifact
         uses: actions/upload-artifact@v4
