@@ -2,6 +2,22 @@
 
 استخراج زنده از GitHub. خالی بودن یعنی «هیچ Review ثبت‌شده‌ای در GitHub نیست»، نه اینکه بررسی انجام نشده باشد.
 
+## PR #9 — chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs
+
+- نویسنده: MrOsram | وضعیت: OPEN | دسته: در انتظار بررسی
+- بررسی‌کنندگان ثبت‌شده: هیچ‌کدام (ثبت نشده)
+- تأییدهای ثبت‌شده (APPROVED): 0
+- reviewDecision: 
+- Merge توسط: —
+
+## PR #8 — chore(aipc): post-merge bookkeeping — record PR #7 merger + sync snapshot
+
+- نویسنده: MrOsram | وضعیت: MERGED | دسته: Merge شده بدون Approval ثبت‌شده
+- بررسی‌کنندگان ثبت‌شده: هیچ‌کدام (ثبت نشده)
+- تأییدهای ثبت‌شده (APPROVED): 0
+- reviewDecision: 
+- Merge توسط: MrOsram
+
 ## PR #7 — chore(aipc): post-merge bookkeeping — record PR #6 merger + sync snapshot
 
 - نویسنده: MrOsram | وضعیت: MERGED | دسته: Merge شده بدون Approval ثبت‌شده
