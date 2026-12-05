@@ -1,9 +1,10 @@
 # تاریخچهٔ مشارکت (Contribution History)
 
-آخرین همگام‌سازی: `2026-12-05T12:10:53.939Z` — منبع: نویسندگان کامیت‌های هر PR از GitHub.
+آخرین همگام‌سازی: `2026-12-05T12:19:40.307Z` — منبع: نویسندگان کامیت‌های هر PR از GitHub.
 
 ## MrOsram
 
+- PR #7 (OPEN): chore(aipc): post-merge bookkeeping — record PR #6 merger + sync snapshot
 - PR #6 (MERGED): fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5
 - PR #5 (MERGED): feat(aipc): Agent Intelligence & Performance Core — زیرسیستم دائمی هوش و عملکرد Agent
 - PR #4 (MERGED): perf(images,pwa): بهینه‌سازی ریشه‌ای تصاویر (−۶۱٪ حجم، صفر oversized) و آپدیت بی‌صدای اتمیک PWA
@@ -13,6 +14,7 @@
 
 ## arena-agent
 
+- PR #7 (OPEN): chore(aipc): post-merge bookkeeping — record PR #6 merger + sync snapshot
 - PR #6 (MERGED): fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5
 - PR #5 (MERGED): feat(aipc): Agent Intelligence & Performance Core — زیرسیستم دائمی هوش و عملکرد Agent
 - PR #4 (MERGED): perf(images,pwa): بهینه‌سازی ریشه‌ای تصاویر (−۶۱٪ حجم، صفر oversized) و آپدیت بی‌صدای اتمیک PWA
