@@ -1,6 +1,6 @@
 # Team Report — گزارش عملکرد تیم
 
-> تولیدشده با `report.mjs --team` از `data/scores.json` و snapshot PRها (2026-12-05T11:59:02.671Z).
+> تولیدشده با `report.mjs --team` از `data/scores.json` و snapshot PRها (2026-12-05T12:15:27.872Z).
 
 ## جدول اصلی عملکرد اعضا
 

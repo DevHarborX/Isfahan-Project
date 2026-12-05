@@ -1,6 +1,6 @@
 # تحلیل Pull Requestها (تولیدشده خودکار — دست‌نخورده ویرایش نکنید)
 
-- آخرین همگام‌سازی: `2026-12-05T11:58:18.644Z`
+- آخرین همگام‌سازی: `2026-12-05T12:10:53.939Z`
 - منبع: GitHub API از طریق `gh` CLI (دادهٔ زنده، نه حدس).
 - توجه: «تأیید» (Approval)، «Merge» و «کیفیت واقعی کد» سه مفهوم جدا هستند و در دسته‌بندی با هم قاطی نشده‌اند.
 
@@ -8,7 +8,7 @@
 
 | # | عنوان | نویسنده | وضعیت | دسته | تأییدها | Merge توسط | ایجاد | Merge | فایل‌ها | +/− |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [#6](https://github.com/MrOsram/Isfahan-Project/pull/6) | fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5 | MrOsram | OPEN | در انتظار بررسی | 0 | — | 2026-12-05T11:58:02Z | — | 14 | +84/−35 |
+| [#6](https://github.com/MrOsram/Isfahan-Project/pull/6) | fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5 | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T11:58:02Z | 2026-12-05T12:06:13Z | 15 | +229/−36 |
 | [#5](https://github.com/MrOsram/Isfahan-Project/pull/5) | feat(aipc): Agent Intelligence & Performance Core — زیرسیستم دائمی هوش و عملکرد Agent | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T08:31:59Z | 2026-12-05T10:13:07Z | 59 | +2911/−2 |
 | [#4](https://github.com/MrOsram/Isfahan-Project/pull/4) | perf(images,pwa): بهینه‌سازی ریشه‌ای تصاویر (−۶۱٪ حجم، صفر oversized) و آپدیت بی‌صدای اتمیک PWA | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T07:29:48Z | 2026-12-05T08:00:04Z | 27 | +4501/−130 |
 | [#3](https://github.com/MrOsram/Isfahan-Project/pull/3) | ci: فعال‌سازی خودکار GitHub Pages در اولین انتشار | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T05:36:04Z | 2026-12-05T05:36:07Z | 1 | +2/−0 |
@@ -25,8 +25,9 @@
 
 موردی نیست.
 
-### Merge شده بدون Approval ثبت‌شده (5)
+### Merge شده بدون Approval ثبت‌شده (6)
 
+- [#6](https://github.com/MrOsram/Isfahan-Project/pull/6) — fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5 (MrOsram)
 - [#5](https://github.com/MrOsram/Isfahan-Project/pull/5) — feat(aipc): Agent Intelligence & Performance Core — زیرسیستم دائمی هوش و عملکرد Agent (MrOsram)
 - [#4](https://github.com/MrOsram/Isfahan-Project/pull/4) — perf(images,pwa): بهینه‌سازی ریشه‌ای تصاویر (−۶۱٪ حجم، صفر oversized) و آپدیت بی‌صدای اتمیک PWA (MrOsram)
 - [#3](https://github.com/MrOsram/Isfahan-Project/pull/3) — ci: فعال‌سازی خودکار GitHub Pages در اولین انتشار (MrOsram)
@@ -41,9 +42,9 @@
 
 موردی نیست.
 
-### در انتظار بررسی (1)
+### در انتظار بررسی (0)
 
-- [#6](https://github.com/MrOsram/Isfahan-Project/pull/6) — fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5 (MrOsram)
+موردی نیست.
 
 ### دارای درخواست تغییرات (0)
 
