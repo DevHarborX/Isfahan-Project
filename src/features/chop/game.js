@@ -1,4 +1,9 @@
 import "./styles.css";
+import { avifReady, hydrateStaticImages } from "../../shared/image.js";
+import { initAutoUpdate, registerUpdateGuard } from "../../shared/updater.js";
+
+// Resolve AVIF support in memory, then set srcset/sizes before src (no preload-scanner double fetch).
+avifReady.then(() => hydrateStaticImages(document));
 
 'use strict';
 /* Game engine */
@@ -463,5 +468,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (state?.playing) finish('بازی متوقف شد') }
   else applyDayNight();
 });
+// Inside the app iframe, defer reload to the parent (parent waits until .chop-ov closes).
+registerUpdateGuard('chop-playing', () => window.parent !== window || !!state?.playing || !!ending || !!document.querySelector('dialog[open]'));
+initAutoUpdate({ page: 'chop' });
 document.getElementById('splash')?.remove();
 reset();

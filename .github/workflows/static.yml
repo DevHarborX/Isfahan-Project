@@ -27,6 +27,14 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Restore image pipeline cache
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: img-pipeline-v1-${{ runner.os }}-${{ hashFiles('package-lock.json', 'scripts/optimize-images.mjs', 'assets/**') }}
+          restore-keys: |
+            img-pipeline-v1-${{ runner.os }}-
+
       - name: Install dependencies
         run: npm ci
 
@@ -47,17 +55,31 @@ jobs:
             if (html.includes("srcdoc=") || /base64,[A-Za-z0-9+/=]{5000,}/.test(html)) {
               throw new Error("Monolithic inline payload detected in dist/index.html");
             }
-            for (const page of ["dist/index.html", "dist/chop.html", "dist/admin-panel.html", "dist/.nojekyll"]) {
+            for (const page of ["dist/index.html", "dist/chop.html", "dist/admin-panel.html", "dist/sw.js", "dist/version.json", "dist/.nojekyll"]) {
               if (!fs.existsSync(page)) throw new Error(`Missing build output: ${page}`);
             }
             console.log("Payload budget OK:", Buffer.byteLength(html), "bytes");
           '
+
+      - name: Browser E2E (smoke + atomic silent auto-update)
+        run: |
+          CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser)" \
+            npm run test:e2e
+
+      - name: Upload verified build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-dist-${{ github.event.pull_request.head.sha || github.sha }}
+          path: dist
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
     needs: verify-and-build
     permissions:
       contents: read
+      pull-requests: read
       pages: write
       id-token: write
     environment:
@@ -66,18 +88,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
+        if: github.event_name == 'push'
         uses: actions/checkout@v6
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Build production site
+      - name: Ensure push comes from a merged pull request
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.sha }}
         run: |
-          npm ci
-          npm run build
+          PR_NUM="$(git show -s --format=%s "${HEAD_SHA}" | sed -nE 's/^Merge pull request #([0-9]+) from .*/\1/p')"
+          if [ -n "${PR_NUM}" ]; then
+            MERGED_AT="$(gh api "repos/${{ github.repository }}/pulls/${PR_NUM}" --jq '.merged_at // empty')"
+            [ -n "${MERGED_AT}" ] && MERGED_COUNT=1 || MERGED_COUNT=0
+          else
+            MERGED_COUNT="$(gh api "repos/${{ github.repository }}/commits/${HEAD_SHA}/pulls" \
+              --jq '[.[] | select(.merged_at != null)] | length')"
+          fi
+          if [ "${MERGED_COUNT:-0}" -lt 1 ]; then
+            echo "::error::Direct push to main is not deployed automatically. Merge a pull request (or use workflow_dispatch)."
+            exit 1
+          fi
+          echo "Verified: ${HEAD_SHA} belongs to a merged pull request."
+
+      - name: Download verified build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: verified-dist-${{ github.sha }}
+          path: dist
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
