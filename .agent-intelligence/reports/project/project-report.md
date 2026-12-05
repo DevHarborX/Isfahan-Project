@@ -1,14 +1,15 @@
 # Project Report — وضعیت پروژه و AIPC
 
-> تولیدشده با `report.mjs --project` · AIPC v1.0.0 · 2026-12-05T08:30:21.833Z
+> تولیدشده با `report.mjs --project` · AIPC v1.0.0 · 2026-12-05T08:32:22.187Z
 
 ## وضعیت PRها (از دادهٔ واقعی GitHub)
 
 | دسته | تعداد |
 |---|---|
+| pending-review | 1 |
 | merged-no-approval | 4 |
 
-مجموع PRها: 4 — آخرین به‌روزرسانی snapshot: —
+مجموع PRها: 5 — آخرین به‌روزرسانی snapshot: —
 
 ## مأموریت‌ها
 
