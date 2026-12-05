@@ -33,6 +33,8 @@ jobs:
           node-version: 22
 
       - name: AIPC unit tests (rubrics, categorization, attribution, live validation)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node --test .agent-intelligence/tests/*.test.mjs
 
       - name: PR drift check (live GitHub vs snapshot)
