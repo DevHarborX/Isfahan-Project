@@ -1,6 +1,6 @@
 # تحلیل Pull Requestها (تولیدشده خودکار — دست‌نخورده ویرایش نکنید)
 
-- آخرین همگام‌سازی: `2026-12-05T11:48:46.710Z`
+- آخرین همگام‌سازی: `2026-12-05T11:58:18.644Z`
 - منبع: GitHub API از طریق `gh` CLI (دادهٔ زنده، نه حدس).
 - توجه: «تأیید» (Approval)، «Merge» و «کیفیت واقعی کد» سه مفهوم جدا هستند و در دسته‌بندی با هم قاطی نشده‌اند.
 
@@ -8,6 +8,7 @@
 
 | # | عنوان | نویسنده | وضعیت | دسته | تأییدها | Merge توسط | ایجاد | Merge | فایل‌ها | +/− |
 |---|---|---|---|---|---|---|---|---|---|---|
+| [#6](https://github.com/MrOsram/Isfahan-Project/pull/6) | fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5 | MrOsram | OPEN | در انتظار بررسی | 0 | — | 2026-12-05T11:58:02Z | — | 14 | +84/−35 |
 | [#5](https://github.com/MrOsram/Isfahan-Project/pull/5) | feat(aipc): Agent Intelligence & Performance Core — زیرسیستم دائمی هوش و عملکرد Agent | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T08:31:59Z | 2026-12-05T10:13:07Z | 59 | +2911/−2 |
 | [#4](https://github.com/MrOsram/Isfahan-Project/pull/4) | perf(images,pwa): بهینه‌سازی ریشه‌ای تصاویر (−۶۱٪ حجم، صفر oversized) و آپدیت بی‌صدای اتمیک PWA | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T07:29:48Z | 2026-12-05T08:00:04Z | 27 | +4501/−130 |
 | [#3](https://github.com/MrOsram/Isfahan-Project/pull/3) | ci: فعال‌سازی خودکار GitHub Pages در اولین انتشار | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T05:36:04Z | 2026-12-05T05:36:07Z | 1 | +2/−0 |
@@ -40,9 +41,9 @@
 
 موردی نیست.
 
-### در انتظار بررسی (0)
+### در انتظار بررسی (1)
 
-موردی نیست.
+- [#6](https://github.com/MrOsram/Isfahan-Project/pull/6) — fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5 (MrOsram)
 
 ### دارای درخواست تغییرات (0)
 
@@ -50,7 +51,7 @@
 
 ## مشارکت‌کنندگان واقعی (از نویسندگان کامیت‌ها)
 
-- **MrOsram**: مشارکت در PRهای #5، #4، #3، #2، #1
-- **arena-agent**: مشارکت در PRهای #5، #4، #3، #2، #1
+- **MrOsram**: مشارکت در PRهای #6، #5، #4، #3، #2، #1
+- **arena-agent**: مشارکت در PRهای #6، #5، #4، #3، #2، #1
 
 > این فایل با هر اجرای `sync-github.mjs` بازنویسی می‌شود. ارزیابی کیفی (Quality/Impact) در `data/pull-requests.json` به‌صورت دستی و با ذکر شاهد تکمیل می‌شود، نه در این فایل.
