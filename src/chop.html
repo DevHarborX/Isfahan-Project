@@ -1,5 +1,7 @@
 <!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070c15">
+  <meta name="build-id" content="__BUILD_ID__">
   <meta name="robots" content="noindex"><meta name="color-scheme" content="dark"><title>چوب‌شکن</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070c15'/%3E%3Cpath d='M16 5l8 11h-5l6 8H7l6-8H8z' fill='%230e9c93'/%3E%3Crect x='14' y='23' width='4' height='5' fill='%23d9a13c'/%3E%3C/svg%3E">
   <!--@CSS@--></head><body>
 
 <noscript><p style="padding:24px;text-align:center">برای بازی کردن باید جاوااسکریپت روشن باشه.</p></noscript>
@@ -36,10 +38,10 @@
 
   <section class="stage-wrap" id="gameStage">
     <div class="game-scene">
-      <img src="assets/chop/tree.svg" alt="" class="sun"><img src="assets/chop/sun.svg" alt="" class="moon"><img src="assets/chop/moon-cloud.svg" alt="" class="cloud cloud-1"><img src="assets/chop/moon-cloud.svg" alt="" class="cloud cloud-2"><img src="assets/chop/moon-cloud.svg" alt="" class="cloud cloud-3"><div class="mountains"></div><div class="grass"></div>
+      <img data-img="svg:chop-tree" data-css-w="120" data-eager alt="" class="sun"><img data-img="svg:chop-sun" data-css-w="120" data-eager alt="" class="moon"><img data-img="svg:chop-moon-cloud" data-css-w="140" data-eager alt="" class="cloud cloud-1"><img data-img="svg:chop-moon-cloud" data-css-w="140" data-eager alt="" class="cloud cloud-2"><img data-img="svg:chop-moon-cloud" data-css-w="140" data-eager alt="" class="cloud cloud-3"><div class="mountains"></div><div class="grass"></div>
       <div class="boards" aria-label="تیر چوبی"></div>
       <div class="fury-glow" aria-hidden="true"></div>
-      <img src="assets/chop/karate-kick.webp" alt="کاراته‌کار" class="karate-man" id="karateMan"><img src="assets/chop/karate-man.webp" alt="کاراته‌کار در حال ضربه" class="karate-man hidden" id="karateKick">
+      <img data-img="chop:kick" data-css-w="128" data-priority alt="کاراته‌کار" class="karate-man" id="karateMan"><img data-img="chop:man" data-css-w="128" data-priority alt="کاراته‌کار در حال ضربه" class="karate-man hidden" id="karateKick">
     </div>
     <div id="effects" class="effects" aria-live="polite"></div>
     <div id="tapHint" class="tap-hint hidden" aria-hidden="true"><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-chev"/></svg>چپ</span><span>راست<svg class="ic flip" viewBox="0 0 24 24"><use href="#i-chev"/></svg></span></div>

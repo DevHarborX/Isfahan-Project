@@ -5,6 +5,8 @@ import { MENU_PLANS, DEFAULT_MENU_CONFIG, DEFAULT_MENU_PRODUCTS, BUSINESSES } fr
 import { PL } from "../../data/content.js";
 import { A } from "../../data/assets.js";
 import { qrSvg, downloadQrPng } from "../../shared/qr.js";
+import { avifReady, imgAttrs } from "../../shared/image.js";
+import { initAutoUpdate, registerUpdateGuard, markFieldClean } from "../../shared/updater.js";
 
 /* ---------- State & Shared Constants ---------- */
 const PLANS = MENU_PLANS;
@@ -751,7 +753,7 @@ function renderProductsTab(container){
         <tr class="${item.avail === 0 ? 'na' : ''}">
          <td data-th="تصویر" class="td-thumb">
           <div class="prod-thumb">
-           <img src="${item.img || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2394a3b8%22 stroke-width=%222%22><path d=%22M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z%22/></svg>'}" alt="">
+           <img ${imgAttrs(item.img || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2394a3b8%22 stroke-width=%222%22><path d=%22M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z%22/></svg>',{cssWidth:56})} alt="">
           </div>
          </td>
          <td data-th="نام و مشخصات" class="td-main">
@@ -822,6 +824,7 @@ function renderProductsTab(container){
     toast('قیمت نامعتبر است؛ مقدار قبلی حفظ شد.', 'warn');
    }
    inp.value = fa(p.price);
+   markFieldClean(inp);
   });
   inp.addEventListener('keydown', e => { if(e.key === 'Enter') inp.blur(); });
  });
@@ -852,7 +855,7 @@ function openProductModal(pid = null){
    <form id="pForm" data-prevent-submit>
     <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">
      <div class="prod-thumb" style="width:72px;height:72px;border-radius:16px;border:1px solid var(--line);overflow:hidden;flex:none">
-      <img id="pPreviewImg" src="${photoData || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2394a3b8%22 stroke-width=%222%22><path d=%22M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z%22/></svg>'}" style="width:100%;height:100%;object-fit:cover" alt="">
+      <img id="pPreviewImg" ${imgAttrs(photoData || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2394a3b8%22 stroke-width=%222%22><path d=%22M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z%22/></svg>',{cssWidth:72,eager:true})} style="width:100%;height:100%;object-fit:cover" alt="">
      </div>
      <div>
       <label class="btn ghost sm" style="cursor:pointer">
@@ -1118,8 +1121,8 @@ function renderThemeTab(container){
     </div>
     <div class="phone-preview">
      <div class="dm-view t-${cfg.tpl}" style="--acc:${cfg.acc};font-size:.82rem">
-      <div class="dm-head-cover" style="height:100px">${cover ? `<img src="${cover}" alt="">` : ''}<div class="dm-head-shade"></div><div class="dm-head-info" style="bottom:6px;inset-inline:8px"><h1 style="font-size:1.05rem">${esc(store.name)}</h1><p style="font-size:.7rem">${esc(pdesc)}</p></div></div>
-      <div class="dm-items" style="padding:8px;gap:6px;max-height:320px;overflow-y:auto">${prods.slice(0,4).map(item => `<div class="dm-item" style="padding:6px;gap:8px"><div class="dm-item-th" style="width:48px;height:48px">${(item.img || cover) ? `<img src="${item.img || cover}" alt="">` : ''}</div><div class="dm-item-content"><h3 style="font-size:.85rem;margin:0">${esc(item.title)}</h3><div class="dm-item-foot" style="padding-top:2px"><span class="dm-item-price" style="font-size:.82rem">${fa(item.price)} ت</span><span class="pill" style="font-size:.65rem">${item.avail !== 0 ? 'موجود' : 'ناموجود'}</span></div></div></div>`).join('')}</div>
+      <div class="dm-head-cover" style="height:100px">${cover ? `<img ${imgAttrs(cover,{cssWidth:380,eager:true})} alt="">` : ''}<div class="dm-head-shade"></div><div class="dm-head-info" style="bottom:6px;inset-inline:8px"><h1 style="font-size:1.05rem">${esc(store.name)}</h1><p style="font-size:.7rem">${esc(pdesc)}</p></div></div>
+      <div class="dm-items" style="padding:8px;gap:6px;max-height:320px;overflow-y:auto">${prods.slice(0,4).map(item => `<div class="dm-item" style="padding:6px;gap:8px"><div class="dm-item-th" style="width:48px;height:48px">${(item.img || cover) ? `<img ${imgAttrs(item.img || cover,{cssWidth:48})} alt="">` : ''}</div><div class="dm-item-content"><h3 style="font-size:.85rem;margin:0">${esc(item.title)}</h3><div class="dm-item-foot" style="padding-top:2px"><span class="dm-item-price" style="font-size:.82rem">${fa(item.price)} ت</span><span class="pill" style="font-size:.65rem">${item.avail !== 0 ? 'موجود' : 'ناموجود'}</span></div></div></div>`).join('')}</div>
      </div>
     </div>
    </div>
@@ -1576,6 +1579,12 @@ function updateNavLinks(){
  const backBtn = document.getElementById('backToMenuBtn');
  if(backBtn) backBtn.href = `index.html#menu/${currentSid}`;
 }
+
+// Inside the app iframe, defer reload to the parent (parent waits until #adminPanelOverlay closes).
+registerUpdateGuard('admin-modal', () => window.parent !== window || !!document.querySelector('#modalContainer .modal-overlay'));
+registerUpdateGuard('admin-editing', () => !!document.activeElement && document.activeElement.classList?.contains('price-input'));
+initAutoUpdate({ page: 'admin' });
+avifReady.then(() => { try { renderTab(currentTab); } catch (_) {} });
 
 function init(){
  const params = new URLSearchParams(window.location.search);

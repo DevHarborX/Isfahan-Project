@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .dev/
+.cache/
+assets/opt/
 .e2e-*/
 _site/
 test-results/

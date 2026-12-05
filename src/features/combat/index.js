@@ -1,3 +1,5 @@
+import { imgAttrs, pickUrl, acquireImage } from "../../shared/image.js";
+
 /*
  * Lazily loaded battle simulation (arena + siege).
  * Dependencies are injected once at battle start so this chunk stays out of the critical path
@@ -10,7 +12,13 @@ const SIEGE_WILD_TREES=(()=>{let a=12345;const r=()=>(a=(a*16807)%2147483647)/21
 const TREES=Array.from({length:44},(_,i)=>i<22?[i,0]:[21,i-22]).concat(Array.from({length:44},(_,i)=>i<22?[0,i]:[i-22,21]));
 const ARMY=[{k:"guard",n:12},{k:"archer",n:8},{k:"golem",n:3},{k:"mage",n:4}];
 const COMBAT_CACHE={};
-function combatImage(key){if(!COMBAT_CACHE[key]){const im=new Image();im.src=CA[key]||A[key]||key;COMBAT_CACHE[key]=im}return COMBAT_CACHE[key]}
+function combatImage(key,cssWidth=96){const url=pickUrl(CA[key]||A[key]||key,cssWidth);if(!COMBAT_CACHE[url])COMBAT_CACHE[url]=acquireImage(url);return COMBAT_CACHE[url]}
+const arenaCssW=()=>Math.min(innerWidth||412,600);
+const towerCssFor=(cssW)=>Math.max(48,Math.ceil(96*cssW/600));
+const siegeScale=()=>(Math.min(innerWidth||412,960)/960)*(innerWidth<=760?1.95:1.5);
+function siegeArtWidth(t,s,level){const set=BUILDING_ART[t];if(t==='tower')return s*42*(1.15+.2*(level-1)/(set.max-1))/((376/384)-set.tops[level-1]);return s*42*.86*BT[t].w/set.widthFraction}
+// BUILDING_ART hulls are authored in 384x384 space; scale source crop to the loaded sprite's real width.
+function cropScale(im){return im.naturalWidth?im.naturalWidth/384:1}
 function arenaBuildingSprite(t,foe){const id=t.king?'th':t.x<300?'tw1':'tw2',level=arenaBuildingLevelBound(foe,t.team,id),set=BUILDING_ART[typeOf(id)],hull=set.hulls[level-1],xs=hull.map(p=>p[0]),ys=hull.map(p=>p[1]),sx=Math.min(...xs),sy=Math.min(...ys),sw=Math.max(...xs)-sx+1,sh=Math.max(...ys)-sy+1,scale=Math.min((t.king?92:78)/sw,(t.king?120:112)/sh);return{src:buildingArt(id,level),level,sx,sy,sw,sh,w:sw*scale,h:sh*scale}}
 class CombatSession {
   constructor(mode, opts = {}) {
@@ -100,7 +108,7 @@ class CombatSession {
     $("#combatHand", this.root).innerHTML = keys.map((k, i) => {
       const c = CARDS[k], empty = this.mode === "siege" && this.reserves[i] <= 0;
       const badge = this.mode === "arena" ? `<span class="cost">${fa(c.cost)}</span>` : `<span class="cost army">×${fa(this.reserves[i])}</span>`;
-      return `<button class="b-card ${this.selected === i ? "sel" : ""} ${empty ? "out" : ""}" data-hand="${i}" aria-pressed="${this.selected === i}" aria-label="${c.n}" ${empty ? "disabled" : ""}>${badge}<img src="${cardArt(k)}" alt=""><b>${c.n}</b><span class="lv">${fa((S.cards[k] || { lvl: 1 }).lvl)}</span></button>`;
+      return `<button class="b-card ${this.selected === i ? "sel" : ""} ${empty ? "out" : ""}" data-hand="${i}" aria-pressed="${this.selected === i}" aria-label="${c.n}" ${empty ? "disabled" : ""}>${badge}<img ${imgAttrs(cardArt(k),{cssWidth:56,eager:true})} alt=""><b>${c.n}</b><span class="lv">${fa((S.cards[k] || { lvl: 1 }).lvl)}</span></button>`;
     }).join("");
   }
   renderUI() {
@@ -113,7 +121,7 @@ class CombatSession {
       $("#enemyCombatScore", this.root).innerHTML = crownRow(this.crowns(1));
       $("#combatPhase", this.root).textContent = this.overtime ? "مرگ ناگهانی" : this.time >= 90 ? "اکسیر ×۲" : "";
       const m = this.mana[0];
-      $("#combatMeterRow", this.root).innerHTML = `<span class="b-next" title="کارت بعدی"><small>بعدی</small><img src="${cardArt(this.queue[0])}" alt="${CARDS[this.queue[0]].n}"></span><div class="elixir"><i style="width:${m * 10}%"></i>${Array.from({ length: 9 }, (_, i) => `<s style="right:${(i + 1) * 10}%"></s>`).join("")}<b>${fa(Math.floor(m))}</b></div>`;
+      $("#combatMeterRow", this.root).innerHTML = `<span class="b-next" title="کارت بعدی"><small>بعدی</small><img ${imgAttrs(cardArt(this.queue[0]),{cssWidth:28,eager:true})} alt="${CARDS[this.queue[0]].n}"></span><div class="elixir"><i style="width:${m * 10}%"></i>${Array.from({ length: 9 }, (_, i) => `<s style="right:${(i + 1) * 10}%"></s>`).join("")}<b>${fa(Math.floor(m))}</b></div>`;
       $$("[data-hand]", this.root).forEach((el, i) => el.classList.toggle("poor", m < CARDS[this.hand[i]].cost));
     } else {
       const pct = this.destruction(), st = this.siegeStars();
@@ -167,7 +175,7 @@ class CombatSession {
     this.modal.classList.add("hide");
     if(this.mode === "arena")this.root.dataset.arenaResult=result;
     const title = result === "win" ? "پیروزی!" : result === "draw" ? "مساوی" : "شکست";
-    this.modal.innerHTML = `<div class="b-dialog result ${result}" role="dialog" aria-modal="true" aria-label="نتیجهٔ نبرد"><div class="r-badge">${this.mode === "arena" ? crownRow(score, true) : starRow(score, true)}</div><h2>${title}</h2><p>${sub}</p><div class="r-rewards">${r.coins ? `<span>${IC.coin}<b>+${fa(r.coins)}</b></span>` : ""}<span>${IC.xp}<b>+${fa(r.xp)}</b></span>${this.friendly ? "" : `<span>${trophyIcon()}<b>${r.trophies >= 0 ? "+" : "−"}${fa(Math.abs(r.trophies))}</b></span>`}</div>${r.chest ? `<div class="r-chest"><img src="${A.chest}" alt=""><span><b>${CHEST_T[r.chest].n}</b> به جایگاه صندوق‌ها اضافه شد.</span></div>` : ""}${r.note ? `<p class="r-note">${r.note}</p>` : ""}<button class="btn gold wide" data-combat-action="again">نبرد دوباره</button><button class="btn ghost wide" data-combat-action="home">بازگشت</button></div>`;
+    this.modal.innerHTML = `<div class="b-dialog result ${result}" role="dialog" aria-modal="true" aria-label="نتیجهٔ نبرد"><div class="r-badge">${this.mode === "arena" ? crownRow(score, true) : starRow(score, true)}</div><h2>${title}</h2><p>${sub}</p><div class="r-rewards">${r.coins ? `<span>${IC.coin}<b>+${fa(r.coins)}</b></span>` : ""}<span>${IC.xp}<b>+${fa(r.xp)}</b></span>${this.friendly ? "" : `<span>${trophyIcon()}<b>${r.trophies >= 0 ? "+" : "−"}${fa(Math.abs(r.trophies))}</b></span>`}</div>${r.chest ? `<div class="r-chest"><img ${imgAttrs(A.chest,{cssWidth:48,eager:true})} alt=""><span><b>${CHEST_T[r.chest].n}</b> به جایگاه صندوق‌ها اضافه شد.</span></div>` : ""}${r.note ? `<p class="r-note">${r.note}</p>` : ""}<button class="btn gold wide" data-combat-action="again">نبرد دوباره</button><button class="btn ghost wide" data-combat-action="home">بازگشت</button></div>`;
     const presentResult=()=>{if(!document.contains(this.root))return;this.modal.classList.remove("hide");this.modal.classList.add('result-enter');this.resultFocusTimer=setTimeout(()=>$('[data-combat-action="again"]',this.modal)?.focus({preventScroll:true}),550);sfx(result === "win" ? "win" : "lose")};
     if(this.mode==='siege'){this.siegeEnding={start:performance.now(),score,percent:this.destruction()};this.renderUI();$('#combatInstruction',this.root).textContent='محاصره پایان یافت';}
     this.resultTimer=setTimeout(presentResult,this.mode==='arena'?2500:3200);
@@ -1261,8 +1269,11 @@ class CombatSession {
       this.drawSiegeEnding(c);
     }
   }
+  worldToCss() {
+    return ((this.cssW || 412) / this.W) * (this.mode === "siege" ? this.zoom : 1);
+  }
   image(c, key, x, y, w, h, alpha = 1) {
-    const im = combatImage(key);
+    const im = combatImage(key, Math.max(16, w * this.worldToCss()));
     if (!im.complete || !im.naturalWidth) return;
     c.save();
     c.globalAlpha = alpha;
@@ -1302,8 +1313,14 @@ class CombatSession {
       c.stroke();
     }
   }
+  arenaBgImage() {
+    return combatImage("arena", arenaCssW());
+  }
+  towerCssWidth() {
+    return towerCssFor(arenaCssW());
+  }
   drawArena(c) {
-    const bg = combatImage("arena");
+    const bg = this.arenaBgImage();
     if (bg.complete && bg.naturalWidth) c.drawImage(bg, 0, 0, this.W, this.H);
     else {
       c.fillStyle = "#718f48";
@@ -1346,8 +1363,8 @@ class CombatSession {
         t.team === 0 ? "#a0e7f2" : "#f0a887",
       );
       const shake = t.hit > 0 ? Math.sin(t.hit * 90) * 2 : 0;
-      const im = combatImage(art.src);
-      if(im.complete&&im.naturalWidth){c.drawImage(im,art.sx,art.sy,art.sw,art.sh,t.x+shake-w/2,t.y+12-h,w,h)}
+      const im = combatImage(art.src, this.towerCssWidth());
+      if(im.complete&&im.naturalWidth){const k=cropScale(im);c.drawImage(im,art.sx*k,art.sy*k,art.sw*k,art.sh*k,t.x+shake-w/2,t.y+12-h,w,h)}
       if (t.freeze > 0)
         this.circle(c, t.x, t.y - 25, 43, "#a6eaff44", "#cff6ff");
       this.hpBar(
@@ -1370,7 +1387,7 @@ class CombatSession {
       if (t.flash > 0) this.circle(c, t.x, t.y - 62, 10, "#fff3b8aa");
   }
   arenaVisualFrame(){const now=performance.now();if(!this.arenaVisual)this.arenaVisual={last:now,age:0,falls:new Map()};const v=this.arenaVisual,dt=clamp((now-v.last)/1000,0,.05);v.last=now;if(!this.paused||this.over)v.age+=dt;v.motion=!!S.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches;return v}
-  drawArenaRiver(c,v){const segments=[[0,128],[185,412],[474,600]],bg=combatImage('arena');
+  drawArenaRiver(c,v){const segments=[[0,128],[185,412],[474,600]],bg=this.arenaBgImage();
     c.save();c.beginPath();for(const [a,b] of segments)c.rect(a,442,b-a,20);c.clip();
     if(v.motion){
       // Scroll a water-only sample, never a sample containing bridges or banks.
@@ -1379,10 +1396,10 @@ class CombatSession {
       for(let i=0;i<8;i++){const x=(i*83+v.age*11)%620-10,y=446+(i%3)*6,a=Math.max(0,Math.sin(v.age*.8+i*1.9))*.5;c.strokeStyle=`rgba(245,255,250,${a})`;c.beginPath();c.moveTo(x-7,y);c.lineTo(x+7,y);c.stroke()}}
     for(const edge of [128,185,412,474]){const g=c.createLinearGradient(edge-10,0,edge+10,0);g.addColorStop(0,'#153b3800');g.addColorStop(.5,'#153b3870');g.addColorStop(1,'#153b3800');c.fillStyle=g;c.fillRect(edge-10,441,20,22)}c.restore();
   }
-  drawArenaCollapse(c,t,art,v){if(!v.falls.has(t.id))v.falls.set(t.id,v.age);const elapsed=v.age-v.falls.get(t.id),p=v.motion?clamp(elapsed/.45,0,1):1,im=combatImage(art.src),ruin=combatImage(t.king?'assets/combat/rubble-ruler-hall.webp':'assets/combat/rubble-watchtower.webp'),x=t.x,y=t.y+12,w=art.w,h=art.h,rw=Math.max(t.king?85:70,w*1.05);
+  drawArenaCollapse(c,t,art,v){if(!v.falls.has(t.id))v.falls.set(t.id,v.age);const elapsed=v.age-v.falls.get(t.id),p=v.motion?clamp(elapsed/.45,0,1):1,im=combatImage(art.src,this.towerCssWidth()),ruin=combatImage(t.king?'ruin:ruler-hall':'ruin:watchtower',this.towerCssWidth()),x=t.x,y=t.y+12,w=art.w,h=art.h,rw=Math.max(t.king?85:70,w*1.05);
     c.save();if(ruin.complete&&ruin.naturalWidth){const rh=rw*ruin.naturalHeight/ruin.naturalWidth;c.globalAlpha=v.motion?Math.min(1,p*2):1;c.drawImage(ruin,x-rw/2,y-rh*.7,rw,rh);c.globalAlpha=1}
     // Fade the complete building into its dedicated rubble; never leave a sliced facade behind.
-    if(p<1&&im.complete&&im.naturalWidth){c.globalAlpha=1-p;c.save();c.translate(x,y+p*12);c.rotate((t.x<300?-1:1)*p*.09);c.drawImage(im,art.sx,art.sy,art.sw,art.sh,-w/2,-h,w,h);c.restore();c.globalAlpha=1}
+    if(p<1&&im.complete&&im.naturalWidth){c.globalAlpha=1-p;c.save();c.translate(x,y+p*12);c.rotate((t.x<300?-1:1)*p*.09);const k=cropScale(im);c.drawImage(im,art.sx*k,art.sy*k,art.sw*k,art.sh*k,-w/2,-h,w,h);c.restore();c.globalAlpha=1}
     if(v.motion&&elapsed<1.3){const q=elapsed/1.3;c.fillStyle=`rgba(214,195,160,${.72*(1-q)})`;for(let i=0;i<10;i++){const a=i*2.39;c.beginPath();c.ellipse(x+Math.cos(a)*w*(.1+q*.55),y-10-q*28+Math.sin(a)*9,9+q*12,7+q*9,0,0,Math.PI*2);c.fill()}
       c.fillStyle=t.king?'#b89762':'#9d9683';for(let i=0;i<5;i++){const a=i*2.39;c.fillRect(x+Math.cos(a)*q*w*.6,y-18-Math.sin(q*Math.PI)*18+Math.sin(a)*8,4,4)}}c.restore();
   }
@@ -1401,8 +1418,7 @@ class CombatSession {
   }
   siegeBuildingArt(e){
     const id=e.sourceId,level=arenaBuildingLevelBound(this.foe,1,id),set=BUILDING_ART[e.t];
-    let w=e.s*42*.86*BT[e.t].w/set.widthFraction;
-    if(e.t==='tower')w=e.s*42*(1.15+.2*(level-1)/(set.max-1))/((376/384)-set.tops[level-1]);
+    const w=siegeArtWidth(e.t,e.s,level);
     const h=w*(e.t==='fountain'?.72:1),foot=this.iso(e.gx+e.s,e.gy+e.s),bottom=foot.y-e.s*3;
     return {src:buildingArt(id,level),level,w,h,x:foot.x,y:bottom-h*376/384,top:bottom-h*(376/384-set.tops[level-1])};
   }
@@ -1432,7 +1448,7 @@ class CombatSession {
     const detailed=art.level===BUILDING_ART[e.t].max;
     if(detailed)this.image(c,src,art.x,bottom,w,h);
     else {
-      const im=combatImage(SIEGE_GENERIC_RUIN),rw=e.s*42*.9,rh=im.naturalWidth?rw*im.naturalHeight/im.naturalWidth:rw*.45;
+      const im=combatImage(SIEGE_GENERIC_RUIN,e.s*36*this.worldToCss()),rw=e.s*42*.9,rh=im.naturalWidth?rw*im.naturalHeight/im.naturalWidth:rw*.45;
       this.image(c,SIEGE_GENERIC_RUIN,p.x,p.y+e.s*7.5,rw,rh);
     }
     if(detailed&&e.t==='fountain'&&v.motion){
@@ -1622,7 +1638,7 @@ class CombatSession {
     if (u.hp <= 0) return;
     const large = ["golem", "ballista", "sentinel"].includes(u.k),
       w = siege ? (large ? 48 : 34) : large ? 64 : 46,
-      im = combatImage(CARDS[u.k].art),
+      im = combatImage(CARDS[u.k].art, Math.max(16, w * this.worldToCss())),
       h = im.naturalWidth ? (w * im.naturalHeight) / im.naturalWidth : w * 1.2;
     const bob = Math.sin(u.walk) * 1.2;
     const color = u.team === 0 ? "#92e2f6" : "#f6a58d";
@@ -1738,5 +1754,30 @@ class CombatSession {
     }
   }
 }
-  return { CombatSession };
+  function combatWarmupSpec(mode, opts = {}) {
+    const critical = [];
+    const deferred = [...S.deck.map((k) => ({ ref: cardArt(k), cssWidth: 56 }))];
+    const foe = opts.foe || { lvl: 1 };
+    const levelOf = (team, id) => arenaBuildingLevelBound(foe, team, id);
+    if (mode === "arena") {
+      critical.push({ ref: CA.arena, cssWidth: arenaCssW() });
+      for (const team of [0, 1]) {
+        for (const id of ["th", "tw1", "tw2"]) {
+          critical.push({ ref: buildingArt(id, levelOf(team, id)), cssWidth: towerCssFor(arenaCssW()) });
+        }
+      }
+      deferred.push({ ref: "ruin:watchtower", cssWidth: towerCssFor(arenaCssW()) }, { ref: "ruin:ruler-hall", cssWidth: towerCssFor(arenaCssW()) });
+    } else {
+      const scale = siegeScale();
+      deferred.push({ ref: SIEGE_GENERIC_RUIN, cssWidth: 60 }, { ref: "art:tree", cssWidth: 41 * scale });
+      for (const b of genOpp().base.filter((x) => BUILDING_ART[x.t])) {
+        const lv = levelOf(1, b.id);
+        const artW = siegeArtWidth(b.t, BT[b.t].s, lv);
+        critical.push({ ref: buildingArt(b.id, lv), cssWidth: Math.max(16, artW * scale) });
+        if (lv === BUILDING_ART[b.t].max) deferred.push({ ref: "ruin:" + SIEGE_RUINS[b.t], cssWidth: Math.max(16, artW * scale) });
+      }
+    }
+    return { critical, deferred };
+  }
+  return { CombatSession, combatWarmupSpec };
 }

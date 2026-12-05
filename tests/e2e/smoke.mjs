@@ -101,7 +101,10 @@ async function run() {
   const watch = (p, label) => {
     p.on("pageerror", (err) => errors.push(`${label} pageerror: ${err.message}`));
     p.on("console", (msg) => {
-      if (msg.type() === "error") errors.push(`${label} console.error: ${msg.text()}`);
+      if (msg.type() === "error") {
+        const loc = msg.location()?.url;
+        errors.push(`${label} console.error: ${msg.text()}${loc ? ` (${loc})` : ""}`);
+      }
     });
     p.on("response", (res) => {
       if (res.status() >= 400 && res.url().startsWith(origin)) badResponses.push(`${res.status()} ${res.url()}`);
@@ -134,8 +137,14 @@ async function run() {
       assert.equal(metrics.combatLoaded, false, "Combat engine must stay lazy until battle/siege opens");
       // Local static server serves identity encoding (~725 KB raw); GitHub Pages serves gzip (~325 KB).
       assert.ok(metrics.transfer < 800_000, `Initial raw transfer exceeded budget: ${metrics.transfer}`);
-      assert.ok(metrics.resources.some((u) => u.endsWith("key.webp")), "Onboarding art should load");
-      assert.ok(!metrics.resources.some((u) => u.endsWith("hero.webp")), "Home hero must not block onboarding");
+      assert.ok(
+        metrics.resources.some((u) => /(\/key\.webp|\/art-key-\d+w-[0-9a-f]{8}\.(?:avif|webp))$/.test(u)),
+        `Onboarding art should load; got: ${metrics.resources.filter((u) => /key/.test(u)).join(", ")}`,
+      );
+      assert.ok(
+        !metrics.resources.some((u) => /(\/hero\.webp|\/art-hero-\d+w-)/.test(u)),
+        "Home hero must not block onboarding",
+      );
     });
 
     await step("onboarding completes and persists across reload", async () => {
@@ -154,7 +163,7 @@ async function run() {
       assert.equal((await readSave(page)).name, "کاشف تست");
     });
 
-    await step("city map renders 20 pins and base renders 10 buildings / 246 sprites", async () => {
+    await step("city map renders 20 pins and base renders 10 buildings / 236 shared tree instances", async () => {
       await page.click('.tab[data-tab="city"]');
       await page.waitForTimeout(200);
       assert.equal(await page.locator("#pins .pin").count(), 20);
@@ -162,7 +171,9 @@ async function run() {
       await page.click('.tab[data-tab="base"]');
       await page.waitForTimeout(200);
       assert.equal(await page.locator(".base-svg .bld").count(), 10);
-      assert.equal(await page.locator(".base-svg image").count(), 246);
+      assert.equal(await page.locator('.base-svg use[href="#base-tree"]').count(), 236);
+      // 10 building sprites + 1 shared <defs> tree (instead of 246 duplicate <image> nodes).
+      assert.equal(await page.locator(".base-svg image").count(), 11);
     });
 
     await step("battle lobby renders deck and modes (hover-intent warms combat chunk)", async () => {
