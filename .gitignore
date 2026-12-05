@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.dev/
+.e2e-*/
+_site/
+test-results/
+playwright-report/
+*.log
+.DS_Store
