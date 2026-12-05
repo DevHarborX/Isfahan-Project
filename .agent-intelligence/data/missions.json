@@ -124,7 +124,7 @@
       "approvers": [],
       "merger": {
         "name": "MrOsram",
-        "evidence": "gh pr view 6: mergedBy = MrOsram در 2026-12-05T12:06:13Z (c19f1dc)؛ gh pr view 7: mergedBy = MrOsram در 2026-12-05T12:28:10Z (bc8d3e2). (PR #8 — همین bookkeeping — پس از Merge در به‌روزرسانی بعدی تأیید می‌شود؛ حدس زده نشده است.)"
+        "evidence": "gh pr view 6: mergedBy = MrOsram در 2026-12-05T12:06:13Z (c19f1dc)؛ gh pr view 7: mergedBy = MrOsram در 2026-12-05T12:28:10Z (bc8d3e2)؛ gh pr view 8: mergedBy = MrOsram در 2026-12-05T12:49:36Z (a3f5998)."
       },
       "date": "2026-12-05",
       "relatedPRs": [
@@ -132,7 +132,7 @@
         7,
         8
       ],
-      "result": "شکاف واقعی کشف و رفع شد: sync-github.mjs --check قبلاً PRهای Merge‌شدهٔ بدون رکورد مأموریت را فقط چاپ می‌کرد و exit 0 می‌داد (CI هرگز قرمز نمی‌شد). حالا با تابع مشترک findUncoveredMergedPRs (lib.mjs) روی دادهٔ زندهٔ GitHub exit 1 می‌دهد و job AIPC Monitor شکست می‌خورد؛ drift سادهٔ snapshot فقط هشدار می‌ماند. رکورد M-2026-002 با Merger واقعی (MrOsram، 5f5c06b) به‌روزرسانی و PR #5 به MERGED همگام شد. تست مصنوعی شکست (حذف پوشش → exit 1، بازگردانی → exit 0) + ۲۴/۲۴ تست AIPC + validate سبز. PR #6 در 2026-12-05T12:06:13Z توسط MrOsram Merge شد (c19f1dc) و PR #7 (bookkeeping) در 2026-12-05T12:28:10Z (bc8d3e2)؛ CI بعد از Merge روی main: AIPC Monitor سبز (47517858671 و 47519806346).",
+      "result": "شکاف واقعی کشف و رفع شد: sync-github.mjs --check قبلاً PRهای Merge‌شدهٔ بدون رکورد مأموریت را فقط چاپ می‌کرد و exit 0 می‌داد (CI هرگز قرمز نمی‌شد). حالا با تابع مشترک findUncoveredMergedPRs (lib.mjs) روی دادهٔ زندهٔ GitHub exit 1 می‌دهد و job AIPC Monitor شکست می‌خورد؛ drift سادهٔ snapshot فقط هشدار می‌ماند. رکورد M-2026-002 با Merger واقعی (MrOsram، 5f5c06b) به‌روزرسانی و PR #5 به MERGED همگام شد. تست مصنوعی شکست (حذف پوشش → exit 1، بازگردانی → exit 0) + ۲۴/۲۴ تست AIPC + validate سبز. PR #6 در 2026-12-05T12:06:13Z توسط MrOsram Merge شد (c19f1dc)، PR #7 (bookkeeping) در 12:28:10Z (bc8d3e2) و PR #8 در 12:49:36Z (a3f5998)؛ CI بعد از هر Merge روی main: AIPC Monitor سبز (47517858671، 47519806346، 47521707166).",
       "promptQualityScore": 86,
       "promptQualityProfile": "operational",
       "promptQualityNote": "الزام «نظارت دائمی بر PRها چون ممکن است کسی دستی تغییر دهد و گزارش ننویسد» از مأموریت اصلی + اصلاح «مارج نشده»؛ معیارها: صرفاً بودن الزام (کامل)، قابلیت اعتبارسنجی با CI (کامل)، پوشش دستور اجرایی کامل (کمی مبهم بود که کدام خروجی CI باید قرمز شود — خود Agent با بازبینی exit-0 در --check حل کرد).",
@@ -146,7 +146,7 @@
         "node .agent-intelligence/scripts/validate.mjs (OK)",
         "gh pr view 5: mergedBy = MrOsram, 5f5c06b, 2026-12-05T10:13:07Z"
       ],
-      "notes": "شمارهٔ PR (6) پس از باز کردن PR با sync-github.mjs در رکورد ثبت شد — نمونهٔ دوم چرخهٔ مانیتورینگ. رکورد Merger (MrOsram, c19f1dc) پس از Merge با شواهد gh تکمیل شد. CI بعد از Merge: AIPC Monitor سبز (47517858671) — اولین اجرای موفق --check اصلاح‌شده روی main."
+      "notes": "شمارهٔ PR (6) پس از باز کردن PR با sync-github.mjs در رکورد ثبت شد — نمونهٔ دوم چرخهٔ مانیتورینگ. رکورد Merger هر سه PR با شواهد gh تکمیل شد. CI بعد از هر Merge: AIPC Monitor سبز (47517858671، 47519806346، 47521707166). طراحی: یک PR نمی‌تواند SHA merge خودش را قبل از Merge بداند؛ Merger آخرین bookkeeping در به‌روزرسانی بعدیِ مأموریت بعدی ثبت می‌شود."
     },
     {
       "id": "M-2026-000-R1",
