@@ -11,6 +11,13 @@
 //   node .agent-intelligence/scripts/sync-github.mjs          # sync + write
 //   node .agent-intelligence/scripts/sync-github.mjs --check  # report drift only
 //
+// Exit codes:
+//   0 = OK (drift may still be printed as a warning — a stale snapshot is
+//       fixed by re-running sync).
+//   1 = a PR that is MERGED on GitHub has NO mission record (the "someone
+//       merged manually without writing a report" violation), or `gh` failed.
+//       This is what makes the CI monitor actually fail, not just log.
+//
 // Requires: `gh` CLI authenticated (same auth as the rest of the repo tooling).
 // Never fabricates data: if `gh` is unavailable it fails loudly and writes nothing.
 
@@ -18,7 +25,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { categorizePR, countApprovals, PR_CATEGORIES } from './lib.mjs';
+import { categorizePR, countApprovals, PR_CATEGORIES, findUncoveredMergedPRs } from './lib.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const AIPC = join(ROOT, '.agent-intelligence');
@@ -182,14 +189,35 @@ function main() {
 
   console.log(`Synced ${records.length} PR(s) at ${syncedAt}`);
   if (drift.length) {
-    console.log('Drift detected:');
+    console.log('Drift detected (snapshot stale — re-run sync to refresh):');
     for (const d of drift) console.log(`  - ${d}`);
   } else {
     console.log('No drift vs previous snapshot.');
   }
 
+  // The violation that must FAIL (exit 1), checked against LIVE GitHub data so
+  // a stale snapshot can never hide an unreported manual merge.
+  let missions = [];
+  try {
+    missions = JSON.parse(readFileSync(join(AIPC, 'data', 'missions.json'), 'utf8')).missions ?? [];
+  } catch {
+    missions = [];
+  }
+  const uncovered = findUncoveredMergedPRs(records, missions);
+  if (uncovered.length) {
+    console.log('VIOLATION — merged on GitHub without a mission report:');
+    for (const p of uncovered) {
+      console.log(`  - PR #${p.number} "${p.title}" (merged ${p.mergedAt ?? 'at unknown time'})`);
+    }
+    console.log('  Fix: run sync (write mode), add a record to data/missions.json, regenerate reports.');
+  }
+
   if (CHECK_ONLY) {
     console.log('--check: no files written.');
+    if (uncovered.length) {
+      console.error(`FAIL: ${uncovered.length} merged PR(s) have no mission record.`);
+      process.exit(1);
+    }
     return;
   }
 

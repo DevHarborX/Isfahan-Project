@@ -198,3 +198,12 @@ export function countApprovals(reviews) {
   if (!Array.isArray(reviews)) return 0;
   return reviews.filter((r) => r.state === 'APPROVED').length;
 }
+
+// --- Mission coverage (the "merged without a report" detector) ---------------
+// Every PR that is MERGED on GitHub must appear in some mission's relatedPRs.
+// This works on LIVE data (not the snapshot), so a stale snapshot can never
+// hide an unreported merge. Returns the uncovered merged PRs.
+export function findUncoveredMergedPRs(pullRequests, missions) {
+  const covered = new Set((missions ?? []).flatMap((m) => m?.relatedPRs ?? []));
+  return (pullRequests ?? []).filter((p) => p?.state === 'MERGED' && !covered.has(p.number));
+}

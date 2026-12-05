@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import {
   PROMPT_CRITERIA, TEAM_CRITERIA, PROMPT_WEIGHT_PROFILES,
   validateWeights, validateAttribution, weightedScore, weightsFromCriteria,
+  findUncoveredMergedPRs,
 } from './lib.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -47,13 +48,11 @@ for (const m of missions) problems.push(...validateAttribution(m));
 
 // 3. Every merged PR must be covered by a mission record (the "manual change
 //    without report" detector). Retrospective records count as coverage.
+//    Uses the same shared helper as sync-github.mjs --check so the two
+//    enforcement points can never disagree.
 const prsData = loadJson('data/pull-requests.json');
-const mergedPRs = (prsData?.pullRequests ?? []).filter((p) => p.state === 'MERGED');
-const covered = new Set(missions.flatMap((m) => m.relatedPRs ?? []));
-for (const pr of mergedPRs) {
-  if (!covered.has(pr.number)) {
-    problems.push(`Merged PR #${pr.number} ("${pr.title}") has no mission record — run sync + write a report.`);
-  }
+for (const pr of findUncoveredMergedPRs(prsData?.pullRequests ?? [], missions)) {
+  problems.push(`Merged PR #${pr.number} ("${pr.title}") has no mission record — run sync + write a report.`);
 }
 
 // 4. Team scores are computable and in range; every member has evidence.
