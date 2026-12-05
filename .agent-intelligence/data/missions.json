@@ -130,7 +130,8 @@
       "relatedPRs": [
         6,
         7,
-        8
+        8,
+        9
       ],
       "result": "شکاف واقعی کشف و رفع شد: sync-github.mjs --check قبلاً PRهای Merge‌شدهٔ بدون رکورد مأموریت را فقط چاپ می‌کرد و exit 0 می‌داد (CI هرگز قرمز نمی‌شد). حالا با تابع مشترک findUncoveredMergedPRs (lib.mjs) روی دادهٔ زندهٔ GitHub exit 1 می‌دهد و job AIPC Monitor شکست می‌خورد؛ drift سادهٔ snapshot فقط هشدار می‌ماند. رکورد M-2026-002 با Merger واقعی (MrOsram، 5f5c06b) به‌روزرسانی و PR #5 به MERGED همگام شد. تست مصنوعی شکست (حذف پوشش → exit 1، بازگردانی → exit 0) + ۲۴/۲۴ تست AIPC + validate سبز. PR #6 در 2026-12-05T12:06:13Z توسط MrOsram Merge شد (c19f1dc)، PR #7 (bookkeeping) در 12:28:10Z (bc8d3e2) و PR #8 در 12:49:36Z (a3f5998)؛ CI بعد از هر Merge روی main: AIPC Monitor سبز (47517858671، 47519806346، 47521707166).",
       "promptQualityScore": 86,
