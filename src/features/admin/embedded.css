@@ -1,0 +1,30 @@
+/* Applied only inside the city overlay iframe (matches the former injected responsive fix). */
+html.embedded, html.embedded body { max-width: 100%; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+html.embedded #backToCityBtn { display: none !important; }
+@media (max-width: 768px) {
+  html.embedded .header-wrap { padding: 8px 12px; gap: 8px; }
+  html.embedded .main-content { padding: 14px 10px 40px; }
+  html.embedded .tabs-wrap { padding: 0 8px; gap: 4px; }
+}
+@media (max-width: 560px) {
+  html.embedded .header-wrap { padding: 6px 10px; gap: 6px; }
+  html.embedded .brand-logo { width: 32px; height: 32px; border-radius: 10px; }
+  html.embedded .brand-logo svg { width: 18px; height: 18px; }
+  html.embedded .brand-text h1 { font-size: .92rem; }
+  html.embedded .brand-text small { display: none !important; }
+  html.embedded .store-selector-bar { padding: 4px 8px; border-radius: 10px; font-size: .78rem; }
+  html.embedded .store-selector-bar label { display: none !important; }
+  html.embedded .header-actions { gap: 4px; }
+  html.embedded .header-actions .btn { min-height: 32px; padding: 0 8px; font-size: .75rem; }
+  html.embedded .header-actions .btn span { display: none !important; }
+  html.embedded .tab-btn { padding: 8px 8px; font-size: .78rem; }
+  html.embedded .tab-btn svg { width: 16px; height: 16px; }
+}
+@media (max-width: 400px) {
+  html.embedded .header-wrap { padding: 4px 6px; gap: 4px; }
+  html.embedded .brand { display: none !important; }
+  html.embedded .store-selector-bar { flex: 1 1 auto; min-width: 0; }
+  html.embedded .store-selector-bar select { width: 100%; max-width: 100%; font-size: .78rem; }
+  html.embedded .tab-btn { padding: 6px 6px; font-size: .72rem; }
+  html.embedded .tab-btn span { font-size: .72rem; }
+}
