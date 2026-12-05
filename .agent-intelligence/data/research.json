@@ -1,0 +1,40 @@
+{
+  "note": "لاگ تحقیقات انجام‌شده تا تحقیق تکراری نشود. هر رکورد: سؤال، منابع، تاریخ بررسی، نتیجه و تصمیم.",
+  "research": [
+    {
+      "id": "R-001",
+      "question": "قرارداد استاندارد فایل دستورالعمل Agent (AGENTS.md) چیست و چه محتوایی باید داشته باشد؟",
+      "date": "2026-12-05",
+      "sources": [
+        "https://kingy.ai/news/the-definitive-guide-to-agents-md-what-it-is-how-to-use-it-and-why-it-matters/",
+        "https://agenticdevelopercookbook.com/guidelines/planning/code-quality/agent-instruction-files",
+        "https://aaif.io/blog/writing-an-effective-agents-md"
+      ],
+      "findings": "نام متعارف AGENTS.md با حروف بزرگ در ریشهٔ Repository است؛ بدنه آزاد (بدون اسکیمای اجباری) و باید شامل دستورات دقیق build/test، چیدمان پروژه و محدودیت‌های سخت باشد. یک فایل متعارف واحد نگه داشته می‌شود، نه چند کپی موازی.",
+      "decision": "فایل ریشهٔ AGENTS.md ساخته شد که به .agent-intelligence/CORE.md ارجاع می‌دهد؛ جزئیات در CORE.md می‌ماند تا فایل ریشه کوتاه بماند.",
+      "usedInMissions": ["M-2026-002"]
+    },
+    {
+      "id": "R-002",
+      "question": "داده‌های واقعی PRها (تأیید، Merge، مشارکت) از چه مسیری قابل استخراج است و چه چیزی ثبت شده است؟",
+      "date": "2026-12-05",
+      "sources": ["gh pr list/view روی همین Repository (دادهٔ زندهٔ GitHub)"],
+      "findings": "۴ PR وجود دارد (۱ تا ۴)؛ هیچ‌کدام هیچ Review/Approval ثبت‌شده‌ای ندارند؛ هر ۴ مورد Merge شده‌اند (توسط MrOsram)؛ نویسندهٔ همه MrOsram و Co-author کامیت‌ها MrOsram + arena-agent است.",
+      "decision": "دسته‌بندی PRها «Merge بدون Approval ثبت‌شده» است، نه «تأییدشده». اسکریپت sync-github.mjs داده را زنده از gh می‌خواند و هرگز جعل نمی‌کند.",
+      "usedInMissions": ["M-2026-001", "M-2026-002"]
+    },
+    {
+      "id": "R-003",
+      "question": "معماری واقعی پروژه و سیستم Agent موجود چیست؟ (برای سازگاری AIPC)",
+      "date": "2026-12-05",
+      "sources": ["README.md", "package.json", "docs/PERFORMANCE.md", "ساختار src/scripts/tests", "بررسی نبود AGENTS.md/CLAUDE.md"],
+      "findings": "پروژه Node 22 + esbuild با ساختار ماژولار src/، تست‌های Node و CI روی GitHub Actions است؛ هیچ سیستم Agent/دستورالعمل دائمی از قبل وجود نداشت. کلید ذخیره isfahan.cityplay.v10 و قراردادهای postMessage باید حفظ شوند.",
+      "decision": "AIPC از صفر و به‌صورت افزایشی (فقط افزودن فایل) ساخته شد تا هیچ آسیبی به کد، بیلد یا تست‌های موجود نرسد.",
+      "usedInMissions": ["M-2026-002"]
+    }
+  ],
+  "externalRepositories": {
+    "note": "در این مأموریت هیچ Repository خارجی ارزیابی یا پذیرفته نشد (راهکار خارجی لازم نبود). اگر در مأموریت‌های آینده راهکار خارجی بررسی شود، باید ۸ معیار policies/evaluation.md (کیفیت، نگهداری، مشارکت‌کنندگان، Issue/PR، License، امنیت، سازگاری، هزینه) برای آن ثبت شود.",
+    "evaluated": []
+  }
+}

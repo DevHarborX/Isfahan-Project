@@ -1,0 +1,236 @@
+{
+  "note": "منبع واحد حقیقت مأموریت‌ها. هر رکورد: انتساب کامل (نویسنده پرامپت، اجراکننده، مشارکت‌کنندگان، بررسی‌کنندگان، تأییدکنندگان، Merge کننده)، تاریخ، PRهای مرتبط، نتیجه و دو امتیاز مستقل (کیفیت پرامپت / تأثیر اجرا). «نامشخص» فقط با ذکر دلیل مجاز است.",
+  "missions": [
+    {
+      "id": "M-2026-001",
+      "title": "Merge PR #4 — بهینه‌سازی ریشه‌ای تصاویر و آپدیت بی‌صدای اتمیک PWA",
+      "promptAuthor": {
+        "name": "نامشخص (کاربر نشست)",
+        "reason": "هویت GitHub کاربر در این محیط قابل اثبات نیست؛ حدس زده نشده است."
+      },
+      "executor": {
+        "name": "Agent (Arena session)",
+        "type": "agent",
+        "note": "اجرا توسط Agent؛ هویت commit در GitHub به‌خاطر sandbox برابر MrOsram است، اما اجراکنندهٔ واقعی Agent است."
+      },
+      "contributors": [
+        {
+          "name": "MrOsram",
+          "role": "نویسندهٔ PR و Merge کننده",
+          "evidence": "gh pr view 4: author و mergedBy"
+        },
+        {
+          "name": "arena-agent",
+          "role": "Co-author کامیت‌های PR",
+          "evidence": "gh pr view 4: authors کامیت‌ها"
+        }
+      ],
+      "reviewers": [],
+      "approvers": [],
+      "merger": {
+        "name": "MrOsram",
+        "evidence": "gh pr view 4: mergedBy = MrOsram در 2026-12-05T08:00:04Z"
+      },
+      "date": "2026-12-05",
+      "relatedPRs": [
+        4
+      ],
+      "result": "PR #4 با merge commit fb3a56e Merge شد. پس از Merge: lint سبز، تست‌های واحد ۱۲/۱۲ سبز، بیلد production سبز، index.html برابر ۸۹۳۸ بایت (بودجه ۲۰KB) و بدون srcdoc. هیچ آسیبی به پروژه نرسید.",
+      "promptQualityScore": 79,
+      "promptQualityProfile": "operational",
+      "promptQualityNote": "دستور کوتاه و مشخص (PR مشخص، اقدام مشخص)؛ در پروفایل operational امتیاز گرفت. کامل بودن/تست‌پذیری ذاتاً پایین است چون دستور کوتاه بود — این عیب نیست، مقیاس مأموریت بود.",
+      "executionImpactScore": 95,
+      "executionImpactNote": "Merge تمیز (MERGEABLE/CLEAN، چک verify-and-build سبز) + راستی‌آزمایی پس از Merge. ۵ امتیاز کسر شد چون هیچ Review/Approval ثبت‌شده‌ای وجود ندارد (شکاف فرآیندی، نه خطای اجرا).",
+      "problemStatus": "tested",
+      "status": "complete",
+      "evidence": [
+        "gh pr view 4 (MERGED, mergedBy MrOsram)",
+        "npm run lint",
+        "npm test (12/12)",
+        "npm run build (Build ID + 22 فایل atomic shell)"
+      ]
+    },
+    {
+      "id": "M-2026-002",
+      "title": "پیاده‌سازی AIPC — Agent Intelligence & Performance Core (MASTER PROMPT)",
+      "promptAuthor": {
+        "name": "نامشخص (کاربر نشست)",
+        "reason": "هویت GitHub کاربر در این محیط قابل اثبات نیست؛ حدس زده نشده است."
+      },
+      "executor": {
+        "name": "Agent (Arena session)",
+        "type": "agent",
+        "note": "طراحی و پیاده‌سازی توسط Agent در همین نشست؛ هویت commit در GitHub به‌خاطر sandbox برابر MrOsram است."
+      },
+      "contributors": [
+        {
+          "name": "Agent (Arena session)",
+          "role": "طراحی معماری، پیاده‌سازی اسکریپت‌ها/داده‌ها/مستندات، تست‌ها",
+          "evidence": "فایل‌های .agent-intelligence/ در همین PR"
+        }
+      ],
+      "reviewers": [],
+      "approvers": [],
+      "merger": {
+        "name": "نامشخص (در انتظار Merge)",
+        "reason": "PR این مأموریت هنوز Merge نشده است؛ Merge کننده پس از Merge در به‌روزرسانی بعدی ثبت می‌شود."
+      },
+      "date": "2026-12-05",
+      "relatedPRs": [
+        5
+      ],
+      "result": "زیرسیستم AIPC به‌صورت افزایشی داخل Repository ساخته شد: منبع واحد داده (data/*.json)، موتور امتیازدهی/دسته‌بندی/اعتبارسنجی (scripts/)، حافظه دائمی، تحلیل واقعی PRهای ۱ تا ۴، Scorecard تیم با شواهد، اتصال دائمی از طریق AGENTS.md و مانیتورینگ PR در CI. تست‌های AIPC و اعتبارسنجی سبز؛ تست‌های موجود پروژه دست‌نخورده سبز ماندند.",
+      "promptQualityScore": 84.75,
+      "promptQualityProfile": "general",
+      "promptQualityNote": "ارزیابی کامل در prompts/evaluations/M-2026-002.md. نقاط قوت: پوشش جامع، امنیت/صداقت داده، معیارهای پذیرش. ابهام‌ها: دامنهٔ «تحقیق مستقل»، وزن‌های ثابت برای همهٔ مأموریت‌ها (با پروفایل‌ها حل شد)، امتیازدهی افراد با دادهٔ کم (با سطح اطمینان حل شد). هیچ تصمیم فنی کشنده‌ای در پرامپت نبود؛ انطباق‌های لازم در memory/decisions.md ثبت شده است.",
+      "executionImpactScore": 88,
+      "executionImpactNote": "همهٔ ۱۲ معیار پذیرش با تست/شواهد بررسی شد (reports/project/self-evaluation.md). کسر امتیاز بابت: مانیتورینگ لحظه‌ای نیست (CI + اسکریپت است)، دادهٔ Review برای امتیازدهی تیم وجود ندارد (اطمینان متوسط-پایین اعلام شد)، تحقیق خارجی محدود به ابزارهای در دسترس بود.",
+      "problemStatus": "tested",
+      "status": "complete",
+      "evidence": [
+        "node --test .agent-intelligence/tests/*.test.mjs (سبز)",
+        "node .agent-intelligence/scripts/validate.mjs (OK)",
+        "node .agent-intelligence/scripts/sync-github.mjs (۴ PR واقعی)",
+        "npm test پروژه (۱۲/۱۲، بدون تغییر)",
+        "رفع باگ hang شدن e2e بدون مرورگر در tests/e2e/smoke.mjs و auto-update.mjs (resolveChromium قبل از listen سرور) — lint و unit پس از اصلاح سبز"
+      ],
+      "notes": "شمارهٔ PR (5) پس از باز کردن PR با sync-github.mjs در رکورد ثبت شد — نمونهٔ زندهٔ چرخهٔ مانیتورینگ."
+    },
+    {
+      "id": "M-2026-000-R1",
+      "title": "استخراج ماژولار پروژه و کاهش ۸۶٪ حجم اولیه (بازبینی گذشته‌نگر)",
+      "promptAuthor": {
+        "name": "نامشخص",
+        "reason": "هیچ رکورد پرامپتی برای این PR در Repository وجود ندارد؛ حدس زده نشده است."
+      },
+      "executor": {
+        "name": "arena-agent (Co-author) + MrOsram",
+        "type": "agent",
+        "note": "نویسندگان کامیت از GitHub؛ تفکیک دقیق سهم هر یک از روی دادهٔ موجود ممکن نیست."
+      },
+      "contributors": [
+        {
+          "name": "MrOsram",
+          "role": "نویسندهٔ PR و Merge کننده",
+          "evidence": "gh pr view 1"
+        },
+        {
+          "name": "arena-agent",
+          "role": "Co-author کامیت",
+          "evidence": "gh pr view 1: authors"
+        }
+      ],
+      "reviewers": [],
+      "approvers": [],
+      "merger": {
+        "name": "MrOsram",
+        "evidence": "gh pr view 1: mergedBy"
+      },
+      "date": "2026-12-05",
+      "relatedPRs": [
+        1
+      ],
+      "result": "مونولیت ۳.۴۷ مگابایتی به اپ ماژولار esbuild تبدیل شد؛ Lighthouse Performance از ۴۱ به ۹۶ و حجم انتقال اولیه ۸۶٪ کاهش یافت (docs/PERFORMANCE.md). چک verify-and-build سبز بود.",
+      "promptQualityScore": null,
+      "promptQualityNote": "رکورد پرامپت موجود نیست؛ امتیاز داده نشده تا جعل نشود.",
+      "executionImpactScore": null,
+      "executionImpactNote": "بازبینی گذشته‌نگر؛ شواهد کافی برای امتیاز دقیق در دسترس نیست.",
+      "problemStatus": "tested",
+      "status": "retrospective",
+      "evidence": [
+        "gh pr view 1 (MERGED, +16466/−0, 161 فایل)",
+        "docs/PERFORMANCE.md"
+      ]
+    },
+    {
+      "id": "M-2026-000-R2",
+      "title": "اصلاح مجوز Pages در جاب deploy (بازبینی گذشته‌نگر)",
+      "promptAuthor": {
+        "name": "نامشخص",
+        "reason": "هیچ رکورد پرامپتی برای این PR در Repository وجود ندارد؛ حدس زده نشده است."
+      },
+      "executor": {
+        "name": "arena-agent (Co-author) + MrOsram",
+        "type": "agent",
+        "note": "نویسندگان کامیت از GitHub؛ تفکیک دقیق سهم هر یک از روی دادهٔ موجود ممکن نیست."
+      },
+      "contributors": [
+        {
+          "name": "MrOsram",
+          "role": "نویسندهٔ PR و Merge کننده",
+          "evidence": "gh pr view 2"
+        },
+        {
+          "name": "arena-agent",
+          "role": "Co-author کامیت",
+          "evidence": "gh pr view 2: authors"
+        }
+      ],
+      "reviewers": [],
+      "approvers": [],
+      "merger": {
+        "name": "MrOsram",
+        "evidence": "gh pr view 2: mergedBy"
+      },
+      "date": "2026-12-05",
+      "relatedPRs": [
+        2
+      ],
+      "result": "مجوز pages:write به جاب deploy منتقل و اکشن‌های Pages ارتقا یافت. چک verify-and-build سبز بود.",
+      "promptQualityScore": null,
+      "promptQualityNote": "رکورد پرامپت موجود نیست؛ امتیاز داده نشده تا جعل نشود.",
+      "executionImpactScore": null,
+      "executionImpactNote": "بازبینی گذشته‌نگر؛ شواهد کافی برای امتیاز دقیق در دسترس نیست.",
+      "problemStatus": "fixed",
+      "status": "retrospective",
+      "evidence": [
+        "gh pr view 2 (MERGED, +23/−11, ۱ فایل)"
+      ]
+    },
+    {
+      "id": "M-2026-000-R3",
+      "title": "فعال‌سازی خودکار GitHub Pages در اولین انتشار (بازبینی گذشته‌نگر)",
+      "promptAuthor": {
+        "name": "نامشخص",
+        "reason": "هیچ رکورد پرامپتی برای این PR در Repository وجود ندارد؛ حدس زده نشده است."
+      },
+      "executor": {
+        "name": "arena-agent (Co-author) + MrOsram",
+        "type": "agent",
+        "note": "نویسندگان کامیت از GitHub؛ تفکیک دقیق سهم هر یک از روی دادهٔ موجود ممکن نیست."
+      },
+      "contributors": [
+        {
+          "name": "MrOsram",
+          "role": "نویسندهٔ PR و Merge کننده",
+          "evidence": "gh pr view 3"
+        },
+        {
+          "name": "arena-agent",
+          "role": "Co-author کامیت",
+          "evidence": "gh pr view 3: authors"
+        }
+      ],
+      "reviewers": [],
+      "approvers": [],
+      "merger": {
+        "name": "MrOsram",
+        "evidence": "gh pr view 3: mergedBy"
+      },
+      "date": "2026-12-05",
+      "relatedPRs": [
+        3
+      ],
+      "result": "ساخت خودکار سایت Pages در اولین deploy فعال شد (build_type=workflow). چک verify-and-build سبز بود.",
+      "promptQualityScore": null,
+      "promptQualityNote": "رکورد پرامپت موجود نیست؛ امتیاز داده نشده تا جعل نشود.",
+      "executionImpactScore": null,
+      "executionImpactNote": "بازبینی گذشته‌نگر؛ شواهد کافی برای امتیاز دقیق در دسترس نیست.",
+      "problemStatus": "fixed",
+      "status": "retrospective",
+      "evidence": [
+        "gh pr view 3 (MERGED, +2/−0, ۱ فایل)"
+      ]
+    }
+  ]
+}

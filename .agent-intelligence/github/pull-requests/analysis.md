@@ -1,0 +1,55 @@
+# تحلیل Pull Requestها (تولیدشده خودکار — دست‌نخورده ویرایش نکنید)
+
+- آخرین همگام‌سازی: `2026-12-05T08:32:14.771Z`
+- منبع: GitHub API از طریق `gh` CLI (دادهٔ زنده، نه حدس).
+- توجه: «تأیید» (Approval)، «Merge» و «کیفیت واقعی کد» سه مفهوم جدا هستند و در دسته‌بندی با هم قاطی نشده‌اند.
+
+## همهٔ Pull Requestها
+
+| # | عنوان | نویسنده | وضعیت | دسته | تأییدها | Merge توسط | ایجاد | Merge | فایل‌ها | +/− |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [#5](https://github.com/MrOsram/Isfahan-Project/pull/5) | feat(aipc): Agent Intelligence & Performance Core — زیرسیستم دائمی هوش و عملکرد Agent | MrOsram | OPEN | در انتظار بررسی | 0 | — | 2026-12-05T08:31:59Z | — | 59 | +2696/−2 |
+| [#4](https://github.com/MrOsram/Isfahan-Project/pull/4) | perf(images,pwa): بهینه‌سازی ریشه‌ای تصاویر (−۶۱٪ حجم، صفر oversized) و آپدیت بی‌صدای اتمیک PWA | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T07:29:48Z | 2026-12-05T08:00:04Z | 27 | +4501/−130 |
+| [#3](https://github.com/MrOsram/Isfahan-Project/pull/3) | ci: فعال‌سازی خودکار GitHub Pages در اولین انتشار | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T05:36:04Z | 2026-12-05T05:36:07Z | 1 | +2/−0 |
+| [#2](https://github.com/MrOsram/Isfahan-Project/pull/2) | ci: اصلاح مجوز pages در جاب deploy و ارتقای اکشن‌های Pages | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T05:34:11Z | 2026-12-05T05:34:39Z | 1 | +23/−11 |
+| [#1](https://github.com/MrOsram/Isfahan-Project/pull/1) | استخراج ماژولار پروژه، کاهش ۸۶٪ حجم اولیه و آماده‌سازی انتشار GitHub Pages | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T01:48:21Z | 2026-12-05T05:32:30Z | 161 | +16466/−0 |
+
+## دسته‌بندی
+
+### تأییدشده و Merge شده (0)
+
+موردی نیست.
+
+### تأییدشده اما Merge نشده (0)
+
+موردی نیست.
+
+### Merge شده بدون Approval ثبت‌شده (4)
+
+- [#4](https://github.com/MrOsram/Isfahan-Project/pull/4) — perf(images,pwa): بهینه‌سازی ریشه‌ای تصاویر (−۶۱٪ حجم، صفر oversized) و آپدیت بی‌صدای اتمیک PWA (MrOsram)
+- [#3](https://github.com/MrOsram/Isfahan-Project/pull/3) — ci: فعال‌سازی خودکار GitHub Pages در اولین انتشار (MrOsram)
+- [#2](https://github.com/MrOsram/Isfahan-Project/pull/2) — ci: اصلاح مجوز pages در جاب deploy و ارتقای اکشن‌های Pages (MrOsram)
+- [#1](https://github.com/MrOsram/Isfahan-Project/pull/1) — استخراج ماژولار پروژه، کاهش ۸۶٪ حجم اولیه و آماده‌سازی انتشار GitHub Pages (MrOsram)
+
+### ردشده (بسته‌شده با درخواست تغییرات) (0)
+
+موردی نیست.
+
+### بسته‌شده بدون Merge (0)
+
+موردی نیست.
+
+### در انتظار بررسی (1)
+
+- [#5](https://github.com/MrOsram/Isfahan-Project/pull/5) — feat(aipc): Agent Intelligence & Performance Core — زیرسیستم دائمی هوش و عملکرد Agent (MrOsram)
+
+### دارای درخواست تغییرات (0)
+
+موردی نیست.
+
+## مشارکت‌کنندگان واقعی (از نویسندگان کامیت‌ها)
+
+- **MrOsram**: مشارکت در PRهای #5، #4، #3، #2، #1
+- **arena-agent**: مشارکت در PRهای #5، #4، #3، #2، #1
+
+> این فایل با هر اجرای `sync-github.mjs` بازنویسی می‌شود. ارزیابی کیفی (Quality/Impact) در `data/pull-requests.json` به‌صورت دستی و با ذکر شاهد تکمیل می‌شود، نه در این فایل.
