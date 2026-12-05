@@ -1,6 +1,6 @@
 # تحلیل Pull Requestها (تولیدشده خودکار — دست‌نخورده ویرایش نکنید)
 
-- آخرین همگام‌سازی: `2026-12-05T12:19:40.307Z`
+- آخرین همگام‌سازی: `2026-12-05T12:33:27.532Z`
 - منبع: GitHub API از طریق `gh` CLI (دادهٔ زنده، نه حدس).
 - توجه: «تأیید» (Approval)، «Merge» و «کیفیت واقعی کد» سه مفهوم جدا هستند و در دسته‌بندی با هم قاطی نشده‌اند.
 
@@ -8,7 +8,7 @@
 
 | # | عنوان | نویسنده | وضعیت | دسته | تأییدها | Merge توسط | ایجاد | Merge | فایل‌ها | +/− |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [#7](https://github.com/MrOsram/Isfahan-Project/pull/7) | chore(aipc): post-merge bookkeeping — record PR #6 merger + sync snapshot | MrOsram | OPEN | در انتظار بررسی | 0 | — | 2026-12-05T12:19:22Z | — | 8 | +30/−29 |
+| [#7](https://github.com/MrOsram/Isfahan-Project/pull/7) | chore(aipc): post-merge bookkeeping — record PR #6 merger + sync snapshot | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T12:19:22Z | 2026-12-05T12:28:10Z | 8 | +81/−31 |
 | [#6](https://github.com/MrOsram/Isfahan-Project/pull/6) | fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5 | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T11:58:02Z | 2026-12-05T12:06:13Z | 15 | +229/−36 |
 | [#5](https://github.com/MrOsram/Isfahan-Project/pull/5) | feat(aipc): Agent Intelligence & Performance Core — زیرسیستم دائمی هوش و عملکرد Agent | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T08:31:59Z | 2026-12-05T10:13:07Z | 59 | +2911/−2 |
 | [#4](https://github.com/MrOsram/Isfahan-Project/pull/4) | perf(images,pwa): بهینه‌سازی ریشه‌ای تصاویر (−۶۱٪ حجم، صفر oversized) و آپدیت بی‌صدای اتمیک PWA | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T07:29:48Z | 2026-12-05T08:00:04Z | 27 | +4501/−130 |
@@ -26,8 +26,9 @@
 
 موردی نیست.
 
-### Merge شده بدون Approval ثبت‌شده (6)
+### Merge شده بدون Approval ثبت‌شده (7)
 
+- [#7](https://github.com/MrOsram/Isfahan-Project/pull/7) — chore(aipc): post-merge bookkeeping — record PR #6 merger + sync snapshot (MrOsram)
 - [#6](https://github.com/MrOsram/Isfahan-Project/pull/6) — fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5 (MrOsram)
 - [#5](https://github.com/MrOsram/Isfahan-Project/pull/5) — feat(aipc): Agent Intelligence & Performance Core — زیرسیستم دائمی هوش و عملکرد Agent (MrOsram)
 - [#4](https://github.com/MrOsram/Isfahan-Project/pull/4) — perf(images,pwa): بهینه‌سازی ریشه‌ای تصاویر (−۶۱٪ حجم، صفر oversized) و آپدیت بی‌صدای اتمیک PWA (MrOsram)
@@ -43,9 +44,9 @@
 
 موردی نیست.
 
-### در انتظار بررسی (1)
+### در انتظار بررسی (0)
 
-- [#7](https://github.com/MrOsram/Isfahan-Project/pull/7) — chore(aipc): post-merge bookkeeping — record PR #6 merger + sync snapshot (MrOsram)
+موردی نیست.
 
 ### دارای درخواست تغییرات (0)
 

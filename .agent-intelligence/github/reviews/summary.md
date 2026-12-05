@@ -4,11 +4,11 @@
 
 ## PR #7 — chore(aipc): post-merge bookkeeping — record PR #6 merger + sync snapshot
 
-- نویسنده: MrOsram | وضعیت: OPEN | دسته: در انتظار بررسی
+- نویسنده: MrOsram | وضعیت: MERGED | دسته: Merge شده بدون Approval ثبت‌شده
 - بررسی‌کنندگان ثبت‌شده: هیچ‌کدام (ثبت نشده)
 - تأییدهای ثبت‌شده (APPROVED): 0
 - reviewDecision: 
-- Merge توسط: —
+- Merge توسط: MrOsram
 
 ## PR #6 — fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5
 
