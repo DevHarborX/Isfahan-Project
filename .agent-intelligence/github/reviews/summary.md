@@ -2,13 +2,21 @@
 
 استخراج زنده از GitHub. خالی بودن یعنی «هیچ Review ثبت‌شده‌ای در GitHub نیست»، نه اینکه بررسی انجام نشده باشد.
 
-## PR #5 — feat(aipc): Agent Intelligence & Performance Core — زیرسیستم دائمی هوش و عملکرد Agent
+## PR #6 — fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5
 
 - نویسنده: MrOsram | وضعیت: OPEN | دسته: در انتظار بررسی
 - بررسی‌کنندگان ثبت‌شده: هیچ‌کدام (ثبت نشده)
 - تأییدهای ثبت‌شده (APPROVED): 0
 - reviewDecision: 
 - Merge توسط: —
+
+## PR #5 — feat(aipc): Agent Intelligence & Performance Core — زیرسیستم دائمی هوش و عملکرد Agent
+
+- نویسنده: MrOsram | وضعیت: MERGED | دسته: Merge شده بدون Approval ثبت‌شده
+- بررسی‌کنندگان ثبت‌شده: هیچ‌کدام (ثبت نشده)
+- تأییدهای ثبت‌شده (APPROVED): 0
+- reviewDecision: 
+- Merge توسط: MrOsram
 
 ## PR #4 — perf(images,pwa): بهینه‌سازی ریشه‌ای تصاویر (−۶۱٪ حجم، صفر oversized) و آپدیت بی‌صدای اتمیک PWA
 
