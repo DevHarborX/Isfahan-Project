@@ -1,4 +1,6 @@
-# پروفایل عضو تیم: Arman (MrOsram)
+# پروفایل هویت فنی: MrOsram (alias آرمان خراسانی‌نیا)
+
+> این شناسهٔ GitHub و شناسهٔ قدیمی `mrosram` متعلق به عضو canonical `khorasani-nia` است؛ خود فرد هم‌ارزی را در M-2026-006 صریحاً اعلام کرد. شخص/سهم جداگانه نیست. پروفایل canonical: [`khorasani-nia.md`](khorasani-nia.md).
 
 | فیلد | مقدار |
 |---|---|

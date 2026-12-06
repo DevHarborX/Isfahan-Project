@@ -1,12 +1,15 @@
 {
-  "note": "فقط Skillهایی که واقعاً در این محیط در دسترس و برای این پروژه مرتبط هستند. قابلیت‌های نامرتبط محیط (مثل تولید تصویر/صدا) عمداً ثبت نشده‌اند. وضعیت «استفاده‌شده» فقط وقتی ثبت می‌شود که واقعاً در یک مأموریت استفاده شده باشد.",
+  "note": "وضعیت هر Skill با تفکیک دسترسی در sandbox جاری از پیکربندی/دسترسی محیط تیمی ثبت می‌شود. «استفاده‌شده» فقط وقتی ثبت می‌شود که واقعاً در مأموریتی به کار رفته باشد؛ پیکربندی ابزار به‌تنهایی استفادهٔ واقعی محسوب نمی‌شود.",
   "skills": [
     {
       "id": "shell",
       "name": "Shell (bash)",
       "description": "اجرای دستورات، git، npm و ابزارهای CLI پروژه",
       "available": true,
-      "usedInMissions": ["M-2026-001", "M-2026-002"],
+      "usedInMissions": [
+        "M-2026-001",
+        "M-2026-002"
+      ],
       "experience": "قابل اعتماد برای git/gh/npm؛ همهٔ دستورات این مأموریت از همین مسیر اجرا شد."
     },
     {
@@ -14,7 +17,9 @@
       "name": "File operations (read/write/edit)",
       "description": "خواندن، نوشتن و ویرایش فایل‌های Repository",
       "available": true,
-      "usedInMissions": ["M-2026-002"],
+      "usedInMissions": [
+        "M-2026-002"
+      ],
       "experience": "برای ساخت کل ساختار .agent-intelligence استفاده شد؛ بدون آسیب به فایل‌های موجود پروژه."
     },
     {
@@ -22,7 +27,10 @@
       "name": "GitHub CLI (gh)",
       "description": "مشاهده و مدیریت PRها، بررسی وضعیت Merge و چک‌ها",
       "available": true,
-      "usedInMissions": ["M-2026-001", "M-2026-002"],
+      "usedInMissions": [
+        "M-2026-001",
+        "M-2026-002"
+      ],
       "experience": "احراز هویت به‌عنوان MrOsram؛ داده‌های PRهای ۱ تا ۴ از همین مسیر استخراج شد. مبنای scripts/sync-github.mjs."
     },
     {
@@ -30,7 +38,10 @@
       "name": "Node.js toolchain (node/npm)",
       "description": "lint، تست واحد، بیلد و اجرای اسکریپت‌های AIPC",
       "available": true,
-      "usedInMissions": ["M-2026-001", "M-2026-002"],
+      "usedInMissions": [
+        "M-2026-001",
+        "M-2026-002"
+      ],
       "experience": "Node 22؛ lint و ۱۲ تست واحد و بیلد پس از Merge PR #4 سبز ماند. اسکریپت‌های AIPC فقط از stdlib استفاده می‌کنند (بدون وابستگی جدید)."
     },
     {
@@ -38,7 +49,9 @@
       "name": "Web research (search/fetch)",
       "description": "جست‌وجو و خواندن منابع خارجی برای تصمیم‌گیری",
       "available": true,
-      "usedInMissions": ["M-2026-002"],
+      "usedInMissions": [
+        "M-2026-002"
+      ],
       "experience": "برای بررسی قرارداد AGENTS.md استفاده شد (R-001). نتایج در research/ ثبت شده‌اند."
     },
     {
@@ -48,6 +61,24 @@
       "available": true,
       "usedInMissions": [],
       "experience": "در این مأموریت استفاده نشد (نیاز نبود)؛ تجربه‌ای ثبت نشده است تا ادعای بی‌پایه نشود."
+    },
+    {
+      "id": "chromium-visual-inspection",
+      "name": "Playwright + Chromium visual inspection",
+      "description": "Open the local site in Chromium, check DOM/console/network, capture screenshots using npm run browser:inspect.",
+      "available": false,
+      "teamEnvironmentAvailable": true,
+      "usedInMissions": [],
+      "experience": "Playwright 1.65.2 dependency and scripts are configured; the current sandbox does not have a Chromium binary installed, so real visual inspection must run in the provisioned Dev Container after its postCreate install."
+    },
+    {
+      "id": "external-repository-workbench",
+      "name": "Isolated external repository and skill workbench",
+      "description": "Clone full Git repositories outside this project, inspect SKILL.md manifests, install supported dependency stacks, and execute commands in each actual checkout.",
+      "available": true,
+      "teamEnvironmentAvailable": true,
+      "usedInMissions": [],
+      "experience": "The workbench CLI and Dev Container setup are implemented. No third-party repository has been provided or installed yet; installing a dependency set will be verified against the first repository the owner requests."
     }
   ]
 }

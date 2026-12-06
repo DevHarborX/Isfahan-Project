@@ -23,6 +23,20 @@ npm run preview
 
 همهٔ اسکریپت‌ها روی `0.0.0.0:4173` اجرا می‌شوند و برای پیش‌نمایش پشت پراکسی مناسب‌اند. در توسعه می‌توانید هر دو آدرس `http://localhost:4173/` و `http://localhost:4173/Isfahan-Project/` را باز کنید تا مسیرهای نسبی دقیقاً مثل GitHub Pages کار کنند.
 
+## محیط تیم برای Chromium و ابزارهای Agent
+
+برای محیط یکسان بین اعضای تیم، پروژه را با **Dev Container** (VS Code) یا **GitHub Codespaces** باز کنید. `.devcontainer/devcontainer.json` Node، Python، Go، Rust، Java، GitHub CLI، Docker-in-Docker و Chromium/Playwright را فراهم می‌کند. اجرای `npm run dev` پورت 4173 را فوروارد می‌کند تا سایت در مرورگر شما زنده باز شود؛ Agent هم می‌تواند با Chromium صفحه را تحلیل و screenshot بگیرد.
+
+مخازن و Skillهای خارجی را می‌توان در workbench پایدارِ جدا از این مخزن نصب و واقعاً اجرا کرد:
+
+```bash
+npm run toolbox -- add https://github.com/OWNER/REPOSITORY.git --install
+npm run toolbox -- inspect REPOSITORY
+npm run toolbox -- run REPOSITORY -- npm test
+```
+
+توضیحات کامل، نصب محلی بدون Container، مرور Skillهای `SKILL.md` و ملاحظات امنیتی در [`docs/TEAM-AGENT-WORKBENCH.md`](docs/TEAM-AGENT-WORKBENCH.md) است. تنظیم Dev Container بین همهٔ اعضا مشترک و نسخه‌بندی‌شده است؛ workbench volume هر عضو جداست تا repositoryهای خارجی و dependencyهایشان بی‌اجازه وارد Git نشوند.
+
 ## دستورهای کیفیت و تست
 
 ```bash

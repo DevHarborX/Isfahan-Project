@@ -17,7 +17,8 @@
         {
           "name": "MrOsram",
           "role": "نویسندهٔ PR و Merge کننده",
-          "evidence": "gh pr view 4: author و mergedBy"
+          "evidence": "gh pr view 4: author و mergedBy",
+          "memberId": "khorasani-nia"
         },
         {
           "name": "arena-agent",
@@ -29,7 +30,8 @@
       "approvers": [],
       "merger": {
         "name": "MrOsram",
-        "evidence": "gh pr view 4: mergedBy = MrOsram در 2026-12-05T08:00:04Z"
+        "evidence": "gh pr view 4: mergedBy = MrOsram در 2026-12-05T08:00:04Z",
+        "memberId": "khorasani-nia"
       },
       "date": "2026-12-05",
       "relatedPRs": [
@@ -73,7 +75,8 @@
       "approvers": [],
       "merger": {
         "name": "MrOsram",
-        "evidence": "gh pr view 5: mergedBy = MrOsram در 2026-12-05T10:13:07Z، merge commit 5f5c06b"
+        "evidence": "gh pr view 5: mergedBy = MrOsram در 2026-12-05T10:13:07Z، merge commit 5f5c06b",
+        "memberId": "khorasani-nia"
       },
       "date": "2026-12-05",
       "relatedPRs": [
@@ -117,14 +120,16 @@
         {
           "name": "MrOsram",
           "role": "Merge کنندهٔ PR #5 (شواهد مأموریت قبلی)",
-          "evidence": "gh pr view 5: mergedBy = MrOsram"
+          "evidence": "gh pr view 5: mergedBy = MrOsram",
+          "memberId": "khorasani-nia"
         }
       ],
       "reviewers": [],
       "approvers": [],
       "merger": {
         "name": "MrOsram",
-        "evidence": "gh pr view 6: mergedBy = MrOsram در 2026-12-05T12:06:13Z (c19f1dc)؛ gh pr view 7: mergedBy = MrOsram در 2026-12-05T12:28:10Z (bc8d3e2)؛ gh pr view 8: mergedBy = MrOsram در 2026-12-05T12:49:36Z (a3f5998)."
+        "evidence": "gh pr view 6: mergedBy = MrOsram در 2026-12-05T12:06:13Z (c19f1dc)؛ gh pr view 7: mergedBy = MrOsram در 2026-12-05T12:28:10Z (bc8d3e2)؛ gh pr view 8: mergedBy = MrOsram در 2026-12-05T12:49:36Z (a3f5998).",
+        "memberId": "khorasani-nia"
       },
       "date": "2026-12-05",
       "relatedPRs": [
@@ -165,7 +170,8 @@
         {
           "name": "MrOsram",
           "role": "نویسندهٔ PR و Merge کننده",
-          "evidence": "gh pr view 1"
+          "evidence": "gh pr view 1",
+          "memberId": "khorasani-nia"
         },
         {
           "name": "arena-agent",
@@ -177,7 +183,8 @@
       "approvers": [],
       "merger": {
         "name": "MrOsram",
-        "evidence": "gh pr view 1: mergedBy"
+        "evidence": "gh pr view 1: mergedBy",
+        "memberId": "khorasani-nia"
       },
       "date": "2026-12-05",
       "relatedPRs": [
@@ -211,7 +218,8 @@
         {
           "name": "MrOsram",
           "role": "نویسندهٔ PR و Merge کننده",
-          "evidence": "gh pr view 2"
+          "evidence": "gh pr view 2",
+          "memberId": "khorasani-nia"
         },
         {
           "name": "arena-agent",
@@ -223,7 +231,8 @@
       "approvers": [],
       "merger": {
         "name": "MrOsram",
-        "evidence": "gh pr view 2: mergedBy"
+        "evidence": "gh pr view 2: mergedBy",
+        "memberId": "khorasani-nia"
       },
       "date": "2026-12-05",
       "relatedPRs": [
@@ -256,7 +265,8 @@
         {
           "name": "MrOsram",
           "role": "نویسندهٔ PR و Merge کننده",
-          "evidence": "gh pr view 3"
+          "evidence": "gh pr view 3",
+          "memberId": "khorasani-nia"
         },
         {
           "name": "arena-agent",
@@ -268,7 +278,8 @@
       "approvers": [],
       "merger": {
         "name": "MrOsram",
-        "evidence": "gh pr view 3: mergedBy"
+        "evidence": "gh pr view 3: mergedBy",
+        "memberId": "khorasani-nia"
       },
       "date": "2026-12-05",
       "relatedPRs": [
@@ -283,6 +294,226 @@
       "status": "retrospective",
       "evidence": [
         "gh pr view 3 (MERGED, +2/−0, ۱ فایل)"
+      ]
+    },
+    {
+      "id": "M-2026-004",
+      "title": "افزودن واحدهای سهم نسبی درآمد و الزام احراز هویت چندباره",
+      "promptAuthor": {
+        "name": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "evidence": "اعلام صریح نام و نام خانوادگی کامل در گفتگو در پاسخ به درخواست چندبارهٔ احراز هویت."
+      },
+      "executor": {
+        "name": "Agent (Arena session)",
+        "type": "agent",
+        "note": "طراحی و تغییرات فایل‌ها توسط Agent در این نشست انجام شد؛ هویت commit احتمالی، هویت اجراکننده را تعیین نمی‌کند."
+      },
+      "contributors": [
+        {
+          "name": "Agent (Arena session)",
+          "role": "پیاده‌سازی schema، محاسبه‌گر، اعتبارسنجی، تست‌ها و مستندات سهم درآمد/هویت",
+          "evidence": "فایل‌های تغییرکرده در .agent-intelligence/ این مأموریت."
+        }
+      ],
+      "reviewers": [],
+      "approvers": [],
+      "merger": {
+        "name": "در انتظار Merge",
+        "note": "این تغییر هنوز در PR ادغام نشده است."
+      },
+      "date": "2026-12-06",
+      "relatedPRs": [],
+      "result": "ثبت منبع دادهٔ واحد برای ۱۲ عضو و مجموع اولیهٔ ۴٫۵۹ واحد، جداسازی واحد سهم از نمرهٔ عملکرد ۰–۱۰۰، محاسبهٔ نسبت/مبلغ فرضی، دفتر تغییرات افزایشی با شاهد، اجرای قانون احراز هویت چندباره برای همهٔ Agentهای وابسته و کار دستی، و افزودن تست/اعتبارسنجی. درآمد واقعی هنوز وجود ندارد. هیچ افزایش سهم جدیدی در این مأموریت ثبت نشده است.",
+      "identityDeclaration": {
+        "declaredFullName": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "askedTimes": 3,
+        "date": "2026-12-06",
+        "evidence": "نام کامل مستقیماً در گفتگو اعلام شد؛ سه درخواست برای اعلام نام کامل پیش از پاسخ ثبت شده بود."
+      },
+      "status": "complete",
+      "evidence": [
+        "data/revenue-shares.json: 12 واحد سهم اولیه؛ مجموع 4.59 و baseline حفظ‌شده.",
+        "scripts/lib.mjs: محاسبه، اعتبارسنجی ledger و اعمال افزایش مشروط.",
+        "scripts/revenue-share.mjs: محاسبه‌گر و ثبت افزایش مستند.",
+        "tests/revenue-share.test.mjs: تست محاسبه و قواعد افزایش.",
+        "AGENTS.md, CORE.md, policies/attribution.md, evaluation.md, security.md: قانون هویت تکرارشده."
+      ],
+      "notes": "اعلام نام کامل، احراز هویت برای انتساب‌های بعدی است. این اعلام به‌تنهایی کار مفید جدیدی نیست و هیچ افزایش واحد سهم در پی نداشت."
+    },
+    {
+      "id": "M-2026-005",
+      "title": "محیط تیمی Chromium و workbench واقعی برای repository/Skill خارجی",
+      "promptAuthor": {
+        "name": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "evidence": "اعلام صریح نام کامل در نشست قبلی، پس از درخواست چندباره."
+      },
+      "executor": {
+        "name": "Agent (Arena session)",
+        "type": "agent",
+        "note": "پیاده‌سازی تنظیمات محیط، ابزارها و مستندات."
+      },
+      "contributors": [
+        {
+          "name": "Agent (Arena session)",
+          "role": "ساخت Dev Container مشترک، CLI نصب/اجرا، ابزار Chromium/screenshot، مستندات و تست‌ها",
+          "evidence": "فایل‌های .devcontainer، scripts/browser-inspect.mjs، scripts/workbench.mjs، docs/TEAM-AGENT-WORKBENCH.md."
+        }
+      ],
+      "reviewers": [],
+      "approvers": [],
+      "merger": {
+        "name": "در انتظار Merge",
+        "note": "هیچ PR مشخصی برای Merge ارائه نشده و این تغییر روی شاخهٔ فعال باقی است."
+      },
+      "date": "2026-12-06",
+      "relatedPRs": [],
+      "result": "پیکربندی Dev Container نسخه‌بندی‌شده برای اعضای تیم با Node/Python/Go/Rust/Java/Docker/GitHub CLI، نصب Chromium و Playwright، forward پورت preview و volume جدا از Git برای ابزار/repository خارجی افزوده شد. CLI می‌تواند repo را کامل clone کند، dependency/buildهای شناسایی‌شده را با opt-in نصب کند، Skillها را پیدا کند و command واقعی را داخل checkout اجرا کند. اسکریپت browser-inspect صفحه را در Chromium باز می‌کند، خطاها را ثبت و screenshot می‌گیرد. در sandbox فعلی Chromium باینری موجود نیست و Dev Container boot نشده؛ پس مرور بصری واقعی و نصب/اجرای یک repository خارجی هنوز روی این sandbox تأیید نشده‌اند. هیچ repository خارجی حدس/دانلود نشده است. اعتبارسنجی: lint، ۱۲ تست واحد، build و ۲۹ تست AIPC سبز؛ preview پورت 4173 پاسخ 200 داد. Chromium در sandbox فعلی نصب نبود، پس e2e تصویری/screenshot اجرا نشد.",
+      "identityDeclaration": {
+        "declaredFullName": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "askedTimes": 3,
+        "date": "2026-12-06",
+        "evidence": "اعلام مستقیم پیشین؛ نام کامل در data/members.json ثبت شده است."
+      },
+      "status": "complete",
+      "evidence": [
+        ".devcontainer/devcontainer.json: ابزارهای تیم و نصب Chromium در postCreate.",
+        "scripts/browser-inspect.mjs: Chromium و screenshot واقعی (اجرا نیازمند browser install).",
+        "scripts/workbench.mjs: clone/inspect/install/run خارج از repository پروژه.",
+        "docs/TEAM-AGENT-WORKBENCH.md و README.md: راهنمای setup فردی/تیمی و محدودیت‌ها.",
+        "npm run lint, npm test, npm run build (پس از اجرا ثبت می‌شود).",
+        "npm run lint: سبز.",
+        "npm test: 12/12 سبز.",
+        "npm run build: سبز.",
+        "AIPC validate و AIPC tests: 29/29 سبز.",
+        "پورت preview 4173: پاسخ HTTP 200؛ زنده در preview محیط.",
+        "Chromium نصب نیست در sandbox فعلی؛ e2e بصری و screenshot اینجا اجرا نشد."
+      ]
+    },
+    {
+      "id": "M-2026-006",
+      "title": "ثبت تطبیق هویت مالک GitHub MrOsram با آرمان خراسانی‌نیا",
+      "promptAuthor": {
+        "name": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "evidence": "نام کامل او قبلاً مستقیماً اعلام شده بود؛ در این پیام تطبیق با GitHub ‏MrOsram را خودش صریحاً تأیید کرد."
+      },
+      "executor": {
+        "name": "Agent (Arena session)",
+        "type": "agent",
+        "note": "به‌روزرسانی cross-reference هویت در داده‌های AIPC."
+      },
+      "contributors": [
+        {
+          "name": "Agent (Arena session)",
+          "role": "ثبت نگاشت canonical/alias در داده‌ها و انتساب",
+          "evidence": "data/members.json, data/scores.json, data/missions.json, data/revenue-shares.json."
+        }
+      ],
+      "reviewers": [],
+      "approvers": [],
+      "merger": {
+        "name": "در انتظار Merge",
+        "note": "این تغییر روی شاخهٔ فعال است؛ PR مشخصی برای Merge در این پیام وجود ندارد."
+      },
+      "date": "2026-12-06",
+      "relatedPRs": [],
+      "result": "به اعلام مستقیم کاربر ثبت شد که مالک Repository با GitHub ‏MrOsram همان آرمان خراسانی‌نیا است. رکورد mrosram به alias رکورد canonical khorasani-nia تبدیل شد؛ GitHub identity و شواهد نقش‌های قدیمی به فرد canonical پیوند خوردند. نام‌های تاریخی prompt author که قبلاً نامشخص بوده‌اند حدس زده نشدند. امتیاز عملکرد ۰–۱۰۰ و سهم درآمد ۱٫۳۵ بدون تغییر ماندند.",
+      "identityDeclaration": {
+        "declaredFullName": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "githubUsername": "MrOsram",
+        "askedTimes": 3,
+        "date": "2026-12-06",
+        "evidence": "اعلام مستقیم خود فرد در گفتگو؛ نام کامل قبلاً پس از درخواست چندباره ثبت شده بود."
+      },
+      "status": "complete",
+      "evidence": [
+        "اعلام مستقیم: «مالک ریپازیتوری است MrOsram ≡ آرمان خراسانی‌نیا».",
+        "data/members.json: aliasOf و canonical identity linkage.",
+        "data/scores.json: memberId پیوند خورد؛ نمره‌ها دست‌نخورده ماندند.",
+        "data/revenue-shares.json: هویت به عضو ۱٫۳۵ واحدی پیوند خورد؛ مقدار سهم تغییر نکرد.",
+        "تاریخچهٔ نقش‌های GitHub در missions.json به memberId canonical پیوند خورد؛ prompt authorهای تاریخی ناشناخته حدس زده نشدند."
+      ]
+    },
+    {
+      "id": "M-2026-007",
+      "title": "سیاست امتیازدهی سخت‌گیرانه، ثبت هر پیام/تغییر و Merge مالک",
+      "promptAuthor": {
+        "name": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "evidence": "دو بار در همین درخواست نام کامل را در پاسخ احراز هویت تأیید کرد؛ متن دقیق درخواست در data/interactions.json ثبت است."
+      },
+      "executor": {
+        "name": "Agent (Arena session)",
+        "type": "agent",
+        "note": "پیاده‌سازی تغییرات سیاستی، داده، validator، تست و PR/merge در صورت قبولی checks."
+      },
+      "contributors": [
+        {
+          "name": "آرمان خراسانی‌نیا",
+          "memberId": "khorasani-nia",
+          "role": "طراحی سیاست: امتیازدهی سخت‌گیرانه، ثبت پیام/تغییر و سیاست مالک/اعضای دیگر",
+          "evidence": "MSG-2026-007 در data/interactions.json؛ پرامپت verbatim و دو پاسخ احراز هویت."
+        },
+        {
+          "name": "Agent (Arena session)",
+          "role": "تبدیل الزامات به policy، ledger، validator، tests و اجرای استاندارد PR/merge",
+          "evidence": "CHG-2026-007 و تست‌های AIPC/project."
+        }
+      ],
+      "reviewers": [],
+      "approvers": [],
+      "merger": {
+        "name": "در انتظار بررسی و Merge مالک",
+        "note": "درخواست صریح مالک است؛ PR فقط پس از تمام checks سبز و بدون دورزدن branch protection ادغام می‌شود."
+      },
+      "date": "2026-12-06",
+      "relatedPRs": [],
+      "promptQualityScore": 80,
+      "promptQualityProfile": "general",
+      "promptQualityNote": "ارزیابی سخت‌گیرانه در prompts/evaluations/M-2026-007.md: دستور روشن و ارزش بالا؛ کسر بابت ابهام در سازوکار دقیق امتیاز/ثبت/شرایط Merge و ریسک Merge خودکار. محدودیت‌ها با evidence-gates و branch protection در پیاده‌سازی پوشش داده شد.",
+      "executionImpactScore": 86,
+      "executionImpactNote": "86/100: interaction/change validation, strict score evidence, owner/non-owner merge policy all covered by 33/33 AIPC tests; project lint, 12/12 unit tests and production build passed. Deducted because current sandbox lacks Chromium/Dev Container, no real visual browser run, and PR CI/merge still pending.",
+      "problemStatus": "tested",
+      "status": "incomplete",
+      "identityDeclaration": {
+        "declaredFullName": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "askedTimes": 2,
+        "date": "2026-12-06",
+        "evidence": "دو بار از کاربر خواسته شد نام کامل را تأیید کند؛ هر دو پاسخ همان نام کامل canonical بود."
+      },
+      "interactionIds": [
+        "MSG-2026-007"
+      ],
+      "changeIds": [
+        "CHG-2026-007"
+      ],
+      "shareAdjustments": [
+        {
+          "memberId": "khorasani-nia",
+          "delta": 0.02,
+          "reason": "طراحی سیاستی که پس از پیاده‌سازی و اعتبارسنجی به حفاظت قابل اجرا از فایده‌محوری، ثبت تمام پیام‌ها/تغییرها و روند Merge تیم کمک کرد.",
+          "comparison": "ارزش سراسری اما غیرمستقیم این طراحی در قیاس با مبنای 1.35 واحدی و کار مهندسی مستقیم اعضا؛ افزایش بسیار کوچک 0.02 برای خود prompt/design، نه مالکیت یا ظاهر پیام.",
+          "evidence": "MSG-2026-007; CHG-2026-007; tests for interaction/relative-share; node --test .agent-intelligence/tests/*.test.mjs 33/33; npm test 12/12; npm run lint; npm run build.",
+          "askedTimes": 2
+        }
+      ],
+      "result": "سیاست سخت‌گیرانهٔ فایده‌محور برای همهٔ اعضا و Agentها، ثبت verbatim پیام با دو احراز هویت، دفتر تمام تغییرها با مسیر/عامل/فایده/شاهد، و Merge نقش‌محور مالک در برابر Pull/Merge دستی دیگران پیاده‌سازی شد. promptQualityScore=80/100؛ سهم طراح سیاست پس از تست +0.02 (آرمان 1.35→1.37، کل 4.59→4.61)، و امتیاز ۰–۱۰۰ Agent با شواهد محدود از 79.75 به 80.60 به‌روزرسانی شد (medium-low، self-review). Lint، 12 تست پروژه، build و 33 تست AIPC سبز هستند. منتظر PR CI و Merge مالک؛ screenshot/Dev Container در این sandbox قابل اجرا نیست.",
+      "evidence": [
+        "MSG-2026-007 in data/interactions.json: verbatim prompt, two exact identity requests and answers.",
+        "CHG-2026-007 in data/interactions.json: every changed path, strict usefulness analysis and scoring decision.",
+        "prompts/evaluations/M-2026-007.md: weighted prompt score 80/100.",
+        "data/revenue-shares.json ledger: +0.02 for canonical owner with current-message identity asks, comparison and test evidence.",
+        "data/scores.json: arena-agent modest criterion updates, cited evidence, medium-low self-review confidence.",
+        "node .agent-intelligence/scripts/validate.mjs: AIPC validation OK.",
+        "node --test .agent-intelligence/tests/*.test.mjs: 33/33 passed.",
+        "npm run lint: passed; npm test: 12/12 passed; npm run build: passed.",
+        "PR CI and merge pending; no Chromium visual run in this sandbox."
       ]
     }
   ]

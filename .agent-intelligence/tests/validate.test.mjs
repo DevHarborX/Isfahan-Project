@@ -22,6 +22,17 @@ test('sync-github.mjs --check runs against live GitHub without writing', () => {
   assert.match(out, /--check: no files written/);
 });
 
+test('MrOsram is an explicit alias of the canonical Arman Khorasani-Nia team identity', () => {
+  const members = JSON.parse(readFileSync(join(ROOT, '.agent-intelligence/data/members.json'), 'utf8'));
+  const byId = new Map(members.members.map((member) => [member.id, member]));
+  assert.equal(byId.get('mrosram')?.aliasOf, 'khorasani-nia');
+  assert.equal(byId.get('khorasani-nia')?.github, 'MrOsram');
+  const scores = JSON.parse(readFileSync(join(ROOT, '.agent-intelligence/data/scores.json'), 'utf8'));
+  assert.equal(scores.members.find((member) => member.id === 'mrosram')?.memberId, 'khorasani-nia');
+  const missions = JSON.parse(readFileSync(join(ROOT, '.agent-intelligence/data/missions.json'), 'utf8'));
+  assert.ok(missions.missions.find((mission) => mission.id === 'M-2026-006'));
+});
+
 test('AGENTS.md permanent connection exists and points to CORE.md', () => {
   const agents = readFileSync(join(ROOT, 'AGENTS.md'), 'utf8');
   assert.ok(agents.includes('.agent-intelligence/CORE.md'));
