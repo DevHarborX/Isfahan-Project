@@ -252,6 +252,7 @@ export async function buildSite({ prod = true, outDir: requestedOutDir, siteUrl:
     fs.writeFileSync(path.join(outDir, page.output), html);
   }
 
+  fs.copyFileSync(path.join(ROOT, "src/18116371.txt"), path.join(outDir, "18116371.txt"));
   copyDir(path.join(ROOT, "assets"), path.join(outDir, "assets"));
   fs.writeFileSync(path.join(outDir, ".nojekyll"), "");
   writeMetadata(outDir, siteUrl);
