@@ -1,6 +1,6 @@
 # تحلیل Pull Requestها (تولیدشده خودکار — دست‌نخورده ویرایش نکنید)
 
-- آخرین همگام‌سازی: `2026-12-06T12:18:35.568Z`
+- آخرین همگام‌سازی: `2026-12-06T12:27:02.358Z`
 - منبع: GitHub API از طریق `gh` CLI (دادهٔ زنده، نه حدس).
 - توجه: «تأیید» (Approval)، «Merge» و «کیفیت واقعی کد» سه مفهوم جدا هستند و در دسته‌بندی با هم قاطی نشده‌اند.
 
@@ -8,6 +8,7 @@
 
 | # | عنوان | نویسنده | وضعیت | دسته | تأییدها | Merge توسط | ایجاد | Merge | فایل‌ها | +/− |
 |---|---|---|---|---|---|---|---|---|---|---|
+| [#12](https://github.com/MrOsram/Isfahan-Project/pull/12) | Add POLARIS agent optimization system | MrOsram | OPEN | در انتظار بررسی | 0 | — | 2026-12-06T12:26:50Z | — | 45 | +1573/−36 |
 | [#11](https://github.com/MrOsram/Isfahan-Project/pull/11) | Record mission merge and tighten checks gate | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-06T12:01:51Z | 2026-12-06T12:05:40Z | 8 | +138/−42 |
 | [#10](https://github.com/MrOsram/Isfahan-Project/pull/10) | Add revenue shares, team workbench, and strict contribution governance | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-06T11:55:56Z | 2026-12-06T11:56:24Z | 42 | +2297/−78 |
 | [#9](https://github.com/MrOsram/Isfahan-Project/pull/9) | chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T13:23:11Z | 2026-12-05T13:27:20Z | 8 | +115/−19 |
@@ -52,9 +53,9 @@
 
 موردی نیست.
 
-### در انتظار بررسی (0)
+### در انتظار بررسی (1)
 
-موردی نیست.
+- [#12](https://github.com/MrOsram/Isfahan-Project/pull/12) — Add POLARIS agent optimization system (MrOsram)
 
 ### دارای درخواست تغییرات (0)
 
@@ -62,7 +63,7 @@
 
 ## مشارکت‌کنندگان واقعی (از نویسندگان کامیت‌ها)
 
-- **MrOsram**: مشارکت در PRهای #11، #10، #9، #8، #7، #6، #5، #4، #3، #2، #1
-- **arena-agent**: مشارکت در PRهای #11، #10، #9، #8، #7، #6، #5، #4، #3، #2، #1
+- **MrOsram**: مشارکت در PRهای #12، #11، #10، #9، #8، #7، #6، #5، #4، #3، #2، #1
+- **arena-agent**: مشارکت در PRهای #12، #11، #10، #9، #8، #7، #6، #5، #4، #3، #2، #1
 
 > این فایل با هر اجرای `sync-github.mjs` بازنویسی می‌شود. ارزیابی کیفی (Quality/Impact) در `data/pull-requests.json` به‌صورت دستی و با ذکر شاهد تکمیل می‌شود، نه در این فایل.
