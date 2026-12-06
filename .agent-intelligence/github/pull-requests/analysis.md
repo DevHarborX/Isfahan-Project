@@ -1,6 +1,6 @@
 # تحلیل Pull Requestها (تولیدشده خودکار — دست‌نخورده ویرایش نکنید)
 
-- آخرین همگام‌سازی: `2026-12-05T13:23:23.904Z`
+- آخرین همگام‌سازی: `2026-12-06T12:00:44.644Z`
 - منبع: GitHub API از طریق `gh` CLI (دادهٔ زنده، نه حدس).
 - توجه: «تأیید» (Approval)، «Merge» و «کیفیت واقعی کد» سه مفهوم جدا هستند و در دسته‌بندی با هم قاطی نشده‌اند.
 
@@ -8,7 +8,8 @@
 
 | # | عنوان | نویسنده | وضعیت | دسته | تأییدها | Merge توسط | ایجاد | Merge | فایل‌ها | +/− |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [#9](https://github.com/MrOsram/Isfahan-Project/pull/9) | chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs | MrOsram | OPEN | در انتظار بررسی | 0 | — | 2026-12-05T13:23:11Z | — | 8 | +64/−16 |
+| [#10](https://github.com/MrOsram/Isfahan-Project/pull/10) | Add revenue shares, team workbench, and strict contribution governance | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-06T11:55:56Z | 2026-12-06T11:56:24Z | 42 | +2297/−78 |
+| [#9](https://github.com/MrOsram/Isfahan-Project/pull/9) | chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T13:23:11Z | 2026-12-05T13:27:20Z | 8 | +115/−19 |
 | [#8](https://github.com/MrOsram/Isfahan-Project/pull/8) | chore(aipc): post-merge bookkeeping — record PR #7 merger + sync snapshot | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T12:43:38Z | 2026-12-05T12:49:36Z | 8 | +27/−26 |
 | [#7](https://github.com/MrOsram/Isfahan-Project/pull/7) | chore(aipc): post-merge bookkeeping — record PR #6 merger + sync snapshot | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T12:19:22Z | 2026-12-05T12:28:10Z | 8 | +81/−31 |
 | [#6](https://github.com/MrOsram/Isfahan-Project/pull/6) | fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5 | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T11:58:02Z | 2026-12-05T12:06:13Z | 15 | +229/−36 |
@@ -28,8 +29,10 @@
 
 موردی نیست.
 
-### Merge شده بدون Approval ثبت‌شده (8)
+### Merge شده بدون Approval ثبت‌شده (10)
 
+- [#10](https://github.com/MrOsram/Isfahan-Project/pull/10) — Add revenue shares, team workbench, and strict contribution governance (MrOsram)
+- [#9](https://github.com/MrOsram/Isfahan-Project/pull/9) — chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs (MrOsram)
 - [#8](https://github.com/MrOsram/Isfahan-Project/pull/8) — chore(aipc): post-merge bookkeeping — record PR #7 merger + sync snapshot (MrOsram)
 - [#7](https://github.com/MrOsram/Isfahan-Project/pull/7) — chore(aipc): post-merge bookkeeping — record PR #6 merger + sync snapshot (MrOsram)
 - [#6](https://github.com/MrOsram/Isfahan-Project/pull/6) — fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5 (MrOsram)
@@ -47,9 +50,9 @@
 
 موردی نیست.
 
-### در انتظار بررسی (1)
+### در انتظار بررسی (0)
 
-- [#9](https://github.com/MrOsram/Isfahan-Project/pull/9) — chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs (MrOsram)
+موردی نیست.
 
 ### دارای درخواست تغییرات (0)
 
@@ -57,7 +60,7 @@
 
 ## مشارکت‌کنندگان واقعی (از نویسندگان کامیت‌ها)
 
-- **MrOsram**: مشارکت در PRهای #9، #8، #7، #6، #5، #4، #3، #2، #1
-- **arena-agent**: مشارکت در PRهای #9، #8، #7، #6، #5، #4، #3، #2، #1
+- **MrOsram**: مشارکت در PRهای #10، #9، #8، #7، #6، #5، #4، #3، #2، #1
+- **arena-agent**: مشارکت در PRهای #10، #9، #8، #7، #6، #5، #4، #3، #2، #1
 
 > این فایل با هر اجرای `sync-github.mjs` بازنویسی می‌شود. ارزیابی کیفی (Quality/Impact) در `data/pull-requests.json` به‌صورت دستی و با ذکر شاهد تکمیل می‌شود، نه در این فایل.

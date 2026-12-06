@@ -67,12 +67,14 @@
         ".agent-intelligence/team/scorecards/mrosram.md"
       ],
       "summary": "سیاست امتیازدهی سخت‌گیرانه و مبتنی بر فایده/شواهد، ثبت عین پیام هر کاربر با احراز هویت دوباره، ثبت هر تغییر با مسیر و شواهد، و سیاست Merge مالک/اعضای دیگر پیاده‌سازی و تست شد؛ افزایش +0.02 و ارزیابی عامل به شواهد وصل شدند.",
-      "usefulnessAssessment": "بهبود شواهدی قابل‌اجرا برای حاکمیت Repository: هر پیام با هویت تأییدشده، هر تغییر با مسیر/فایده/شاهد، و Merge بر اساس مالکیت و وضعیت checks ثبت می‌شود. ظاهر پیام هیچ امتیازی ندارد.",
+      "usefulnessAssessment": "بهبود شواهدی قابل‌اجرا برای حاکمیت Repository: هر پیام با هویت تأییدشده، هر تغییر با مسیر/فایده/شاهد، و Merge بر اساس مالکیت و وضعیت checks ثبت می‌شود. ظاهر پیام هیچ امتیازی ندارد. اصلاح فرایندی هم افزوده شد تا Agent پیش از Merge تمام checkهای GitHub را تا انتها انتظار بکشد؛ لغزش زمان‌بندی PR فعلی پنهان نشده است.",
       "evidence": [
         "node .agent-intelligence/scripts/validate.mjs — AIPC validation OK.",
         "node --test .agent-intelligence/tests/*.test.mjs — 33/33 passed.",
         "npm run lint — passed; npm test — 12/12 passed; npm run build — passed.",
-        "PR checks and merge result will be appended to M-2026-007 before closing the interaction record."
+        "PR checks and merge result will be appended to M-2026-007 before closing the interaction record.",
+        "PR #10 merged by MrOsram at 2026-12-06T11:56:24Z (merge commit d95ede0a3e8aaec4126d99c2590f68274cea023e).",
+        "AIPC Monitor run 47646425946 passed; verify-and-build/e2e run 47646425966 passed after merge. The fact that the latter was pending at merge time is recorded as a process deviation; merge policy now requires waiting for all checks."
       ],
       "scoring": {
         "useful": true,
