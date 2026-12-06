@@ -1,10 +1,11 @@
 # تاریخچهٔ مشارکت (Contribution History)
 
-آخرین همگام‌سازی: `2026-12-05T13:23:23.904Z` — منبع: نویسندگان کامیت‌های هر PR از GitHub.
+آخرین همگام‌سازی: `2026-12-06T12:00:44.644Z` — منبع: نویسندگان کامیت‌های هر PR از GitHub.
 
 ## MrOsram
 
-- PR #9 (OPEN): chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs
+- PR #10 (MERGED): Add revenue shares, team workbench, and strict contribution governance
+- PR #9 (MERGED): chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs
 - PR #8 (MERGED): chore(aipc): post-merge bookkeeping — record PR #7 merger + sync snapshot
 - PR #7 (MERGED): chore(aipc): post-merge bookkeeping — record PR #6 merger + sync snapshot
 - PR #6 (MERGED): fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5
@@ -16,7 +17,8 @@
 
 ## arena-agent
 
-- PR #9 (OPEN): chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs
+- PR #10 (MERGED): Add revenue shares, team workbench, and strict contribution governance
+- PR #9 (MERGED): chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs
 - PR #8 (MERGED): chore(aipc): post-merge bookkeeping — record PR #7 merger + sync snapshot
 - PR #7 (MERGED): chore(aipc): post-merge bookkeeping — record PR #6 merger + sync snapshot
 - PR #6 (MERGED): fix(aipc): monitor now fails CI on unreported merges (AIPC 1.0.1) + record real merger of PR #5
