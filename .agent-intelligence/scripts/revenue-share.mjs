@@ -47,6 +47,20 @@ function fmtToman(n) {
   return Number(n).toLocaleString('en-US');
 }
 
+function printScoreboard(data) {
+  const rows = computeRevenueShares(data.members, null);
+  const total = totalShareUnits(data.members);
+  console.log('| عضو | امتیاز نسبی |');
+  console.log('|---|---:|');
+  for (const row of rows) {
+    const member = data.members.find((item) => item.id === row.id);
+    const display = `${member?.honorific ?? ''} ${member?.displayName ?? row.name}`.trim();
+    const score = row.units === 0 ? 'فعلاً ۰' : String(row.units);
+    console.log(`| ${display} | ${score} |`);
+  }
+  console.log(`| **مجموع** | **${total}** |`);
+}
+
 function printTable(data, income) {
   const rows = computeRevenueShares(data.members, income ?? null);
   const total = totalShareUnits(data.members);
@@ -147,6 +161,11 @@ function main() {
     return;
   }
 
+  if (process.argv.includes('--scoreboard')) {
+    printScoreboard(data);
+    return;
+  }
+
   if (process.argv.includes('--report')) {
     writeReport(data, income);
     printTable(data, income);
@@ -154,7 +173,7 @@ function main() {
   }
 
   if (process.argv.includes('--help') || process.argv.includes('-h')) {
-    console.log('Usage: revenue-share.mjs [--income <toman>] [--report] | --declare <memberId> --full-name "<نام کامل>" --asked-times 2 | --add <memberId> <delta> --declared-by "<نام کامل>" --asked-times 2 --reason "..." --comparison "..." --evidence "..." [--mission M-...]');
+    console.log('Usage: revenue-share.mjs [--income <toman>] [--report] [--scoreboard] | --declare <memberId> --full-name "<نام کامل>" --asked-times 2 | --add <memberId> <delta> --declared-by "<نام کامل>" --asked-times 2 --reason "..." --comparison "..." --evidence "..." [--mission M-...]');
     return;
   }
 

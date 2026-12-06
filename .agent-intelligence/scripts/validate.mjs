@@ -193,14 +193,33 @@ if (existsSync(versionPath) && existsSync(changelogPath)) {
   }
 }
 
-// 7. Permanent agent connection: root AGENTS.md must point to CORE.md.
+// 7. Permanent agent connections: all repository entrypoints must enforce CORE and recovery policy.
 const agentsPath = join(ROOT, 'AGENTS.md');
+const recoveryPath = join(ROOT, 'AUTONOMOUS-RECOVERY-PROTOCOL.md');
 if (!existsSync(agentsPath)) {
   problems.push('Missing root AGENTS.md (permanent agent connection)');
-} else if (!readFileSync(agentsPath, 'utf8').includes('.agent-intelligence/CORE.md')) {
-  problems.push('AGENTS.md does not reference .agent-intelligence/CORE.md');
+} else {
+  const agentsText = readFileSync(agentsPath, 'utf8');
+  if (!agentsText.includes('.agent-intelligence/CORE.md')) problems.push('AGENTS.md does not reference .agent-intelligence/CORE.md');
+  if (!agentsText.includes('AUTONOMOUS-RECOVERY-PROTOCOL.md')) problems.push('AGENTS.md does not require the autonomous recovery protocol');
 }
 if (!existsSync(join(AIPC, 'CORE.md'))) problems.push('Missing .agent-intelligence/CORE.md');
+if (!existsSync(recoveryPath)) {
+  problems.push('Missing root AUTONOMOUS-RECOVERY-PROTOCOL.md');
+} else if (!readFileSync(recoveryPath, 'utf8').includes('Required recovery loop')) {
+  problems.push('Autonomous recovery protocol is missing its required recovery loop');
+}
+for (const [rel, target] of [
+  ['README.md', 'AUTONOMOUS-RECOVERY-PROTOCOL.md'],
+  ['CLAUDE.md', 'AUTONOMOUS-RECOVERY-PROTOCOL.md'],
+  ['GEMINI.md', 'AUTONOMOUS-RECOVERY-PROTOCOL.md'],
+  ['.github/copilot-instructions.md', 'AUTONOMOUS-RECOVERY-PROTOCOL.md'],
+  ['.cursor/rules/autonomous-recovery.mdc', 'AUTONOMOUS-RECOVERY-PROTOCOL.md'],
+]) {
+  const path = join(ROOT, rel);
+  if (!existsSync(path)) problems.push(`Missing mandatory agent/user recovery entrypoint: ${rel}`);
+  else if (!readFileSync(path, 'utf8').includes(target)) problems.push(`${rel} does not link to ${target}`);
+}
 
 if (problems.length) {
   console.log(`AIPC validation FAILED with ${problems.length} problem(s):`);

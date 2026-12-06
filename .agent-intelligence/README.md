@@ -55,6 +55,7 @@ npm run browser:inspect -- http://127.0.0.1:4173/Isfahan-Project/ # Chromium + s
 npm run toolbox -- add https://github.com/OWNER/REPOSITORY.git --install # workbench مجزا
 node .agent-intelligence/scripts/report.mjs --mission M-2026-002
 node --test .agent-intelligence/tests/*.test.mjs           # تست‌های AIPC
+npm run polaris:test && npm run polaris:benchmark          # تست و اندازه‌گیری فایل/بایت POLARIS (نه token)
 ```
 
 ## سهم درآمد نسبی
@@ -66,7 +67,7 @@ node --test .agent-intelligence/tests/*.test.mjs           # تست‌های AIP
 
 ## وضعیت فعلی
 
-- نسخه: `VERSION` (۱٫۰٫۵)
+- نسخه: `VERSION` (۱٫۰٫۶)
 - دادهٔ PRها: ۴ PR (۱ تا ۴) — هر ۴ مورد Merge شده‌اند و هیچ‌کدام Approval ثبت‌شده ندارند (دسته: «Merge بدون Approval ثبت‌شده»).
 - اعضای دارای سابقهٔ فنی: GitHub ‏MrOsram alias عضو canonical آرمان خراسانی‌نیا است؛ arena-agent هویت Agent است. ۱۲ عضو با واحد سهم در `data/revenue-shares.json`؛ ۱۱ نفر دیگر در انتظار اعلام نام کامل هستند.
 - خودارزیابی: `reports/project/self-evaluation.md`

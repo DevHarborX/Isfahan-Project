@@ -2,6 +2,22 @@
 
 استخراج زنده از GitHub. خالی بودن یعنی «هیچ Review ثبت‌شده‌ای در GitHub نیست»، نه اینکه بررسی انجام نشده باشد.
 
+## PR #12 — Add POLARIS agent optimization system
+
+- نویسنده: MrOsram | وضعیت: OPEN | دسته: در انتظار بررسی
+- بررسی‌کنندگان ثبت‌شده: هیچ‌کدام (ثبت نشده)
+- تأییدهای ثبت‌شده (APPROVED): 0
+- reviewDecision:
+- Merge توسط: —
+
+## PR #11 — Record mission merge and tighten checks gate
+
+- نویسنده: MrOsram | وضعیت: MERGED | دسته: Merge شده بدون Approval ثبت‌شده
+- بررسی‌کنندگان ثبت‌شده: هیچ‌کدام (ثبت نشده)
+- تأییدهای ثبت‌شده (APPROVED): 0
+- reviewDecision:
+- Merge توسط: MrOsram
+
 ## PR #10 — Add revenue shares, team workbench, and strict contribution governance
 
 - نویسنده: MrOsram | وضعیت: MERGED | دسته: Merge شده بدون Approval ثبت‌شده

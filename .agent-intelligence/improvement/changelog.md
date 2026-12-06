@@ -2,6 +2,18 @@
 
 > تغییرات نسخه‌بندی‌شدهٔ خود AIPC. هر تغییر با دلیل ثبت می‌شود و بازگشت به نسخهٔ قبلی از تاریخچهٔ Git ممکن است.
 
+## 1.0.6 — 2026-12-06
+
+### افزوده‌شده
+- POLARIS AGENT OPTIMIZATION به‌صورت ماژول مستقل و بدون dependency: انتخاب path بر اساس task، فشرده‌سازی خروجی با archive محلی قابل بازیابی، سنجش bytes/characters بدون token guess، task journal با fingerprint/dependency/conflict guard، cache محتوایی با اعتبارسنجی کلید/خروجی، config استاندارد-stdlib، ۷ Skill مرحله‌ای و ۵ workload benchmark.
+- دروازهٔ اول root `AGENTS.md` اکنون هویت هر پیام و امتیازدهی صرفاً فایده‌محور را پیش از هر Skill/کار برجسته می‌کند؛ بارگذاری POLARIS به task مرتبط محدود است.
+- بررسی read-only چهار repository مرجع، مجوزها و محدودیت ادغام در `polaris-agent-optimization/reports/source-review.md` ثبت شد؛ هیچ کد یا Skill خارجی کپی/اجرا نشد.
+
+### اندازه‌گیری و محدودیت‌ها
+- Benchmark پنج task در `benchmarks/results.json`؛ خروجی فعلی: HEAD پیش از تغییر (۱۴۲ فایل متنی/۱٬۴۸۱٬۵۴۸ بایت) در برابر ۵ تا ۱۸ فایل/۲۶٬۴۲۶ تا ۲۹۵٬۲۰۴ بایت برای task scope، با ۵/۵ verification suite موفق. این file/byte benchmark است، **نه** صرفه‌جویی token یا اثبات تکمیل Agent.
+- Runtime/API در دسترس، token/request/cost/latency یا model routing/prompt caching واقعی ارائه نمی‌کند؛ این مقادیر null/غیرفعال‌اند و هیچ savings ادعا نمی‌شود. Task end-to-end قبل/بعد برای مدل قابل اجرا نبود.
+- آزمون‌های استاندارد POLARIS (۸ مورد) و پروژه اجرا شدند؛ Skillها در Arena خودکار فعال نمی‌شوند، بلکه `AGENTS.md` به دستور بارگذاری موردنیاز اشاره می‌کند.
+
 ## 1.0.5 — 2026-12-06
 
 ### افزوده‌شده

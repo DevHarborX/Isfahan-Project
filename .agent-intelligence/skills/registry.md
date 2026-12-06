@@ -10,6 +10,7 @@
 | `gh` GitHub CLI (احراز هویت شده) | ✅ در دسترس | خواندن زندهٔ PR/Review/Commit — `sync-github.mjs` |
 | `git` | ✅ در دسترس | commit/push/merge و احراز وضعیت شاخه |
 | ابزارهای Node موجود در devDependencies (esbuild, eslint, playwright-core, sharp) | ✅ در دسترس | بیلد/تست/بازبینی پروژه؛ **هیچ وابستگی جدیدی اضافه نشده** |
+| POLARIS local tools (Python stdlib) | ✅ در دسترس | context path ranking، archive-aware output compaction، measured file/byte metrics، task conflict/idempotency tracking، local content cache و benchmark پنج workload؛ جزئیات و محدودیت‌ها در `polaris-agent-optimization/README.md` |
 | وب‌جست‌جو (جست‌وی اینترنتی) | ✅ در دسترس | تحقیق R-001 (قرارداد AGENTS.md) و R-003 |
 | ریدر فایل/ویرایشگر/نویسندهٔ فایل، اجرای bash | ✅ در دسترس | پیاده‌سازی واقعی AIPC |
 | پروسهٔ پس‌زمینه (dev server) | ✅ در دسترس | راستی‌آزمایی در صورت نیاز |

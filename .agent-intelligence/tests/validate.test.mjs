@@ -39,3 +39,17 @@ test('AGENTS.md permanent connection exists and points to CORE.md', () => {
   const core = readFileSync(join(ROOT, '.agent-intelligence/CORE.md'), 'utf8');
   assert.ok(core.length > 500, 'CORE.md must contain the full protocol');
 });
+
+test('team and common agent instruction entrypoints require the shared recovery protocol', () => {
+  const protocolPath = join(ROOT, 'AUTONOMOUS-RECOVERY-PROTOCOL.md');
+  const protocol = readFileSync(protocolPath, 'utf8');
+  assert.match(protocol, /Required recovery loop/);
+  for (const rel of [
+    'AGENTS.md', 'README.md', 'CLAUDE.md', 'GEMINI.md',
+    '.github/copilot-instructions.md', '.cursor/rules/autonomous-recovery.mdc',
+    '.agent-intelligence/CORE.md',
+  ]) {
+    const text = readFileSync(join(ROOT, rel), 'utf8');
+    assert.ok(text.includes('AUTONOMOUS-RECOVERY-PROTOCOL.md'), `${rel} must link to the shared mandatory protocol`);
+  }
+});

@@ -40,7 +40,8 @@
       "available": true,
       "usedInMissions": [
         "M-2026-001",
-        "M-2026-002"
+        "M-2026-002",
+        "M-2026-008"
       ],
       "experience": "Node 22؛ lint و ۱۲ تست واحد و بیلد پس از Merge PR #4 سبز ماند. اسکریپت‌های AIPC فقط از stdlib استفاده می‌کنند (بدون وابستگی جدید)."
     },
@@ -79,6 +80,16 @@
       "teamEnvironmentAvailable": true,
       "usedInMissions": [],
       "experience": "The workbench CLI and Dev Container setup are implemented. No third-party repository has been provided or installed yet; installing a dependency set will be verified against the first repository the owner requests."
+    },
+    {
+      "id": "polaris-agent-optimization",
+      "name": "POLARIS Agent Optimization tools",
+      "description": "Task-scoped path selector, archive-preserving output compressor, telemetry-honest analyzer, conflict-aware task journal, content-addressed local artifact cache, and five-workload context benchmark.",
+      "available": true,
+      "usedInMissions": [
+        "M-2026-008"
+      ],
+      "experience": "Implemented and exercised in current mission; 9 stdlib unittest tests. It measures file/byte context only; Arena has no model routing, prompt-cache, or token usage API. Skill files require manual task-triggered loading through AGENTS.md; no automatic host plugin activation. No third-party code/dependencies installed."
     }
   ]
 }
