@@ -4,6 +4,7 @@ dist/
 .cache/
 assets/opt/
 .e2e-*/
+.browser/
 _site/
 test-results/
 playwright-report/

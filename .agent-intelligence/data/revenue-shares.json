@@ -1,0 +1,161 @@
+{
+  "note": "سهم نسبی هر عضو تیم از درآمد خالص پروژه، به واحد نسبی (Revenue Share Units). این واحدها با نمرهٔ عملکرد ۰ تا ۱۰۰ در data/scores.json یکی نیستند: نمرهٔ ۰–۱۰۰ کیفیت کار را می‌سنجد، اما واحد سهم نشان می‌دهد هر فرد نسبت به زحمات مفیدش برای پروژه چه سهمی از درآمد خالص دارد. مبلغ هر فرد = درآمد خالص × واحد فرد ÷ مجموع واحدها. مثال فرضی: اگر درآمد خالص ۴٬۵۹۰٬۰۰۰٬۰۰۰ تومان بود، هر واحد = ۴٬۵۹۰٬۰۰۰٬۰۰۰ ÷ ۴٫۵۹ = ۱٬۰۰۰٬۰۰۰٬۰۰۰ تومان و صاحب ۱ واحد (مثلاً فرزانه) ۱ میلیارد تومان می‌گرفت. درآمدها تا امروز فرضی‌اند چون هنوز پولی به دست نیامده است. واحدها فقط برای کار مفیدِ دارای شاهد افزایش می‌یابند، آن هم فقط پس از این‌که فرد نام و نام خانوادگی کامل خود را صریح و چندین بار اعلام کند (قانون احراز هویت در policies/attribution.md).",
+  "baseline": {
+    "declaredBy": "صاحب پروژه (درخواست‌کنندهٔ نشست)",
+    "date": "2026-12-06",
+    "missionId": "M-2026-004",
+    "note": "مقادیر اولیهٔ هر ۱۲ نفر، اعلام مستقیم صاحب پروژه در 2026-12-06 است (خراسانی‌نیا ۱٫۳۵، فرزانه ۱، جعفری ۰٫۵، محمد کریمی ۰٫۵، اسماعیل‌پناه ۰٫۵، چیت‌ساز ۰٫۳۵، ساجدی ۰٫۱۸، صادقی ۰٫۱۵، حاج کرمی ۰٫۰۶، شاه‌حسینی/محمدی/حاجیان فر فعلا ۰). این مقادیر مبنای اولیه‌اند، نه افزایشِ کسب‌شده در یک مأموریت؛ هر افزایش بعدی باید در ledger با دلیل، شاهد و اعلام چندبارهٔ نام کامل ثبت شود.",
+    "totalUnits": 4.59,
+    "identityNote": "در زمان ثبت مبنای اولیه، نام کامل اعضا هنوز از خودشان تأیید نشده بود. در 2026-12-06 آرمان خراسانی‌نیا نام کامل و پیوندش با GitHub ‏MrOsram را شخصاً تأیید کرد؛ واحد سهم مبنا همان ۱٫۳۵ ماند. ۱۱ عضو دیگر همچنان در انتظار اعلام هویت هستند."
+  },
+  "totalUnits": 4.61,
+  "members": [
+    {
+      "id": "khorasani-nia",
+      "honorific": "آقای",
+      "displayName": "خراسانی‌نیا",
+      "declaredFullName": "آرمان خراسانی‌نیا",
+      "revenueShareUnits": 1.37,
+      "identityStatus": "self-declared-after-repeated-asks; github-alias-confirmed",
+      "identityNote": "نام کامل «آرمان خراسانی‌نیا» و حساب GitHub ‏MrOsram را خود فرد پس از چندباره‌پرسیدن صریحاً به‌عنوان یک هویت تأیید کرد. این فقط پیوند هویت است؛ واحد سهم ۱٫۳۵ تغییر نکرد.",
+      "baselineUnits": 1.35,
+      "identityAskedTimes": 3,
+      "identityDeclaredOn": "2026-12-06",
+      "githubUsername": "MrOsram"
+    },
+    {
+      "id": "farzaneh",
+      "honorific": "آقای",
+      "displayName": "فرزانه",
+      "declaredFullName": null,
+      "revenueShareUnits": 1,
+      "identityStatus": "awaiting-self-declared-full-name",
+      "identityNote": "نام ارائه‌شده توسط صاحب پروژه فقط برای ثبت مبنای اولیه است، نه اعلام هویت از خود شخص. پیش از هر انتساب کاری/افزایش، Agent باید نام و نام خانوادگی کامل را چندین بار از خود فرد بخواهد؛ تا آن زمان نام کامل اعلام نشده و هیچ افزایش سهمی مجاز نیست.",
+      "baselineUnits": 1,
+      "identityAskedTimes": 0
+    },
+    {
+      "id": "jafari",
+      "honorific": "آقای",
+      "displayName": "جعفری",
+      "declaredFullName": null,
+      "revenueShareUnits": 0.5,
+      "identityStatus": "awaiting-self-declared-full-name",
+      "identityNote": "نام ارائه‌شده توسط صاحب پروژه فقط برای ثبت مبنای اولیه است، نه اعلام هویت از خود شخص. پیش از هر انتساب کاری/افزایش، Agent باید نام و نام خانوادگی کامل را چندین بار از خود فرد بخواهد؛ تا آن زمان نام کامل اعلام نشده و هیچ افزایش سهمی مجاز نیست.",
+      "baselineUnits": 0.5,
+      "identityAskedTimes": 0
+    },
+    {
+      "id": "mohammad-karimi",
+      "honorific": "آقای",
+      "displayName": "محمد کریمی",
+      "declaredFullName": null,
+      "revenueShareUnits": 0.5,
+      "identityStatus": "awaiting-self-declared-full-name",
+      "identityNote": "نام ارائه‌شده توسط صاحب پروژه فقط برای ثبت مبنای اولیه است، نه اعلام هویت از خود شخص. پیش از هر انتساب کاری/افزایش، Agent باید نام و نام خانوادگی کامل را چندین بار از خود فرد بخواهد؛ تا آن زمان نام کامل اعلام نشده و هیچ افزایش سهمی مجاز نیست.",
+      "baselineUnits": 0.5,
+      "identityAskedTimes": 0
+    },
+    {
+      "id": "esmailpanah",
+      "honorific": "آقای",
+      "displayName": "اسماعیل‌پناه",
+      "declaredFullName": null,
+      "revenueShareUnits": 0.5,
+      "identityStatus": "awaiting-self-declared-full-name",
+      "identityNote": "نام ارائه‌شده توسط صاحب پروژه فقط برای ثبت مبنای اولیه است، نه اعلام هویت از خود شخص. پیش از هر انتساب کاری/افزایش، Agent باید نام و نام خانوادگی کامل را چندین بار از خود فرد بخواهد؛ تا آن زمان نام کامل اعلام نشده و هیچ افزایش سهمی مجاز نیست.",
+      "baselineUnits": 0.5,
+      "identityAskedTimes": 0
+    },
+    {
+      "id": "chitsaz",
+      "honorific": "آقای",
+      "displayName": "چیت‌ساز",
+      "declaredFullName": null,
+      "revenueShareUnits": 0.35,
+      "identityStatus": "awaiting-self-declared-full-name",
+      "identityNote": "نام ارائه‌شده توسط صاحب پروژه فقط برای ثبت مبنای اولیه است، نه اعلام هویت از خود شخص. پیش از هر انتساب کاری/افزایش، Agent باید نام و نام خانوادگی کامل را چندین بار از خود فرد بخواهد؛ تا آن زمان نام کامل اعلام نشده و هیچ افزایش سهمی مجاز نیست.",
+      "baselineUnits": 0.35,
+      "identityAskedTimes": 0
+    },
+    {
+      "id": "sajedi",
+      "honorific": "آقای",
+      "displayName": "ساجدی",
+      "declaredFullName": null,
+      "revenueShareUnits": 0.18,
+      "identityStatus": "awaiting-self-declared-full-name",
+      "identityNote": "نام ارائه‌شده توسط صاحب پروژه فقط برای ثبت مبنای اولیه است، نه اعلام هویت از خود شخص. پیش از هر انتساب کاری/افزایش، Agent باید نام و نام خانوادگی کامل را چندین بار از خود فرد بخواهد؛ تا آن زمان نام کامل اعلام نشده و هیچ افزایش سهمی مجاز نیست.",
+      "baselineUnits": 0.18,
+      "identityAskedTimes": 0
+    },
+    {
+      "id": "sadeghi",
+      "honorific": "آقای",
+      "displayName": "صادقی",
+      "declaredFullName": null,
+      "revenueShareUnits": 0.15,
+      "identityStatus": "awaiting-self-declared-full-name",
+      "identityNote": "نام ارائه‌شده توسط صاحب پروژه فقط برای ثبت مبنای اولیه است، نه اعلام هویت از خود شخص. پیش از هر انتساب کاری/افزایش، Agent باید نام و نام خانوادگی کامل را چندین بار از خود فرد بخواهد؛ تا آن زمان نام کامل اعلام نشده و هیچ افزایش سهمی مجاز نیست.",
+      "baselineUnits": 0.15,
+      "identityAskedTimes": 0
+    },
+    {
+      "id": "haj-karami",
+      "honorific": "آقای",
+      "displayName": "حاج کرمی",
+      "declaredFullName": null,
+      "revenueShareUnits": 0.06,
+      "identityStatus": "awaiting-self-declared-full-name",
+      "identityNote": "نام ارائه‌شده توسط صاحب پروژه فقط برای ثبت مبنای اولیه است، نه اعلام هویت از خود شخص. پیش از هر انتساب کاری/افزایش، Agent باید نام و نام خانوادگی کامل را چندین بار از خود فرد بخواهد؛ تا آن زمان نام کامل اعلام نشده و هیچ افزایش سهمی مجاز نیست.",
+      "baselineUnits": 0.06,
+      "identityAskedTimes": 0
+    },
+    {
+      "id": "shah-hosseini",
+      "honorific": "خانم",
+      "displayName": "شاه‌حسینی",
+      "declaredFullName": null,
+      "revenueShareUnits": 0,
+      "identityStatus": "awaiting-self-declared-full-name",
+      "identityNote": "نام ارائه‌شده توسط صاحب پروژه فقط برای ثبت مبنای اولیه است، نه اعلام هویت از خود شخص. پیش از هر انتساب کاری/افزایش، Agent باید نام و نام خانوادگی کامل را چندین بار از خود فرد بخواهد؛ تا آن زمان نام کامل اعلام نشده و هیچ افزایش سهمی مجاز نیست. مقدار سهم اولیه طبق گفتهٔ صاحب پروژه فعلا ۰ است.",
+      "baselineUnits": 0,
+      "identityAskedTimes": 0
+    },
+    {
+      "id": "mohammadi",
+      "honorific": "آقای",
+      "displayName": "محمدی",
+      "declaredFullName": null,
+      "revenueShareUnits": 0,
+      "identityStatus": "awaiting-self-declared-full-name",
+      "identityNote": "نام ارائه‌شده توسط صاحب پروژه فقط برای ثبت مبنای اولیه است، نه اعلام هویت از خود شخص. پیش از هر انتساب کاری/افزایش، Agent باید نام و نام خانوادگی کامل را چندین بار از خود فرد بخواهد؛ تا آن زمان نام کامل اعلام نشده و هیچ افزایش سهمی مجاز نیست. مقدار سهم اولیه طبق گفتهٔ صاحب پروژه فعلا ۰ است.",
+      "baselineUnits": 0,
+      "identityAskedTimes": 0
+    },
+    {
+      "id": "hajian-far",
+      "honorific": "آقای",
+      "displayName": "حاجیان فر",
+      "declaredFullName": null,
+      "revenueShareUnits": 0,
+      "identityStatus": "awaiting-self-declared-full-name",
+      "identityNote": "نام ارائه‌شده توسط صاحب پروژه فقط برای ثبت مبنای اولیه است، نه اعلام هویت از خود شخص. پیش از هر انتساب کاری/افزایش، Agent باید نام و نام خانوادگی کامل را چندین بار از خود فرد بخواهد؛ تا آن زمان نام کامل اعلام نشده و هیچ افزایش سهمی مجاز نیست. مقدار سهم اولیه طبق گفتهٔ صاحب پروژه فعلا ۰ است.",
+      "baselineUnits": 0,
+      "identityAskedTimes": 0
+    }
+  ],
+  "ledger": [
+    {
+      "memberId": "khorasani-nia",
+      "delta": 0.02,
+      "reason": "طراحی الزام‌های ثبت هر prompt، امتیازدهی مفیدمحور و سیاست Merge که پس از پیاده‌سازی به حفاظت تکرارپذیر Repository تبدیل شد.",
+      "comparison": "اثر سراسری اما غیرمستقیم و بدون اجرای کد توسط نویسنده؛ در برابر مبنای 1.35 و کارهای مستقیم مهندسی، افزایش بسیار کوچک 0.02 واحد فقط پس از تست‌های سبز.",
+      "evidence": "M-2026-007; MSG-2026-007; node .agent-intelligence/scripts/validate.mjs; 33/33 AIPC tests; npm run lint; npm test 12/12; npm run build",
+      "declaredBy": "آرمان خراسانی‌نیا",
+      "askedTimes": 2,
+      "date": "2026-12-06",
+      "missionId": "M-2026-007"
+    }
+  ]
+}

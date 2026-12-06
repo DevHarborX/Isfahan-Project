@@ -13,6 +13,7 @@ const SAVE_KEY = "isfahan.cityplay.v10";
 function resolveChromium() {
   const candidates = [
     process.env.CHROMIUM_PATH,
+    chromium.executablePath(),
     "/usr/bin/chromium",
     "/usr/bin/chromium-browser",
     "/usr/bin/google-chrome",

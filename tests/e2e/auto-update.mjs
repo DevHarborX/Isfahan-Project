@@ -20,7 +20,7 @@ const PWA_ICONS = [
 ];
 
 function resolveChromium() {
-  const candidates = [process.env.CHROMIUM_PATH, "/usr/bin/chromium", "/tmp/chromium"].filter(Boolean);
+  const candidates = [process.env.CHROMIUM_PATH, chromium.executablePath(), "/usr/bin/chromium", "/tmp/chromium"].filter(Boolean);
   const executablePath = candidates.find((p) => fs.existsSync(p));
   if (!executablePath) throw new Error("No Chromium binary found for auto-update e2e test.");
   const env = { ...process.env };

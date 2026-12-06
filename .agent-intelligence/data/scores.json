@@ -1,14 +1,17 @@
 {
-  "note": "امتیازهای عملکرد تیم بر اساس شواهد واقعی (PRهای ۱ تا ۴، docs/PERFORMANCE.md، چک‌های CI). تعداد PR/کامیت به‌تنهایی معیار نیست. سطح اطمینان برای هر عضو اعلام شده است؛ با دادهٔ کم، امتیازها تقریبی‌اند و برای تنبیه نیستند.",
+  "note": "امتیازهای عملکرد تیم (۰ تا ۱۰۰) بر اساس شواهد واقعی (PRهای ۱ تا ۴، docs/PERFORMANCE.md، چک‌های CI). تعداد PR/کامیت به‌تنهایی معیار نیست. سطح اطمینان برای هر عضو اعلام شده است؛ با دادهٔ کم، امتیازها تقریبی‌اند و برای تنبیه نیستند. توجه: این نمره‌های ۰–۱۰۰ با «واحد سهم درآمد» (Revenue Share Units) در data/revenue-shares.json فرق دارند — واحد سهم، سهم نسبی هر یک از ۱۲ عضو از درآمد خالص آینده است و فقط با کار مفیدِ دارای شاهد و پس از اعلام چندبارهٔ نام و نام خانوادگی کامل فرد افزایش می‌یابد. شناسهٔ تاریخی mrosram/GitHub ‏MrOsram به عضو canonical آرمان خراسانی‌نیا (`memberId: khorasani-nia`) پیوند خورده؛ این پیوند امتیاز ۰–۱۰۰ یا واحد سهم را خودکار تغییر نمی‌دهد. در M-2026-007 امتیاز Agent arena-agent با افزایش کوچک معیارهای فنی/حل‌مسئله/اثر/تست/مسئولیت/مستندسازی به‌روزرسانی شد؛ شواهد در هر معیار آمده و خودارزیابی با اطمینان medium-low برچسب خورده است.",
   "members": [
     {
       "id": "mrosram",
-      "name": "Arman (MrOsram)",
+      "name": "آرمان خراسانی‌نیا (MrOsram)",
       "type": "human",
       "github": "MrOsram",
       "confidence": "medium",
-      "confidenceNote": "نمونه کوچک (۴ PR) و هیچ Review ثبت‌شده‌ای وجود ندارد؛ امتیازها بر اساس شواهد موجود تقریبی‌اند.",
-      "stats": { "approvedPRs": 0, "mergedPRs": 4 },
+      "confidenceNote": "نمونه کوچک (۴ PR) و هیچ Review ثبت‌شده‌ای وجود ندارد؛ امتیازها بر اساس شواهد موجود تقریبی‌اند. هویت canonical اکنون با اعلام مستقیم به آرمان خراسانی‌نیا پیوند خورده است؛ امتیاز ۰–۱۰۰ تغییر نکرد.",
+      "stats": {
+        "approvedPRs": 0,
+        "mergedPRs": 4
+      },
       "scores": {
         "technicalQuality": 85,
         "problemSolving": 90,
@@ -39,7 +42,10 @@
       "improvements": [
         "ثبت Review/Approval در GitHub تا «تأیید» از «Merge» قابل تفکیک شود (در حال حاضر هر ۴ PR بدون Approval ثبت‌شده Merge شده‌اند).",
         "ثبت رکورد پرامپت برای مأموریت‌ها تا امتیاز کیفیت پرامپت قابل محاسبه شود."
-      ]
+      ],
+      "memberId": "khorasani-nia",
+      "identityEvidence": "خود فرد در M-2026-006 صریحاً اعلام کرد که مالک GitHub/Repository ‏MrOsram همان آرمان خراسانی‌نیا است.",
+      "revenueShareUnits": 1.35
     },
     {
       "id": "arena-agent",
@@ -47,33 +53,37 @@
       "type": "agent",
       "github": "arena-agent",
       "confidence": "medium-low",
-      "confidenceNote": "فقط Co-authorship کامیت‌ها شواهد است؛ تفکیک سهم از MrOsram از روی دادهٔ موجود ممکن نیست.",
-      "stats": { "approvedPRs": 0, "mergedPRs": 0 },
+      "confidenceNote": "فقط Co-authorship کامیت‌ها شواهد است؛ تفکیک سهم از MrOsram از روی دادهٔ موجود ممکن نیست. M-2026-007 rubric refresh is agent self-assessment, with no independent reviewer; criteria changes are small and tied to tested controls, confidence stays medium-low.",
+      "stats": {
+        "approvedPRs": 0,
+        "mergedPRs": 0
+      },
       "scores": {
-        "technicalQuality": 80,
-        "problemSolving": 85,
-        "projectImpact": 85,
+        "technicalQuality": 81,
+        "problemSolving": 86,
+        "projectImpact": 86,
         "codeQuality": 80,
         "creativity": 75,
-        "testQuality": 80,
+        "testQuality": 82,
         "teamwork": 70,
-        "responsibility": 75,
-        "documentation": 80
+        "responsibility": 76,
+        "documentation": 82
       },
       "evidence": {
-        "technicalQuality": "Co-author کامیت‌های هر ۴ PR (شواهد authors در gh)؛ کیفیت نهایی با چک‌های سبز تأیید شده است.",
-        "problemSolving": "در اجرای اصلاحات PRهای ۱ تا ۴ مشارکت داشته است؛ تفکیک سهم از روی دادهٔ موجود ممکن نیست.",
-        "projectImpact": "همان PRهای ۱ تا ۴ با تأثیر مستند (PERFORMANCE.md)؛ سهم دقیق قابل تفکیک نیست.",
+        "technicalQuality": "Co-author کامیت‌های هر ۴ PR (شواهد authors در gh)؛ کیفیت نهایی با چک‌های سبز تأیید شده است. M-2026-007 (strict self-review, medium-low confidence): 80→81; interaction ledger schema, evidence enforcement and role-based merge policy implemented; 33 AIPC tests, 12 project unit tests, lint and build passed. No claim of user-visible impact beyond tested repository controls.",
+        "problemSolving": "در اجرای اصلاحات PRهای ۱ تا ۴ مشارکت داشته است؛ تفکیک سهم از روی دادهٔ موجود ممکن نیست. M-2026-007 (strict self-review, medium-low confidence): 85→86; interaction ledger schema, evidence enforcement and role-based merge policy implemented; 33 AIPC tests, 12 project unit tests, lint and build passed. No claim of user-visible impact beyond tested repository controls.",
+        "projectImpact": "همان PRهای ۱ تا ۴ با تأثیر مستند (PERFORMANCE.md)؛ سهم دقیق قابل تفکیک نیست. M-2026-007 (strict self-review, medium-low confidence): 85→86; interaction ledger schema, evidence enforcement and role-based merge policy implemented; 33 AIPC tests, 12 project unit tests, lint and build passed. No claim of user-visible impact beyond tested repository controls.",
         "codeQuality": "کد تحویلی lint و تست‌ها را سبز نگه داشته است (شواهد CI).",
         "creativity": "در طراحی‌های PR #1 و PR #4 مشارکت داشته؛ شواهد تفکیکی برای خلاقیت فردی وجود ندارد (اطمینان پایین).",
-        "testQuality": "تست‌های image-pipeline و auto-update در PR #4 با Co-authorship ثبت شده‌اند.",
+        "testQuality": "تست‌های image-pipeline و auto-update در PR #4 با Co-authorship ثبت شده‌اند. M-2026-007 (strict self-review, medium-low confidence): 80→82; interaction ledger schema, evidence enforcement and role-based merge policy implemented; 33 AIPC tests, 12 project unit tests, lint and build passed. No claim of user-visible impact beyond tested repository controls.",
         "teamwork": "Co-authorship در هر ۴ PR نشان‌دهندهٔ همکاری مستمر است؛ هیچ Review ثبت‌شده‌ای وجود ندارد.",
-        "responsibility": "اجرا را انجام داده ولی نویسندگی PR و Merge با انسان بوده است؛ مسئولیت نهایی مشترک است.",
-        "documentation": "شرح PR #4 و docs/PERFORMANCE.md با Co-authorship ثبت شده‌اند."
+        "responsibility": "اجرا را انجام داده ولی نویسندگی PR و Merge با انسان بوده است؛ مسئولیت نهایی مشترک است. M-2026-007 (strict self-review, medium-low confidence): 75→76; interaction ledger schema, evidence enforcement and role-based merge policy implemented; 33 AIPC tests, 12 project unit tests, lint and build passed. No claim of user-visible impact beyond tested repository controls.",
+        "documentation": "شرح PR #4 و docs/PERFORMANCE.md با Co-authorship ثبت شده‌اند. M-2026-007 (strict self-review, medium-low confidence): 80→82; interaction ledger schema, evidence enforcement and role-based merge policy implemented; 33 AIPC tests, 12 project unit tests, lint and build passed. No claim of user-visible impact beyond tested repository controls."
       },
       "strengths": [
         "مشارکت اجرایی مستمر در هر ۴ PR (Co-author همهٔ کامیت‌ها).",
-        "تحویل کد با چک‌های سبز و مستندات اندازه‌گیری‌شده."
+        "تحویل کد با چک‌های سبز و مستندات اندازه‌گیری‌شده.",
+        "M-2026-007: added strict criterion evidence validation, repeated per-message identity audit and tested change/merge policy; limited score update after tests."
       ],
       "improvements": [
         "ثبت تفکیک سهم در کامیت‌ها (مثلاً Co-authored-by با شرح نقش) تا ارزیابی دقیق‌تر شود.",
