@@ -19,7 +19,8 @@
     "toolbox": "node scripts/workbench.mjs",
     "polaris:test": "python3 -m unittest discover -s polaris-agent-optimization/tests -v",
     "polaris:benchmark": "python3 polaris-agent-optimization/benchmarks/run_benchmark.py",
-    "check": "npm run lint && npm test && npm run build && npm run test:e2e && npm run polaris:test"
+    "check": "npm run lint && npm test && npm run build && npm run test:e2e && npm run polaris:test",
+    "scores:share": "node .agent-intelligence/scripts/revenue-share.mjs --scoreboard"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

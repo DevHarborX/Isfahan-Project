@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import {
   applyShareAdjustment,
   computeRevenueShares,
@@ -17,6 +18,16 @@ const baseline = {
   ],
   ledger: [],
 };
+
+test('live scoreboard prints current relative units from the validated ledger, not the baseline', () => {
+  const output = execFileSync(process.execPath, [
+    '.agent-intelligence/scripts/revenue-share.mjs', '--scoreboard',
+  ], { encoding: 'utf8' });
+  assert.match(output, /\| آقای خراسانی‌نیا \| 1\.39 \|/);
+  assert.match(output, /\| آقای فرزانه \| 1 \|/);
+  assert.match(output, /\| خانم شاه‌حسینی \| فعلاً ۰ \|/);
+  assert.match(output, /\| \*\*مجموع\*\* \| \*\*4\.63\*\* \|/);
+});
 
 test('relative revenue shares use units / total and calculate hypothetical amounts', () => {
   assert.equal(totalShareUnits(baseline.members), 1.5);

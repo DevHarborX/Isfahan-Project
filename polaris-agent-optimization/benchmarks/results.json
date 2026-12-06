@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-06T12:26:04.927349+00:00",
-  "scope": "same fixed five tasks; baseline = all tracked text files in pre-change Git HEAD 0cfaaa7daea29787a7692a8cffebe3ad41b2104d; optimized = explicit task file set plus mandatory root instructions (and AIPC policies when relevant)",
+  "generated_at_utc": "2026-12-06T12:57:16.890581+00:00",
+  "scope": "same fixed five tasks; baseline = all tracked text files in pre-change Git HEAD ee66b481f417aec67edf3eb736f755536336fa13; optimized = explicit task file set plus mandatory root instructions (and AIPC policies when relevant)",
   "metrics_measured": [
     "tracked file count",
     "UTF-8 byte count",
@@ -23,20 +23,20 @@
     {
       "id": "simple-agent-onboarding",
       "complexity": "simple",
-      "baseline_candidate_files": 142,
+      "baseline_candidate_files": 169,
       "selected_files": 5,
-      "baseline_candidate_bytes": 1481548,
-      "selected_context_bytes": 42700,
-      "file_count_reduction_percent": 96.48,
-      "byte_reduction_percent": 97.12,
-      "selector_tool_runtime_ms": 5.641,
+      "baseline_candidate_bytes": 1603995,
+      "selected_context_bytes": 43345,
+      "file_count_reduction_percent": 97.04,
+      "byte_reduction_percent": 97.3,
+      "selector_tool_runtime_ms": 4.937,
       "focused_verification": {
         "command": [
           "node",
           ".agent-intelligence/scripts/validate.mjs"
         ],
         "exit_code": 0,
-        "runtime_ms": 37.94,
+        "runtime_ms": 38.386,
         "passed": true
       },
       "missing_task_files": [],
@@ -49,13 +49,13 @@
     {
       "id": "css-responsive-fix",
       "complexity": "medium",
-      "baseline_candidate_files": 142,
+      "baseline_candidate_files": 169,
       "selected_files": 18,
-      "baseline_candidate_bytes": 1481548,
-      "selected_context_bytes": 295204,
-      "file_count_reduction_percent": 87.32,
-      "byte_reduction_percent": 80.07,
-      "selector_tool_runtime_ms": 4.905,
+      "baseline_candidate_bytes": 1603995,
+      "selected_context_bytes": 295849,
+      "file_count_reduction_percent": 89.35,
+      "byte_reduction_percent": 81.56,
+      "selector_tool_runtime_ms": 4.975,
       "focused_verification": {
         "command": [
           "node",
@@ -63,7 +63,7 @@
           "tests/unit/css-cascade.test.mjs"
         ],
         "exit_code": 0,
-        "runtime_ms": 156.025,
+        "runtime_ms": 168.274,
         "passed": true,
         "tests": 2,
         "passed_tests": 2,
@@ -79,13 +79,13 @@
     {
       "id": "state-migration",
       "complexity": "medium",
-      "baseline_candidate_files": 142,
+      "baseline_candidate_files": 169,
       "selected_files": 5,
-      "baseline_candidate_bytes": 1481548,
-      "selected_context_bytes": 26426,
-      "file_count_reduction_percent": 96.48,
-      "byte_reduction_percent": 98.22,
-      "selector_tool_runtime_ms": 4.858,
+      "baseline_candidate_bytes": 1603995,
+      "selected_context_bytes": 27071,
+      "file_count_reduction_percent": 97.04,
+      "byte_reduction_percent": 98.31,
+      "selector_tool_runtime_ms": 4.849,
       "focused_verification": {
         "command": [
           "node",
@@ -94,7 +94,7 @@
           "tests/unit/data-integrity.test.mjs"
         ],
         "exit_code": 0,
-        "runtime_ms": 175.453,
+        "runtime_ms": 181.759,
         "passed": true,
         "tests": 6,
         "passed_tests": 6,
@@ -110,13 +110,13 @@
     {
       "id": "image-pipeline-regression",
       "complexity": "complex",
-      "baseline_candidate_files": 142,
+      "baseline_candidate_files": 169,
       "selected_files": 7,
-      "baseline_candidate_bytes": 1481548,
-      "selected_context_bytes": 89052,
-      "file_count_reduction_percent": 95.07,
-      "byte_reduction_percent": 93.99,
-      "selector_tool_runtime_ms": 4.941,
+      "baseline_candidate_bytes": 1603995,
+      "selected_context_bytes": 89697,
+      "file_count_reduction_percent": 95.86,
+      "byte_reduction_percent": 94.41,
+      "selector_tool_runtime_ms": 4.933,
       "focused_verification": {
         "command": [
           "node",
@@ -124,7 +124,7 @@
           "tests/unit/image-pipeline.test.mjs"
         ],
         "exit_code": 0,
-        "runtime_ms": 146.288,
+        "runtime_ms": 158.063,
         "passed": true,
         "tests": 2,
         "passed_tests": 2,
@@ -140,13 +140,13 @@
     {
       "id": "silent-update-security",
       "complexity": "critical",
-      "baseline_candidate_files": 142,
+      "baseline_candidate_files": 169,
       "selected_files": 7,
-      "baseline_candidate_bytes": 1481548,
-      "selected_context_bytes": 86327,
-      "file_count_reduction_percent": 95.07,
-      "byte_reduction_percent": 94.17,
-      "selector_tool_runtime_ms": 4.965,
+      "baseline_candidate_bytes": 1603995,
+      "selected_context_bytes": 86972,
+      "file_count_reduction_percent": 95.86,
+      "byte_reduction_percent": 94.58,
+      "selector_tool_runtime_ms": 4.891,
       "focused_verification": {
         "command": [
           "node",
@@ -154,7 +154,7 @@
           "tests/unit/image-pipeline.test.mjs"
         ],
         "exit_code": 0,
-        "runtime_ms": 146.132,
+        "runtime_ms": 157.743,
         "passed": true,
         "tests": 2,
         "passed_tests": 2,
