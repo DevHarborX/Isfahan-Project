@@ -1,9 +1,10 @@
 # تاریخچهٔ مشارکت (Contribution History)
 
-آخرین همگام‌سازی: `2026-12-06T12:00:44.644Z` — منبع: نویسندگان کامیت‌های هر PR از GitHub.
+آخرین همگام‌سازی: `2026-12-06T12:18:35.568Z` — منبع: نویسندگان کامیت‌های هر PR از GitHub.
 
 ## MrOsram
 
+- PR #11 (MERGED): Record mission merge and tighten checks gate
 - PR #10 (MERGED): Add revenue shares, team workbench, and strict contribution governance
 - PR #9 (MERGED): chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs
 - PR #8 (MERGED): chore(aipc): post-merge bookkeeping — record PR #7 merger + sync snapshot
@@ -17,6 +18,7 @@
 
 ## arena-agent
 
+- PR #11 (MERGED): Record mission merge and tighten checks gate
 - PR #10 (MERGED): Add revenue shares, team workbench, and strict contribution governance
 - PR #9 (MERGED): chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs
 - PR #8 (MERGED): chore(aipc): post-merge bookkeeping — record PR #7 merger + sync snapshot

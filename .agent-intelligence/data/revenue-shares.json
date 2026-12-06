@@ -8,14 +8,14 @@
     "totalUnits": 4.59,
     "identityNote": "در زمان ثبت مبنای اولیه، نام کامل اعضا هنوز از خودشان تأیید نشده بود. در 2026-12-06 آرمان خراسانی‌نیا نام کامل و پیوندش با GitHub ‏MrOsram را شخصاً تأیید کرد؛ واحد سهم مبنا همان ۱٫۳۵ ماند. ۱۱ عضو دیگر همچنان در انتظار اعلام هویت هستند."
   },
-  "totalUnits": 4.61,
+  "totalUnits": 4.63,
   "members": [
     {
       "id": "khorasani-nia",
       "honorific": "آقای",
       "displayName": "خراسانی‌نیا",
       "declaredFullName": "آرمان خراسانی‌نیا",
-      "revenueShareUnits": 1.37,
+      "revenueShareUnits": 1.39,
       "identityStatus": "self-declared-after-repeated-asks; github-alias-confirmed",
       "identityNote": "نام کامل «آرمان خراسانی‌نیا» و حساب GitHub ‏MrOsram را خود فرد پس از چندباره‌پرسیدن صریحاً به‌عنوان یک هویت تأیید کرد. این فقط پیوند هویت است؛ واحد سهم ۱٫۳۵ تغییر نکرد.",
       "baselineUnits": 1.35,
@@ -156,6 +156,17 @@
       "askedTimes": 2,
       "date": "2026-12-06",
       "missionId": "M-2026-007"
+    },
+    {
+      "memberId": "khorasani-nia",
+      "delta": 0.02,
+      "reason": "نوشتن specification عملی و قابل سنجش که پس از پیاده‌سازی، 9 تست اختصاصی و benchmark پنج‌وظیفه‌ای قابل‌استفاده برای کاهش context غیرضروری تولید کرد.",
+      "comparison": "نسبت به مبنای 1.37 واحدی و کار اجرایی عامل، افزایش فقط 0.02 برای طراحی prompt که تحویل آن در تست/CI gate می‌گذرد؛ مالکیت/تعداد پیام و ادعای توکن savings مبنا نیست.",
+      "evidence": "MSG-2026-008; M-2026-008; 9 POLARIS unit tests; five-task measured file/byte context benchmark (no token claims); PR review and green CI required before merge.",
+      "declaredBy": "آرمان خراسانی‌نیا",
+      "askedTimes": 2,
+      "date": "2026-12-06",
+      "missionId": "M-2026-008"
     }
   ]
 }

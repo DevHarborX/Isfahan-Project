@@ -474,7 +474,8 @@
       },
       "date": "2026-12-06",
       "relatedPRs": [
-        10
+        10,
+        11
       ],
       "promptQualityScore": 80,
       "promptQualityProfile": "general",
@@ -506,7 +507,7 @@
           "askedTimes": 2
         }
       ],
-      "result": "سیاست سخت‌گیرانهٔ فایده‌محور برای همهٔ اعضا و Agentها، ثبت verbatim پیام با دو احراز هویت، دفتر تمام تغییرات با مسیر/عامل/فایده/شاهد، و Merge نقش‌محور مالک در برابر Pull/Merge دستی دیگران پیاده‌سازی شد. promptQualityScore=80/100؛ سهم طراح سیاست با شواهد و مقایسهٔ نسبی +0.02 (آرمان 1.35→1.37، کل 4.59→4.61)، امتیاز Agent با شواهد محدود 79.75→80.60 (medium-low). AIPC tests 33/33، lint، پروژه 12/12، build و Browser E2E موفق. PR #10 توسط MrOsram ادغام شد (merge commit d95ede0a3e8aaec4126d99c2590f68274cea023e). AIPC monitor سبز بود؛ workflow اصلی هنوز در حال اجرا بود لحظهٔ ادغام و بعداً موفق شد. این لغزش شفاف ثبت شد و سیاست اکنون انتظار تا سبزشدن تمام checks را الزام می‌کند.",
+      "result": "سیاست سخت‌گیرانهٔ فایده‌محور برای همهٔ اعضا و Agentها، ثبت verbatim پیام با دو احراز هویت، دفتر تمام تغییرات با مسیر/عامل/فایده/شاهد، و Merge نقش‌محور مالک در برابر Pull/Merge دستی دیگران پیاده‌سازی شد. promptQualityScore=80/100؛ سهم طراح سیاست با شواهد و مقایسهٔ نسبی +0.02 (آرمان 1.35→1.37، کل 4.59→4.61)، امتیاز Agent با شواهد محدود 79.75→80.60 (medium-low). AIPC tests 33/33، lint، پروژه 12/12، build و Browser E2E موفق. PR #10 توسط MrOsram ادغام شد (merge commit d95ede0a3e8aaec4126d99c2590f68274cea023e). AIPC monitor سبز بود؛ workflow اصلی هنوز در حال اجرا بود لحظهٔ ادغام و بعداً موفق شد. این لغزش شفاف ثبت شد و سیاست اکنون انتظار تا سبزشدن تمام checks را الزام می‌کند. PR #11 نیز به‌عنوان follow-up همین مأموریت ثبت و توسط مالک با تمام PR checks موفق ادغام شد؛ پس از Merge، push-monitor AIPC به‌علت نبود پوشش mission برای خود PR #11 شکست خورد. این مورد با افزودن PR #11 به relatedPRs و همگام‌سازی snapshot رفع می‌شود؛ run build/E2E/deploy روی main سبز بود.",
       "evidence": [
         "MSG-2026-007 in data/interactions.json: verbatim prompt, two exact identity requests and answers.",
         "CHG-2026-007 in data/interactions.json: every changed path, strict usefulness analysis and scoring decision.",
@@ -520,7 +521,90 @@
         "PR #10 merged by MrOsram at 2026-12-06T11:56:24Z (merge commit d95ede0a3e8aaec4126d99c2590f68274cea023e).",
         "AIPC Monitor run 47646425946: success (AIPC tests + PR drift + integrity validation).",
         "Test & Deploy workflow run 47646425966: verify-and-build success, including Browser E2E; completed after merge.",
-        "Process deviation: verify-and-build was pending at merge time; policy now explicitly blocks merging while any check is pending."
+        "Process deviation: verify-and-build was pending at merge time; policy now explicitly blocks merging while any check is pending.",
+        "PR #11 merged by MrOsram at 2026-12-06T12:05:40Z; merge commit 501527692a70a232a4781680eb93d311437e71b7. PR checks aipc and verify-and-build were SUCCESS before merge.",
+        "Main push workflow run 47647321519 failed in AIPC unit tests because merged PR #11 had not yet been linked to a mission. Live sync-github --check independently reproduced exactly one uncovered merged PR (#11); this follow-up links it to M-2026-007 before refreshing the snapshot.",
+        "Main push workflow run 47647321414: lint/unit/build/browser E2E and GitHub Pages deploy succeeded; deploy is separate from the AIPC-monitor failure."
+      ]
+    },
+    {
+      "id": "M-2026-008",
+      "title": "POLARIS Agent Optimization — context, memory, task planning and verification",
+      "promptAuthor": {
+        "name": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "evidence": "برای همین پیام دو بار هویت کامل پرسیده شد و هر دو بار گزینهٔ تأیید هویت canonical را انتخاب کرد؛ متن verbatim در MSG-2026-008 ثبت شد."
+      },
+      "executor": {
+        "name": "Agent (Arena session)",
+        "type": "agent",
+        "note": "بازرسی محیط/چهار منبع، پیاده‌سازی زیرساخت POLARIS سازگار با پروژه، benchmark و تست؛ ادغام فقط با checks نهایی."
+      },
+      "contributors": [
+        {
+          "name": "آرمان خراسانی‌نیا",
+          "memberId": "khorasani-nia",
+          "role": "طراحی prompt و معیارهای پذیرش",
+          "evidence": "MSG-2026-008؛ دو پاسخ identity request؛ promptQuality 93/100."
+        },
+        {
+          "name": "Agent (Arena session)",
+          "role": "تحقیق، پیاده‌سازی، benchmark و اعتبارسنجی",
+          "evidence": "CHG-2026-008 و تست‌های POLARIS/AIPC/project/CI."
+        }
+      ],
+      "reviewers": [],
+      "approvers": [],
+      "merger": {
+        "name": "در انتظار PR و checks نهایی مالک",
+        "note": "باید تمام checks سبز شوند؛ سیاست merge و branch protection رعایت می‌شود."
+      },
+      "date": "2026-12-06",
+      "relatedPRs": [],
+      "promptQualityScore": 93,
+      "promptQualityProfile": "general",
+      "promptQualityNote": "scripts/evaluate-prompt.mjs — 93/100؛ محدودیت اصلی، نبود API مدل/توکن و تعارض بالقوهٔ ساختار مستقل با AIPC single source of truth بود که به‌صورت شفاف و با حفظ AIPC حل شد.",
+      "executionImpactScore": null,
+      "executionImpactNote": "Local tools and project suites verified. Final execution score and completion await full GitHub PR checks and owner merge; local Chromium E2E could not run because this sandbox has no Chromium binary. Model telemetry remains unavailable, so token/cost/speed claims are withheld.",
+      "problemStatus": "tested",
+      "status": "incomplete",
+      "identityDeclaration": {
+        "declaredFullName": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "askedTimes": 2,
+        "date": "2026-12-06",
+        "evidence": "دو درخواست هویت در ابتدای همین پیام از طریق پرسش‌های جداگانه؛ کاربر هر دو بار گزینهٔ نام canonical «آرمان خراسانی‌نیا» را انتخاب کرد."
+      },
+      "interactionIds": [
+        "MSG-2026-008"
+      ],
+      "changeIds": [
+        "CHG-2026-008"
+      ],
+      "shareAdjustments": [
+        {
+          "memberId": "khorasani-nia",
+          "delta": 0.02,
+          "reason": "نوشتن specification عملی و قابل سنجش که پس از پیاده‌سازی، 9 تست اختصاصی و benchmark پنج‌وظیفه‌ای قابل‌استفاده برای کاهش context غیرضروری تولید کرد.",
+          "comparison": "نسبت به مبنای 1.37 واحدی و کار اجرایی عامل، افزایش فقط 0.02 برای طراحی prompt که تحویل آن در تست/CI gate می‌گذرد؛ مالکیت/تعداد پیام و ادعای توکن savings مبنا نیست.",
+          "evidence": "MSG-2026-008; M-2026-008; 9 POLARIS unit tests; five-task measured file/byte context benchmark (no token claims); PR review and green CI required before merge.",
+          "askedTimes": 2
+        }
+      ],
+      "result": "POLARIS utilities/config/7 task-scoped skills and benchmark were implemented; root AGENTS now opens with twice-asked identity and evidence-based score gate. Four reference repos were cloned read-only and reviewed for architecture, skills, licenses and safe transferable patterns; no external code/dependencies/installers were copied/run. 9 POLARIS tests, AIPC 33/33, validator, live PR snapshot, lint, project 12/12 and production build pass. Five fixed workloads verified 5/5; context path lists fell from pre-change HEAD 0cfaaa7 (142 tracked text files/1,481,548 bytes) to 5–18 files/26,426–295,204 bytes (80.07–98.22% file-byte reduction; task-scoped baseline only). This is not token reduction or an end-to-end LLM comparison. Actual model tokens, requests, API cost, full task time and accuracy unavailable; routing/cache API not exposed. Local browser E2E blocked by missing Chromium; awaiting PR CI and owner Merge.",
+      "evidence": [
+        "MSG-2026-008: prompt کامل و verbatim + دو تأیید هویت.",
+        "prompts/evaluations/M-2026-008.md: امتیاز prompt وزنی 93/100.",
+        "چهار منبع GitHub در گزارش source-review، shallow-cloned و read-only بررسی شدند.",
+        "node .agent-intelligence/scripts/validate.mjs: AIPC validation OK.",
+        "node --test .agent-intelligence/tests/*.test.mjs: 33/33 passed; npm run polaris:test: 9/9 passed.",
+        "npm run lint passed; npm test 12/12 passed; npm run build passed.",
+        "npm run polaris:benchmark: 5/5 focused verification suites passed; baseline pre-change HEAD 0cfaaa7: 142 tracked text files/1,481,548 bytes; optimized 5–18 files/26,426–295,204 bytes; byte reduction 80.07–98.22%; measured bytes/reduction and local selector runtime in benchmarks/results.json.",
+        "Token counts, provider requests, API cost, end-to-end agent runtime and task completion accuracy are null/unavailable; no char-to-token heuristic was reported as measurement.",
+        "npm run test:e2e was attempted locally and blocked because Chromium binary is not installed in this sandbox; repo CI has browser E2E coverage.",
+        "4 reference repositories were shallow-cloned read-only; no source installer/dependency or code was copied/run. Licenses and extracted design patterns are recorded in reports/source-review.md.",
+        "Arena exposes no repo-local automatic Skill activation hook, model-routing API or prompt-cache controls; root AGENTS provides task-scoped activation guidance and model-routing remains disabled/advisory.",
+        "Prompt author share proposal +0.02 is recorded in revenue-shares ledger after 9 passing utility tests; owner performance score is unchanged; team scoreboard remains evidence-based."
       ]
     }
   ]
