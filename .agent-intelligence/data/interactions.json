@@ -214,7 +214,8 @@
         "Arena exposes no repo-local automatic Skill activation hook, model-routing API or prompt-cache controls; root AGENTS provides task-scoped activation guidance and model-routing remains disabled/advisory.",
         "Prompt author share proposal +0.02 is recorded in revenue-shares ledger after 9 passing utility tests; owner performance score is unchanged; team scoreboard remains evidence-based.",
         "npm run scores:share outputs current 1.39 owner units and 4.63 total; node --test .agent-intelligence/tests/*.test.mjs 34/34; regression test verifies live ledger values.",
-        "PR #12 checks currently: AIPC SUCCESS and verify-and-build SUCCESS; review pending."
+        "PR #12 checks currently: AIPC SUCCESS and verify-and-build SUCCESS; review pending.",
+        "POLARIS benchmark test now restores its previous results.json after exercising the runner; sha256 unchanged before/after npm run polaris:test."
       ],
       "scoring": {
         "useful": true,

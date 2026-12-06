@@ -121,13 +121,22 @@ class CacheTests(unittest.TestCase):
 
 class BenchmarkTests(unittest.TestCase):
     def test_five_task_benchmark_is_explicit_about_unavailable_telemetry(self):
-        result = subprocess.run([sys.executable, str(ROOT / "polaris-agent-optimization/benchmarks/run_benchmark.py")], cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        data = json.loads(result.stdout)
-        self.assertEqual(len(data["results"]), 5)
-        self.assertTrue(all(row["input_tokens"] is None and row["model_requests"] is None for row in data["results"]))
-        self.assertTrue(all(row["missing_task_files"] == [] for row in data["results"]))
-        self.assertTrue(all(row["focused_verification"]["passed"] for row in data["results"]))
+        results_path = ROOT / "polaris-agent-optimization/benchmarks/results.json"
+        previous_results = results_path.read_bytes() if results_path.exists() else None
+        try:
+            result = subprocess.run([sys.executable, str(ROOT / "polaris-agent-optimization/benchmarks/run_benchmark.py")], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            data = json.loads(result.stdout)
+            self.assertEqual(len(data["results"]), 5)
+            self.assertTrue(all(row["input_tokens"] is None and row["model_requests"] is None for row in data["results"]))
+            self.assertTrue(all(row["missing_task_files"] == [] for row in data["results"]))
+            self.assertTrue(all(row["focused_verification"]["passed"] for row in data["results"]))
+        finally:
+            # Testing must not silently replace the committed, explicitly-run benchmark snapshot.
+            if previous_results is None:
+                results_path.unlink(missing_ok=True)
+            else:
+                results_path.write_bytes(previous_results)
 
 if __name__ == "__main__":
     unittest.main()
