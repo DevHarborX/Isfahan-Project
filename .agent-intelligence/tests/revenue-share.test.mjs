@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import {
   applyShareAdjustment,
   computeRevenueShares,
@@ -19,14 +20,18 @@ const baseline = {
   ledger: [],
 };
 
-test('live scoreboard prints current relative units from the validated ledger, not the baseline', () => {
+test('live scoreboard prints current relative units from the validated ledger, not a stale baseline', () => {
   const output = execFileSync(process.execPath, [
     '.agent-intelligence/scripts/revenue-share.mjs', '--scoreboard',
   ], { encoding: 'utf8' });
-  assert.match(output, /\| آقای خراسانی‌نیا \| 1\.39 \|/);
-  assert.match(output, /\| آقای فرزانه \| 1 \|/);
-  assert.match(output, /\| خانم شاه‌حسینی \| فعلاً ۰ \|/);
-  assert.match(output, /\| \*\*مجموع\*\* \| \*\*4\.63\*\* \|/);
+  const data = JSON.parse(readFileSync('.agent-intelligence/data/revenue-shares.json', 'utf8'));
+  for (const member of data.members) {
+    const display = `${member.honorific ?? ''} ${member.displayName}`.trim();
+    const score = member.revenueShareUnits === 0 ? 'فعلاً ۰' : String(member.revenueShareUnits);
+    assert.ok(output.includes(`| ${display} | ${score} |`), `scoreboard should show current score for ${display}`);
+  }
+  const total = Math.round(data.members.reduce((sum, member) => sum + member.revenueShareUnits, 0) * 100) / 100;
+  assert.ok(output.includes(`| **مجموع** | **${total}** |`));
 });
 
 test('relative revenue shares use units / total and calculate hypothetical amounts', () => {

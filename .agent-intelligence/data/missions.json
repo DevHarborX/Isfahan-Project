@@ -612,6 +612,81 @@
         "Recovery policy published at AUTONOMOUS-RECOVERY-PROTOCOL.md, linked from root README/AGENTS, AIPC CORE, Claude/Gemini/Copilot/Cursor instruction entrypoints, with AIPC validation and regression-test enforcement.",
         "node --test .agent-intelligence/tests/*.test.mjs: 35/35 passed; AIPC validation, lint, project unit tests 12/12 and build passed."
       ]
+    },
+    {
+      "id": "M-2026-009",
+      "title": "بازبینی رعایت احراز هویت و ثبت امتیاز برای پروتکل اجباری بازیابی Agentها",
+      "promptAuthor": {
+        "name": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "evidence": "MSG-2026-009؛ نام و نام خانوادگی کامل در دو پاسخ جداگانه تأیید شد."
+      },
+      "executor": {
+        "name": "Agent (Arena session)",
+        "type": "agent",
+        "note": "بازبینی انتساب/CI، ثبت اصلاح امتیاز متناسب و به‌روزرسانی دفتر تعاملات؛ بدون ادعای Merge."
+      },
+      "contributors": [
+        {
+          "name": "آرمان خراسانی‌نیا",
+          "memberId": "khorasani-nia",
+          "role": "بازبینی کیفیت فرایند و آشکار کردن جاافتادن احراز هویت و امتیازدهی",
+          "evidence": "MSG-2026-009 با هویت تأییدشدهٔ دوباره."
+        },
+        {
+          "name": "Agent (Arena session)",
+          "role": "بازبینی شواهد، ثبت تعامل/ledger و گزارش",
+          "evidence": "CHG-2026-009; AIPC checks; PR #12."
+        }
+      ],
+      "reviewers": [],
+      "approvers": [],
+      "merger": {
+        "name": "در انتظار بازبینی و Merge مالک",
+        "note": "PR #12 باز است؛ تمام checks در HEAD 66790ca سبز یا به‌طور معمول skipped هستند، اما reviewDecision خالی است. Merge انجام نشده."
+      },
+      "date": "2026-12-06",
+      "relatedPRs": [
+        12
+      ],
+      "promptQualityScore": 75.75,
+      "promptQualityProfile": "general",
+      "promptQualityNote": "scripts/evaluate-prompt.mjs، general: 75.75/100 برای پیام کوتاه و روشنِ بازخورد فرایندی؛ امتیاز کیفیت پیام با واحد سهم درآمدی یکی نیست.",
+      "executionImpactScore": null,
+      "executionImpactNote": "پیام بازخوردی مانع فرایندی را آشکار کرد؛ بازبینی محلی و شواهد CI تکمیل شد. PR هنوز بررسی/ادغام نشده است؛ این امتیاز ثبت‌شده صرفاً واحد سهم نسبی است، نه execution score 0–100.",
+      "problemStatus": "tested",
+      "status": "incomplete",
+      "identityDeclaration": {
+        "declaredFullName": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "askedTimes": 2,
+        "date": "2026-12-06",
+        "evidence": "برای همین پیام، دو پرسش جداگانه و دو تأیید «آرمان خراسانی‌نیا» ثبت شد."
+      },
+      "interactionIds": [
+        "MSG-2026-009"
+      ],
+      "changeIds": [
+        "CHG-2026-009"
+      ],
+      "shareAdjustments": [
+        {
+          "memberId": "khorasani-nia",
+          "delta": 0.02,
+          "reason": "بازخورد QA نقص واقعی در احراز هویت و ثبت نمره را آشکار کرد؛ پس از تأیید هویت دوباره و بازبینی شواهد سبز، سهم کوچک برای specification مفید پروتکل بازیابی ثبت شد.",
+          "comparison": "افزایش محدود +0.02 نسبت به 1.39 واحد؛ متناسب با اثر فرایندی، پایین‌تر از کارهای اجرایی بزرگ و بدون امتیاز بابت تعداد پیام/فایل یا Merge.",
+          "evidence": "MSG-2026-009; AUTONOMOUS-RECOVERY-PROTOCOL.md; AIPC 35/35; PR #12 AIPC and verify-and-build SUCCESS at 66790ca.",
+          "askedTimes": 2
+        }
+      ],
+      "result": "بازخورد کاربر به‌درستی مشخص کرد که هویت برای پیام اخیر پرسیده نشده بود و امتیاز مفیدِ مستند به‌روز/ثبت نشده بود. پس از دو تأیید هویت، پاسخ/کار قبلی بازبینی شد: پروتکل سراسری بازیابی در PR #12 پیاده و با AIPC 35/35، AIPC CI و verify-and-build CI سبز تأیید شده است. افزایش محدود +0.02 ثبت شد (آرمان 1.39→1.41، مجموع 4.63→4.65). PR هنوز review نشده و merge نشده است.",
+      "evidence": [
+        "MSG-2026-009: متن پیام verbatim و دو تأیید هویت.",
+        "AIPC validator و regression test تمام entrypointهای اصلی Agent را به AUTONOMOUS-RECOVERY-PROTOCOL.md وصل می‌کنند.",
+        "node --test .agent-intelligence/tests/*.test.mjs: 35/35 passed.",
+        "PR #12 at HEAD 66790ca: AIPC SUCCESS; verify-and-build SUCCESS; deploy SKIPPED; reviewDecision خالی.",
+        "node .agent-intelligence/scripts/revenue-share.mjs --add ثبت +0.02 پس از تأیید هویت و شواهد؛ share table از ledger جاری بازتولید شد."
+      ]
     }
   ]
 }

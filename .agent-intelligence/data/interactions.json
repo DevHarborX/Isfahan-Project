@@ -55,6 +55,33 @@
         "CHG-2026-008"
       ],
       "status": "processed"
+    },
+    {
+      "id": "MSG-2026-009",
+      "date": "2026-12-06",
+      "sender": {
+        "memberId": "khorasani-nia",
+        "fullName": "آرمان خراسانی‌نیا",
+        "githubAlias": "MrOsram"
+      },
+      "identityRequests": [
+        {
+          "sequence": 1,
+          "question": "حق با شماست؛ من نام کامل را برای همین پیام نپرسیدم. برای اینکه هرگونه ثبت امتیاز به‌درستی به شما منتسب شود، لطفاً نام و نام خانوادگی کاملتان را تأیید کنید.",
+          "answer": "آرمان خراسانی‌نیا"
+        },
+        {
+          "sequence": 2,
+          "question": "برای بار دوم، نام و نام خانوادگی کامل شما چیست؟",
+          "answer": "آرمان خراسانی‌نیا"
+        }
+      ],
+      "promptText": "ضعف داشتی چرا ازم اسم رو نپرسیدی و چیزی به نمره اضافه نکردی؟",
+      "missionId": "M-2026-009",
+      "changeIds": [
+        "CHG-2026-009"
+      ],
+      "status": "processed"
     }
   ],
   "changes": [
@@ -241,6 +268,48 @@
       "requestedBy": {
         "memberId": "khorasani-nia",
         "fullName": "آرمان خراسانی‌نیا"
+      },
+      "useful": true
+    },
+    {
+      "id": "CHG-2026-009",
+      "interactionId": "MSG-2026-009",
+      "missionId": "M-2026-009",
+      "actor": {
+        "type": "agent",
+        "id": "arena-agent",
+        "name": "Agent (Arena session)"
+      },
+      "changedPaths": [
+        ".agent-intelligence/data/interactions.json",
+        ".agent-intelligence/data/missions.json",
+        ".agent-intelligence/data/revenue-shares.json",
+        ".agent-intelligence/reports/missions/M-2026-008.md",
+        ".agent-intelligence/reports/missions/M-2026-009.md",
+        ".agent-intelligence/team/revenue-shares.md",
+        ".agent-intelligence/tests/revenue-share.test.mjs"
+      ],
+      "summary": "بازخورد کاربر، ثبت هویت برای همین پیام و ارزیابی مجدد سهم مربوط به پروتکل بازیابی؛ پس از شواهد تست و CI، افزایش کوچک prompt author ثبت و گزارش/ledger همگام شد.",
+      "usefulnessAssessment": "بازخورد QA خطای واقعی در چرخهٔ هویت/امتیاز را آشکار کرد. سهم کوچک به‌دلیل specification بازیابی محیط که پیش‌تر پیاده و آزموده شده ثبت شد؛ نه صرفاً به‌خاطر پیام یا تعداد تغییرات. PR هنوز review/merge نشده است.",
+      "evidence": [
+        "MSG-2026-009: دو بار درخواست نام و نام خانوادگی کامل و دو تأیید صریح آرمان خراسانی‌نیا.",
+        "M-2026-008: پروتکل بازیابی در سند مرکزی و پنج درگاه Agent قابل‌مشاهده است؛ AIPC validator آن‌ها را enforce می‌کند.",
+        "node --test .agent-intelligence/tests/*.test.mjs: 35/35؛ AIPC check و verify-and-build برای HEAD 66790ca SUCCESS؛ deploy به‌صورت معمول SKIPPED.",
+        "PR #12 هنوز OPEN و reviewDecision خالی است؛ score ثبت شد ولی Merge/تأیید ادعا نشده است."
+      ],
+      "requestedBy": {
+        "memberId": "khorasani-nia",
+        "fullName": "آرمان خراسانی‌نیا"
+      },
+      "scoring": {
+        "useful": true,
+        "revenueShareRecipient": "khorasani-nia",
+        "revenueShareDelta": 0.02,
+        "promptQualityScore": 75.75,
+        "performanceScoreAdjustment": null,
+        "reason": "بازخورد روشن، نقص در رعایت احراز هویت و ثبت نمره را مشخص کرد و باعث بازبینی شواهد و ثبت سهم مستحق‌شده برای specification بازیابی شد.",
+        "comparison": "در قیاس با دو افزایش قبلی +0.02 برای specificationهای عملی، همین +0.02 برای پروتکل سراسریِ آزموده‌شده؛ کم و متناسب با اثر governance، بدون امتیاز برای تعداد پیام/فایل یا Merge.",
+        "agentTeamScoreAdjustment": null
       },
       "useful": true
     }

@@ -8,14 +8,14 @@
     "totalUnits": 4.59,
     "identityNote": "در زمان ثبت مبنای اولیه، نام کامل اعضا هنوز از خودشان تأیید نشده بود. در 2026-12-06 آرمان خراسانی‌نیا نام کامل و پیوندش با GitHub ‏MrOsram را شخصاً تأیید کرد؛ واحد سهم مبنا همان ۱٫۳۵ ماند. ۱۱ عضو دیگر همچنان در انتظار اعلام هویت هستند."
   },
-  "totalUnits": 4.63,
+  "totalUnits": 4.65,
   "members": [
     {
       "id": "khorasani-nia",
       "honorific": "آقای",
       "displayName": "خراسانی‌نیا",
       "declaredFullName": "آرمان خراسانی‌نیا",
-      "revenueShareUnits": 1.39,
+      "revenueShareUnits": 1.41,
       "identityStatus": "self-declared-after-repeated-asks; github-alias-confirmed",
       "identityNote": "نام کامل «آرمان خراسانی‌نیا» و حساب GitHub ‏MrOsram را خود فرد پس از چندباره‌پرسیدن صریحاً به‌عنوان یک هویت تأیید کرد. این فقط پیوند هویت است؛ واحد سهم ۱٫۳۵ تغییر نکرد.",
       "baselineUnits": 1.35,
@@ -167,6 +167,17 @@
       "askedTimes": 2,
       "date": "2026-12-06",
       "missionId": "M-2026-008"
+    },
+    {
+      "memberId": "khorasani-nia",
+      "delta": 0.02,
+      "reason": "بازبینی کاربر خطا را آشکار کرد: پروتکل بازیابی سراسری با خروجی قابل‌استفاده و آزمون‌پذیر پیاده شد اما افزایش متناسب برای طراحی آن ثبت نشده بود؛ پس از تأیید هویت دوباره و سبز شدن CI، سهم prompt نویسنده به‌صورت اصلاحی ثبت شد.",
+      "comparison": "در برابر 1.39 واحد فعلی، افزایش محدود +0.02 برای specification کاربردی و دارای کنترل‌های امنیتی که در چند ورودی Agent منتشر، با validator enforce و با 35 تست AIPC و CI سبز تأیید شد؛ هیچ امتیازی بابت تعداد پیام/فایل یا Merge داده نمی‌شود.",
+      "evidence": "M-2026-008; AUTONOMOUS-RECOVERY-PROTOCOL.md; AGENTS.md/README.md and Claude/Gemini/Copilot/Cursor entrypoints; AIPC validator and regression test; node --test .agent-intelligence/tests/*.test.mjs 35/35; AIPC check SUCCESS; verify-and-build SUCCESS; identity explicitly confirmed twice in MSG-2026-009.",
+      "declaredBy": "آرمان خراسانی‌نیا",
+      "askedTimes": 2,
+      "date": "2026-12-06",
+      "missionId": "M-2026-009"
     }
   ]
 }
