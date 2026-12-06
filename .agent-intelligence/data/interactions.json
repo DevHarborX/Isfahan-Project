@@ -149,6 +149,7 @@
         "name": "Agent (Arena session)"
       },
       "changedPaths": [
+        ".agent-intelligence/CORE.md",
         ".agent-intelligence/README.md",
         ".agent-intelligence/VERSION",
         ".agent-intelligence/data/interactions.json",
@@ -166,11 +167,19 @@
         ".agent-intelligence/reports/missions/M-2026-007.md",
         ".agent-intelligence/reports/missions/M-2026-008.md",
         ".agent-intelligence/scripts/revenue-share.mjs",
+        ".agent-intelligence/scripts/validate.mjs",
         ".agent-intelligence/skills/registry.md",
         ".agent-intelligence/team/revenue-shares.md",
         ".agent-intelligence/tests/revenue-share.test.mjs",
+        ".agent-intelligence/tests/validate.test.mjs",
+        ".cursor/rules/autonomous-recovery.mdc",
+        ".github/copilot-instructions.md",
         ".gitignore",
         "AGENTS.md",
+        "AUTONOMOUS-RECOVERY-PROTOCOL.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "README.md",
         "package.json",
         "polaris-agent-optimization/.gitignore",
         "polaris-agent-optimization/README.md",
@@ -197,7 +206,7 @@
         "polaris-agent-optimization/skills/verification/SKILL.md",
         "polaris-agent-optimization/tests/test_polaris.py"
       ],
-      "summary": "ماژول POLARIS مستقل و بدون وابستگی افزوده شد: context-path ranker، compressor با archive دقیق، token telemetry report بدون تخمین، task conflict/idempotency tracker، content-addressed artifact cache، هفت skill on-demand، config و benchmark پنج workload. Gate هویت/نمره در ابتدای AGENTS تقویت شد. افزونهٔ --scoreboard و npm run scores:share اکنون جدول را مستقیم از ledger جاری می‌سازند؛ نمایش baseline اشتباه را تست رگرسیون می‌گیرد.",
+      "summary": "ماژول POLARIS مستقل و بدون وابستگی افزوده شد: context-path ranker، compressor با archive دقیق، token telemetry report بدون تخمین، task conflict/idempotency tracker، content-addressed artifact cache، هفت skill on-demand، config و benchmark پنج workload. Gate هویت/نمره در ابتدای AGENTS تقویت شد. افزونهٔ --scoreboard و npm run scores:share اکنون جدول را مستقیم از ledger جاری می‌سازند؛ نمایش baseline اشتباه را تست رگرسیون می‌گیرد. پروتکل اجباری بازیابی مستقل محیط/شبکه/اجرا برای هم‌تیمی‌ها و Agentها به سند مرکزی و راهنماهای متداول متصل شد و validator آن را enforce می‌کند؛ هیچ محدودیت امنیتی/شبکه‌ای دور زده نمی‌شود.",
       "usefulnessAssessment": "ارزش عملی قابل آزمون: مسیرهای task-scoped قابل پیشنهاد، خروجی کامل قابل بازیابی، cache/task state محلی با invalidation/conflict guard، تست‌های استاندارد، و زمینهٔ ورود Agent در ابتدای AGENTS. Benchmark فقط فایل/بایت/runtime selector را سنجیده؛ هیچ ادعای کاهش توکن/هزینه/زمان LLM یا کیفیت end-to-end بدون telemetry ندارد.",
       "evidence": [
         "Source review report: چهار repository با license/hash و عدم اجرای installer ثبت شدند.",
@@ -215,7 +224,9 @@
         "Prompt author share proposal +0.02 is recorded in revenue-shares ledger after 9 passing utility tests; owner performance score is unchanged; team scoreboard remains evidence-based.",
         "npm run scores:share outputs current 1.39 owner units and 4.63 total; node --test .agent-intelligence/tests/*.test.mjs 34/34; regression test verifies live ledger values.",
         "PR #12 checks currently: AIPC SUCCESS and verify-and-build SUCCESS; review pending.",
-        "POLARIS benchmark test now restores its previous results.json after exercising the runner; sha256 unchanged before/after npm run polaris:test."
+        "POLARIS benchmark test now restores its previous results.json after exercising the runner; sha256 unchanged before/after npm run polaris:test.",
+        "Recovery policy added at AUTONOMOUS-RECOVERY-PROTOCOL.md and linked from README.md, AGENTS.md, AIPC CORE, Claude, Gemini, GitHub Copilot and Cursor instruction entrypoints; validator enforces links and regression test covers all entrypoints.",
+        "node --test .agent-intelligence/tests/*.test.mjs: 35/35; AIPC validation OK; npm run lint, npm test 12/12 and npm run build passed."
       ],
       "scoring": {
         "useful": true,

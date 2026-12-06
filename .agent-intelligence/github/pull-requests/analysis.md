@@ -1,6 +1,6 @@
 # تحلیل Pull Requestها (تولیدشده خودکار — دست‌نخورده ویرایش نکنید)
 
-- آخرین همگام‌سازی: `2026-12-06T12:27:02.358Z`
+- آخرین همگام‌سازی: `2026-12-06T15:50:52.164Z`
 - منبع: GitHub API از طریق `gh` CLI (دادهٔ زنده، نه حدس).
 - توجه: «تأیید» (Approval)، «Merge» و «کیفیت واقعی کد» سه مفهوم جدا هستند و در دسته‌بندی با هم قاطی نشده‌اند.
 
@@ -8,7 +8,7 @@
 
 | # | عنوان | نویسنده | وضعیت | دسته | تأییدها | Merge توسط | ایجاد | Merge | فایل‌ها | +/− |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [#12](https://github.com/MrOsram/Isfahan-Project/pull/12) | Add POLARIS agent optimization system | MrOsram | OPEN | در انتظار بررسی | 0 | — | 2026-12-06T12:26:50Z | — | 45 | +1573/−36 |
+| [#12](https://github.com/MrOsram/Isfahan-Project/pull/12) | Add POLARIS agent optimization system | MrOsram | OPEN | در انتظار بررسی | 0 | — | 2026-12-06T12:26:50Z | — | 47 | +1711/−39 |
 | [#11](https://github.com/MrOsram/Isfahan-Project/pull/11) | Record mission merge and tighten checks gate | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-06T12:01:51Z | 2026-12-06T12:05:40Z | 8 | +138/−42 |
 | [#10](https://github.com/MrOsram/Isfahan-Project/pull/10) | Add revenue shares, team workbench, and strict contribution governance | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-06T11:55:56Z | 2026-12-06T11:56:24Z | 42 | +2297/−78 |
 | [#9](https://github.com/MrOsram/Isfahan-Project/pull/9) | chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-05T13:23:11Z | 2026-12-05T13:27:20Z | 8 | +115/−19 |
