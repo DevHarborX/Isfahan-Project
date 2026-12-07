@@ -11,9 +11,7 @@ from common import ROOT, SETTINGS, tracked_files
 TEXT_SUFFIXES = {".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".css", ".html", ".json", ".md", ".yaml", ".yml", ".toml", ".py", ".sh", ".txt", ".xml", ".svg"}
 SKIP_PARTS = {"node_modules", "dist", "build", ".git", ".dev", "assets", ".cache", "coverage"}
 BASE_REQUIRED = ["AGENTS.md"]
-AIPC_TERMS = re.compile(r"identity|score|scoring|mission|interaction|agent|merge|aipc|auth|نمره|احراز|هویت|امتیاز", re.I)
-SECURITY_TERMS = re.compile(r"security|privacy|secret|sensitive|امنیت|خصوصی|محرمانه", re.I)
-MERGE_TERMS = re.compile(r"pull request|\bmerge\b|مرج|ادغام", re.I)
+RECOVERY_TERMS = re.compile(r"security|privacy|secret|sensitive|merge|pull request|امنیت|خصوصی|محرمانه|مرج|ادغام", re.I)
 
 
 def words(text: str) -> set[str]:
@@ -28,12 +26,8 @@ def select_context(task: str, includes: list[str] | None = None, max_files: int 
             candidate.relative_to(ROOT)
         except ValueError as exc:
             raise ValueError(f"include path must remain inside repository: {rel}") from exc
-    if AIPC_TERMS.search(task):
-        include.extend([".agent-intelligence/CORE.md", ".agent-intelligence/policies/evaluation.md"])
-    if SECURITY_TERMS.search(task):
-        include.append(".agent-intelligence/policies/security.md")
-    if MERGE_TERMS.search(task):
-        include.append(".agent-intelligence/policies/merge.md")
+    if RECOVERY_TERMS.search(task):
+        include.append("AUTONOMOUS-RECOVERY-PROTOCOL.md")
     include = list(dict.fromkeys(include))
     candidates: list[tuple[int, str, int, list[str]]] = []
     task_words = words(task)

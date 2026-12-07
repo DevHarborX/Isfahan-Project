@@ -19,21 +19,23 @@ def run_script(name: str, *args: str, state: Path | None = None) -> subprocess.C
 
 
 class ContextTests(unittest.TestCase):
-    def test_identity_and_scoring_tasks_force_core_rules_and_paths_only(self):
-        result = run_script("context_optimizer.py", "--task", "review identity scoring interaction", "--format", "json")
+    def test_agent_rule_tasks_force_root_entry_point_only(self):
+        result = run_script("context_optimizer.py", "--task", "review agent rules and project instructions", "--format", "json")
         self.assertEqual(result.returncode, 0, result.stderr)
         data = json.loads(result.stdout)
         paths = {item["path"] for item in data["selected"]}
-        self.assertTrue({"AGENTS.md", ".agent-intelligence/CORE.md", ".agent-intelligence/policies/evaluation.md"} <= paths)
+        self.assertIn("AGENTS.md", paths)
+        self.assertEqual(data["missing_required"], [])
         self.assertIn("no source content read", data["method"])
         self.assertNotIn("root entry point", result.stdout)
 
-    def test_security_and_merge_tasks_include_canonical_policies(self):
+    def test_security_and_merge_tasks_include_recovery_protocol(self):
         result = run_script("context_optimizer.py", "--task", "security review and merge checks", "--format", "json")
         self.assertEqual(result.returncode, 0, result.stderr)
-        paths = {item["path"] for item in json.loads(result.stdout)["selected"]}
-        self.assertIn(".agent-intelligence/policies/security.md", paths)
-        self.assertIn(".agent-intelligence/policies/merge.md", paths)
+        data = json.loads(result.stdout)
+        paths = {item["path"] for item in data["selected"]}
+        self.assertIn("AUTONOMOUS-RECOVERY-PROTOCOL.md", paths)
+        self.assertEqual(data["missing_required"], [])
 
     def test_user_supplied_include_outside_repo_is_rejected(self):
         result = run_script("context_optimizer.py", "--task", "test", "--include", "/etc/passwd")
