@@ -474,15 +474,15 @@ button:disabled {
 .karate-man.kick {
   filter: drop-shadow(0 2px 4px rgba(0,0,0,.25));
 }
+/* in-flow inside .power-zone now — it used to be absolutely positioned at top:82px, right across the chip row */
 .game-message {
-  position: absolute;
-  z-index: 4;
-  top: 82px;
-  left: 50%;
-  transform: translateX(-50%);
+  max-width: 100%;
   color: #fff;
   font-weight: 700;
-  white-space: nowrap;
+  text-align: center;
+}
+.game-message:empty {
+  display: none;
 }
 @keyframes stage-shake { 0%,100%{transform:translateX(0)}50%{transform:translateX(5px)} }
 @media(max-height:760px) {
@@ -1025,20 +1025,30 @@ header h1 {
 .secondary:active {
   background: rgba(255,255,255,.06);
 }
-.effects {
+/* one reserved row under the HUD for every power status: chips and the transient message share the same column and
+   flow top-to-bottom, so neither can be painted on top of the other at any viewport width */
+.power-zone {
   position: absolute;
   z-index: 6;
   top: 10px;
-  left: 0;
-  right: 0;
+  left: 12px;
+  right: 12px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   gap: 6px;
   pointer-events: none;
   direction: rtl;
 }
-.effects:empty {
+.power-zone > :empty {
   display: none;
+}
+.effects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
 }
 .fx-chip {
   position: relative;
@@ -1118,6 +1128,9 @@ header h1 {
   border: 1px solid var(--hair);
   padding: 9px 18px;
   font-size: 14px;
+  line-height: 1.5;
+}
+.game-message.on {
   animation: chip-in .2s var(--ease);
 }
 dialog {
@@ -1890,11 +1903,8 @@ body.game-active .timer {
   background: rgba(6,11,20,.6);
   margin: 0;
 }
-body.game-active .effects {
-  top: calc(var(--safe-top) + 12px + 78px);
-}
-body.game-active .game-message {
-  top: calc(var(--safe-top) + 12px + 98px);
+body.game-active .power-zone {
+  top: calc(var(--safe-top) + 12px + 78px);   /* clear of the HUD (52px tall + 12px) and the 6px timer under it */
 }
 dialog {
   background: #0d1522;

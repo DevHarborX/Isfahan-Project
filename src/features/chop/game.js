@@ -215,10 +215,14 @@ function newSeed() { try { return crypto.getRandomValues(new Uint32Array(1))[0] 
    posted to the parent (a round still only reports itself through finish()). A round begins from startRound(). */
 const countdownEl = $('#countdown'), countNum = $('#countNum'), startBtn = $('#startBtn');
 const gameScene = stage.querySelector('.game-scene'), fxEls = () => stage.querySelectorAll('.fx');
-let counting = false, countTimer = 0;
+/* One screen at a time. A round may only be started from the lobby — never straight off the result card, and never
+   twice from one gesture — which is why the screen (and not a loose "is the card hidden?" check) gates startRound(). */
+const SCREEN = { LOBBY: 'lobby', COUNTDOWN: 'countdown', ROUND: 'round', OVER: 'over' };
+let screen = SCREEN.LOBBY, counting = false, countTimer = 0;
 
 function clearBoard() {                          // wipe round visuals without touching the engine
   renderedKey = ''; ending = false; stage.classList.remove('ko', 'fury', 'frozen'); effectsKey = ''; effectsEl.innerHTML = '';
+  setPowerMessage('');
   lastScore = 0; lastCombo = 1; hudScore = hudBest = hudCombo = hudFrac = -1; hudLow = hudHot = null;
   karateMan.getAnimations().forEach(a => a.cancel()); karateKick.getAnimations().forEach(a => a.cancel());
   cancelAnimationFrame(raf); raf = 0;
@@ -230,6 +234,7 @@ function clearBoard() {                          // wipe round visuals without t
 
 function showLobby() {                           // fresh start screen; the engine is not created at all here
   counting = false; clearTimeout(countTimer);
+  screen = SCREEN.LOBBY;
   state = null;
   clearBoard();
   document.body.classList.remove('game-active', 'counting');
@@ -240,6 +245,7 @@ function showLobby() {                           // fresh start screen; the engi
 }
 
 function beginRound(seed) {                      // the only place a round starts: clock is anchored here
+  screen = SCREEN.ROUND;
   timerStarted = true;
   sessionStartedPerf = performance.now();
   state = gameStart(seed, 0);
@@ -254,8 +260,14 @@ function beginRound(seed) {                      // the only place a round start
   raf = requestAnimationFrame(loop);
 }
 
-function startRound() {
-  if (counting || state?.playing) return;
+function startRound(origin) {
+  /* The countdown answers an explicit request and nothing else: the lobby's Start button (or Enter/Space on the
+     lobby), or the result card's own Retry button. A stray tap on the play area or on the HUD never reaches here. */
+  if (counting) return;
+  if (screen === SCREEN.ROUND) return;                       // a round is running
+  if (screen === SCREEN.OVER && origin !== 'retry') return;  // result card: only its Retry button counts
+  if (screen !== SCREEN.LOBBY && screen !== SCREEN.OVER) return;
+  screen = SCREEN.COUNTDOWN;
   counting = true;
   const seed = newSeed();
   clearBoard();
@@ -275,6 +287,7 @@ function startRound() {
       countdownEl.classList.add('hidden');
       document.body.classList.remove('counting');
       counting = false;
+      countTimer = 0;
       gameScene.classList.remove('reveal'); fxEls().forEach(n => n.remove());
       beginRound(seed);                          // same seed → the tower does not jump when play starts
       return;
@@ -385,6 +398,8 @@ function hit(side, ev) {
 function finish(reason) {
   if (!state || ending || !ui.over.classList.contains('hidden')) return;
   const branchDeath = /شاخه/.test(reason || '');
+  screen = SCREEN.OVER;                          // engine loop stops here; only Retry may leave this screen
+  counting = false; clearTimeout(countTimer); countTimer = 0;
   state.playing = false;
   tapHint.classList.add('hidden');
   cancelAnimationFrame(raf); raf = 0;
@@ -398,6 +413,7 @@ function finish(reason) {
   saveLocal();
   const showResult = () => {
     stage.classList.remove('ko', 'fury', 'frozen'); effectsEl.innerHTML = ''; effectsKey = '';
+    setPowerMessage('');
     exitGameMode();
     ui.final.textContent = fa(state.score || 0);
     $('#endTitle').textContent = reason || 'پایان بازی';
@@ -441,8 +457,16 @@ function updateHud() {
 
 const POWER_ICON = { freeze: '❄️', double: '×۲', time: '⏱', fury: '🔥' };
 const EFFECTS = [['fury', '🔥', 'خشم', 'furyUntil', 1800], ['double', '×۲', 'امتیاز', 'doubleUntil', 4500], ['freeze', '❄️', 'توقف', 'freezeUntil', 3200]];
-const effectsEl = $('#effects');
+const effectsEl = $('#effects'), powerMessageEl = $('#powerMessage');
 let effectsKey = '';
+/* The transient power message (engine `say()` → snapshot.message) is written into its own node inside the power column
+   instead of being appended loose under the stage, where it used to sit on top of the chip row. The engine's message
+   timing is untouched: this only decides where the text is painted. */
+function setPowerMessage(text) {
+  if (powerMessageEl.textContent === text) return;
+  powerMessageEl.textContent = text;
+  powerMessageEl.classList.toggle('on', !!text);
+}
 function renderEffects(et) {                    // active power-ups: a chip with a draining bar, plus a fire aura during Fury
   const active = state?.playing ? EFFECTS.filter(e => (state[e[3]] || 0) > et) : [];
   stage.classList.toggle('fury', active.some(e => e[0] === 'fury'));
@@ -478,11 +502,7 @@ function renderScene() {
   karateMan.classList.toggle('hidden', kicking); karateKick.classList.toggle('hidden', !kicking);
   karateKick.classList.toggle('kick', kicking);
   renderEffects(et);
-  let msg = stage.querySelector('.game-message');
-  if (state.message && state.messageUntil > et) {
-    if (!msg) { msg = document.createElement('div'); msg.className = 'game-message'; stage.appendChild(msg) }
-    if (msg.textContent !== state.message) msg.textContent = state.message;
-  } else msg?.remove();
+  setPowerMessage(state.message && state.messageUntil > et ? state.message : '');
 }
 
 function loop() {
@@ -519,29 +539,28 @@ function saveLocal() {
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c])) }
 
 
-$('#retryBtn').onclick = showLobby;            // the result card leads back to the lobby, like a native arcade cabinet
-startBtn.onclick = startRound;
-addEventListener('keydown', e => {
-  if (!e.isTrusted || e.repeat || document.querySelector('dialog[open]')) return;
-  if (!state?.playing) {                        // Enter/Space on the lobby or the result card starts a round
-    if ((e.key === 'Enter' || e.key === ' ') && countdownEl.classList.contains('hidden') && !counting) {
-      e.preventDefault(); startRound();
-    }
-    return;
-  }
-  const k = e.key.toLowerCase();
-  if (k === 'arrowleft' || k === 'a') hit(-1, e);
-  if (k === 'arrowright' || k === 'd') hit(1, e);
-});
-stage.addEventListener('pointerdown', e => {
-  if (!e.isTrusted) return;
-  if (!state?.playing) {                        // a tap anywhere on the lobby/game-over card starts the round
-    if ((e.pointerType !== 'mouse' || e.button === 0) && !e.target.closest('button, a, dialog')) startRound();
-    return;
-  }
-  if ((e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('button')) return;
+/* The result card's only way out is its own Retry button, which goes straight back into a countdown. */
+$('#retryBtn').onclick = () => startRound('retry');
+startBtn.onclick = () => startRound();
+
+/* Taps are taken from `click`, i.e. a complete press-and-release, so a gesture that turns into a scroll or a swipe
+   never fires a hit; the stage handler only taps while a round is actually running. */
+stage.addEventListener('click', e => {
+  if (!e.isTrusted || !state?.playing) return;
+  if ((e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('button, a, dialog')) return;
   const r = stage.getBoundingClientRect();
   hit(e.clientX - r.left < r.width / 2 ? -1 : 1, e);
+});
+addEventListener('keydown', e => {
+  if (!e.isTrusted || e.repeat || document.querySelector('dialog[open]')) return;
+  const k = e.key.toLowerCase();
+  if ((k === 'enter' || k === ' ') && !counting && screen === SCREEN.LOBBY) {   // keyboard start belongs to the lobby
+    e.preventDefault(); startRound();
+    return;
+  }
+  if (!state?.playing) return;
+  if (k === 'arrowleft' || k === 'a') hit(-1, e);
+  if (k === 'arrowright' || k === 'd') hit(1, e);
 });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (state?.playing) finish('بازی متوقف شد') }

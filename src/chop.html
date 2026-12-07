@@ -43,7 +43,12 @@
       <div class="fury-glow" aria-hidden="true"></div>
       <img data-img="chop:kick" data-css-w="128" data-priority alt="کاراته‌کار" class="karate-man" id="karateMan"><img data-img="chop:man" data-css-w="128" data-priority alt="کاراته‌کار در حال ضربه" class="karate-man hidden" id="karateKick">
     </div>
-    <div id="effects" class="effects" aria-live="polite"></div>
+    <!-- power status feed: the active-power chips and the transient power message live in ONE column under the
+         HUD/timer, so they stack instead of being positioned over each other -->
+    <div id="powerZone" class="power-zone">
+      <div id="effects" class="effects" aria-live="polite"></div>
+      <div id="powerMessage" class="game-message" role="status" aria-live="polite"></div>
+    </div>
 
     <section id="startCard" class="overlay poster" aria-labelledby="gameTitle">
       <div class="poster-art">
