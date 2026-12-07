@@ -378,7 +378,8 @@
         "npm run lint سبز؛ npm test 12/12؛ npm run build سبز؛ tests/e2e/auto-update.mjs سبز؛ سناریوی چوب‌شکن در smoke سبز",
         "git diff فقط ۴ فایل مرتبط؛ src/features/chop/controller.js و مسیرهای پاداش بدون تغییر",
         "شکست timeout سناریوی #menu/cafe1 در smoke روی کامیت پایه 855361b نیز بازتولید شد (پیش‌از‌این‌مأموریت)",
-        "revenue-share.mjs --add: +0.05 واحد برای نویسندهٔ پرامپت با دلیل/مقایسه/شاهد و missionId=M-2026-012 (مجموع واحدها 4.7)."
+        "revenue-share.mjs --add: +0.05 واحد برای نویسندهٔ پرامپت با دلیل/مقایسه/شاهد و missionId=M-2026-012 (مجموع واحدها 4.7).",
+        "PR #1 در fork شخصی mohamad-karimi/Isfahan-Project باز شد؛ Merge عمداً انجام نشد."
       ],
       "requestedBy": {
         "memberId": "mohammad-karimi",
