@@ -8,7 +8,7 @@
     "totalUnits": 4.59,
     "identityNote": "در زمان ثبت مبنای اولیه، نام کامل اعضا هنوز از خودشان تأیید نشده بود. در 2026-12-06 آرمان خراسانی‌نیا نام کامل و پیوندش با GitHub ‏MrOsram را شخصاً تأیید کرد؛ واحد سهم مبنا همان ۱٫۳۵ ماند. ۱۱ عضو دیگر همچنان در انتظار اعلام هویت هستند."
   },
-  "totalUnits": 4.65,
+  "totalUnits": 4.68,
   "members": [
     {
       "id": "khorasani-nia",
@@ -38,12 +38,14 @@
       "id": "jafari",
       "honorific": "آقای",
       "displayName": "جعفری",
-      "declaredFullName": null,
-      "revenueShareUnits": 0.5,
-      "identityStatus": "awaiting-self-declared-full-name",
-      "identityNote": "نام ارائه‌شده توسط صاحب پروژه فقط برای ثبت مبنای اولیه است، نه اعلام هویت از خود شخص. پیش از هر انتساب کاری/افزایش، Agent باید نام و نام خانوادگی کامل را چندین بار از خود فرد بخواهد؛ تا آن زمان نام کامل اعلام نشده و هیچ افزایش سهمی مجاز نیست.",
+      "declaredFullName": "میلاد جعفری",
+      "revenueShareUnits": 0.53,
+      "identityStatus": "owner-authorized",
+      "identityNote": "با دستور صریح صاحب پروژه «آرمان خراسانی‌نیا» ثبت شد؛ اعلام مستقیمِ چندبارهٔ خودِ فرد نیست و askedTimes صادقانه 0 است.",
       "baselineUnits": 0.5,
-      "identityAskedTimes": 0
+      "identityAskedTimes": 0,
+      "identityDeclaredOn": "2026-12-07",
+      "identityAuthorizedBy": "آرمان خراسانی‌نیا"
     },
     {
       "id": "mohammad-karimi",
@@ -178,6 +180,16 @@
       "askedTimes": 2,
       "date": "2026-12-06",
       "missionId": "M-2026-009"
+    },
+    {
+      "memberId": "jafari",
+      "delta": 0.03,
+      "reason": "اصلاح متن‌ها و اصطلاحات فارسی UI در ۱۰ فایل پر #15 با بازبینی کامل و سبزی CI — اولین کار مفید مستند این عضو",
+      "comparison": "کار مستقیم و آزموده‌شده (پر #15 Mergeشده با checks سبز و کارت نمرهٔ 66.8) در قیاس با افزایش‌های قبلی 0.02 برای طراحی غیرمستقیم پرامپت؛ متناسب با مبنای 0.5 واحدی جعفری و کارهای مستقیم مهندسی اعضا",
+      "evidence": "PR #15 merged 641fa930f4e60d0a1e806c2323885e102c78fd07 (2026-12-07); verify-and-build + aipc green; scorecard jafari 66.8/100; mission M-2026-011",
+      "authorizedBy": "آرمان خراسانی‌نیا",
+      "date": "2026-12-07",
+      "missionId": "M-2026-011"
     }
   ]
 }

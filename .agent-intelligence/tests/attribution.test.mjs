@@ -66,3 +66,22 @@ test('pending merger must be explicit, not empty', () => {
   m.merger = { name: 'نامشخص (در انتظار Merge)', reason: 'PR not merged yet' };
   assert.deepEqual(validateAttribution(m), []);
 });
+
+test('owner order (ownerAuthorization) satisfies the identity basis for mission share adjustments', () => {
+  const m = validMission();
+  m.date = '2026-12-07';
+  m.identityDeclaration = {
+    askedTimes: 0,
+    ownerAuthorization: { by: 'آرمان خراسانی‌نیا', date: '2026-12-07', basis: 'دستور مالک در نشست' },
+  };
+  m.shareAdjustments = [{ memberId: 'jafari', delta: 0.03, authorizedBy: 'آرمان خراسانی‌نیا' }];
+  assert.deepEqual(validateAttribution(m), []);
+
+  const bad = validMission();
+  bad.date = '2026-12-07';
+  bad.identityDeclaration = { askedTimes: 0, ownerAuthorization: { by: '  ' } };
+  bad.shareAdjustments = [{ memberId: 'jafari', delta: 0.03 }];
+  const problems = validateAttribution(bad);
+  assert.ok(problems.some((p) => p.includes('ownerAuthorization.by')));
+  assert.ok(problems.some((p) => p.includes('shareAdjustments require')));
+});

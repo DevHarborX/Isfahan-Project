@@ -1,6 +1,6 @@
 # تحلیل Pull Requestها (تولیدشده خودکار — دست‌نخورده ویرایش نکنید)
 
-- آخرین همگام‌سازی: `2026-12-07T18:45:36.088Z`
+- آخرین همگام‌سازی: `2026-12-07T19:42:24.349Z`
 - منبع: GitHub API از طریق `gh` CLI (دادهٔ زنده، نه حدس).
 - توجه: «تأیید» (Approval)، «Merge» و «کیفیت واقعی کد» سه مفهوم جدا هستند و در دسته‌بندی با هم قاطی نشده‌اند.
 
@@ -8,6 +8,7 @@
 
 | # | عنوان | نویسنده | وضعیت | دسته | تأییدها | Merge توسط | ایجاد | Merge | فایل‌ها | +/− |
 |---|---|---|---|---|---|---|---|---|---|---|
+| [#19](https://github.com/MrOsram/Isfahan-Project/pull/19) | درس‌های aipc (close/reopen و پوشش PR زیرساختی) + تصمیم D-007 | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-07T18:46:14Z | 2026-12-07T18:49:20Z | 8 | +62/−8 |
 | [#18](https://github.com/MrOsram/Isfahan-Project/pull/18) | نهایی‌سازی رکورد پر #15 و به‌روزرسانی snapshot پس از Merge | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-07T18:39:38Z | 2026-12-07T18:42:45Z | 8 | +83/−33 |
 | [#17](https://github.com/MrOsram/Isfahan-Project/pull/17) | پوشش رکوردی پر #16 و به‌روزرسانی snapshot پرها | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-07T18:28:51Z | 2026-12-07T18:32:28Z | 6 | +71/−18 |
 | [#16](https://github.com/MrOsram/Isfahan-Project/pull/16) | ثبت مأموریت M-2026-010/011، نمرهٔ jafari و رفع بدهی sync پرها | MrOsram | MERGED | Merge شده بدون Approval ثبت‌شده | 0 | MrOsram | 2026-12-07T18:16:58Z | 2026-12-07T18:19:53Z | 11 | +444/−32 |
@@ -37,8 +38,9 @@
 
 موردی نیست.
 
-### Merge شده بدون Approval ثبت‌شده (18)
+### Merge شده بدون Approval ثبت‌شده (19)
 
+- [#19](https://github.com/MrOsram/Isfahan-Project/pull/19) — درس‌های aipc (close/reopen و پوشش PR زیرساختی) + تصمیم D-007 (MrOsram)
 - [#18](https://github.com/MrOsram/Isfahan-Project/pull/18) — نهایی‌سازی رکورد پر #15 و به‌روزرسانی snapshot پس از Merge (MrOsram)
 - [#17](https://github.com/MrOsram/Isfahan-Project/pull/17) — پوشش رکوردی پر #16 و به‌روزرسانی snapshot پرها (MrOsram)
 - [#16](https://github.com/MrOsram/Isfahan-Project/pull/16) — ثبت مأموریت M-2026-010/011، نمرهٔ jafari و رفع بدهی sync پرها (MrOsram)
@@ -76,8 +78,8 @@
 
 ## مشارکت‌کنندگان واقعی (از نویسندگان کامیت‌ها)
 
-- **MrOsram**: مشارکت در PRهای #18، #17، #16، #14، #13، #12، #11، #10، #9، #8، #7، #6، #5، #4، #3، #2، #1
-- **arena-agent**: مشارکت در PRهای #18، #17، #16، #14، #13، #12، #11، #10، #9، #8، #7، #6، #5، #4، #3، #2، #1
+- **MrOsram**: مشارکت در PRهای #19، #18، #17، #16، #14، #13، #12، #11، #10، #9، #8، #7، #6، #5، #4، #3، #2، #1
+- **arena-agent**: مشارکت در PRهای #19، #18، #17، #16، #14، #13، #12، #11، #10، #9، #8، #7، #6، #5، #4، #3، #2، #1
 - **SevenofSwordsVII**: مشارکت در PRهای #15
 - **DevHarborX**: مشارکت در PRهای #15
 

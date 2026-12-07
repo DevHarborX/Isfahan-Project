@@ -741,8 +741,9 @@
       "id": "M-2026-011",
       "title": "بازبینی و Merge پر #15 (اصلاح متن‌ها و اصطلاحات فارسی UI) + رفع بدهی ثبت AIPC",
       "promptAuthor": {
-        "name": "نامشخص (درخواست‌کنندهٔ نشست Arena)",
-        "reason": "نام و نام خانوادگی درخواست‌کننده در این نشست اعلام نشد؛ انتساب فردی پرامپت متوقف است."
+        "name": "آرمان خراسانی‌نیا",
+        "memberId": "khorasani-nia",
+        "evidence": "اعلام صریح هویت در همین نشست («من مالک هستم آرمان خراسانی‌نیا»)؛ تطابق با M-2026-006 و حساب GitHub MrOsram که عملیات gh این نشست با آن انجام شد."
       },
       "executor": {
         "name": "Agent (Arena session)",
@@ -772,7 +773,7 @@
       "approvers": [],
       "merger": {
         "name": "Agent (Arena session) با احراز هویت GitHub MrOsram",
-        "evidence": "gh pr merge 15 --merge پس از سبز شدن aipc (23s) و verify-and-build (3m31s)؛ mergedBy=MrOsram، mergedAt 2026-12-07T18:37:33Z، merge commit 641fa930f4e60d0a1e806c2323885e102c78fd07؛ پر #16 با merge commit 9be0fcb91cdf39f50554edb456daa5e0f12aed51 و پر #17 نیز با checks سبز توسط همین نشست Merge شدند."
+        "evidence": "پر #15 با gh pr merge پس از سبز شدن aipc و verify-and-build (merge commit 641fa930f4e60d0a1e806c2323885e102c78fd07)؛ پر #16 (9be0fcb91cdf39f50554edb456daa5e0f12aed51)، #17 (9d1c7396d976e1a5fd9e5ec6f12065a470381bbd)، #18 و #19 نیز با تمام checks سبز توسط همین نشست Merge شدند؛ پر #20 در انتظار checks."
       },
       "date": "2026-12-07",
       "relatedPRs": [
@@ -780,9 +781,10 @@
         16,
         17,
         18,
-        19
+        19,
+        20
       ],
-      "result": "بازبینی کامل 1018 خط diff پر #15: همهٔ خطوط تغییریافته فارسی و بدون هیچ تغییر منطقی؛ اصلاح نیم‌فاصله/یاء، یکدست‌سازی واژگان (اقلام/آیتم→محصولات، بخش→دسته، بونوس→پاداش، QR→کد QR)، حذف انگلیسی‌های زائد و سازگاری لحن («تو» برای بازیکن، «شما» برای همکار). verify-and-build (lint/unit/build/budget/E2E) سبز؛ باقی‌مانده‌ای از اصطلاحات قدیمی در pr15 نبود. بدهی ثبت AIPC (snapshot قدیمی + نبود رکورد #13/#14) رفع شد و پر #15 در تاریخ 2026-12-07 پس از سبز شدن کامل aipc و verify-and-build Merge شد؛ پر #16 (همین رکورد داده‌ای) با checks سبز Merge شد (merge commit 9be0fcb91cdf39f50554edb456daa5e0f12aed51) و خودِ این مأموریت آن را پوشش رکوردی می‌دهد.",
+      "result": "بازبینی کامل 1018 خط diff پر #15: همهٔ خطوط تغییریافته فارسی و بدون هیچ تغییر منطقی؛ اصلاح نیم‌فاصله/یاء، یکدست‌سازی واژگان (اقلام/آیتم→محصولات، بخش→دسته، بونوس→پاداش، QR→کد QR)، حذف انگلیسی‌های زائد و سازگاری لحن («تو» برای بازیکن، «شما» برای همکار). verify-and-build (lint/unit/build/budget/E2E) سبز؛ باقی‌مانده‌ای از اصطلاحات قدیمی در pr15 نبود. بدهی ثبت AIPC (snapshot قدیمی + نبود رکورد #13/#14) رفع شد و پر #15 در تاریخ 2026-12-07 پس از سبز شدن کامل aipc و verify-and-build Merge شد؛ سپس با دستور مالک، مسیر owner-authorization به سیاست/validator/تست‌ها اضافه شد و واحد جعفری 0.5→0.53 با ledger مستند ثبت گردید؛ پر #16 (همین رکورد داده‌ای) با checks سبز Merge شد (merge commit 9be0fcb91cdf39f50554edb456daa5e0f12aed51) و خودِ این مأموریت آن را پوشش رکوردی می‌دهد.",
       "promptQualityScore": 82.65,
       "promptQualityNote": "scripts/evaluate-prompt.mjs — general: 82.65/100؛ دستور کوتاه و اجرایی با شرط کیفیت («اگه خوبه مارجش کن»)؛ کسر بابت ابهام در نوع نمره (واحد سهم در برابر نمرهٔ 0–100) و نبود اشاره به checkهای قرمز aipc که پیش از Merge باید رفع می‌شد.",
       "executionImpactScore": 86,
@@ -791,13 +793,29 @@
       "status": "complete",
       "identityDeclaration": {
         "askedTimes": 0,
-        "reason": "نام کامل «میلاد جعفری» فقط توسط درخواست‌کنندهٔ نشست برای نویسندهٔ پر #15 اعلام شد؛ از خود فرد چندین بار خواسته نشده، بنابراین declaredFullName ثبت نمی‌شود و هیچ افزایش واحد سهمی مجاز نیست."
+        "reason": "نام کامل «میلاد جعفری» را درخواست‌کنندهٔ نشست اعلام کرد؛ از خودِ فرد چندین بار خواسته نشده (askedTimes صادقانهٔ 0). ثبت نام و افزایش واحد با دستور صریح صاحب پروژه به‌صورت owner-authorized انجام شد.",
+        "ownerAuthorization": {
+          "by": "آرمان خراسانی‌نیا",
+          "date": "2026-12-07",
+          "basis": "دستور مالک در همین نشست («قانون رو عوض کن — دستور مالک همیشه اولویت داره»)؛ ثبت در data/revenue-shares.json با authorizedBy و identityStatus=owner-authorized"
+        }
       },
       "evidence": [
         "gh pr view 15: +143/−143، 10 فایل؛ بررسی برنامه‌ریزی‌شده: 0 خط تغییر غیرفارسی",
         "verify-and-build SUCCESS: lint + unit + build + payload budget + E2E smoke/auto-update",
         "git grep روی pr15: بدون باقی‌ماندهٔ اصطلاحات قدیمی (مشاهده منو بدون نیم‌فاصله، اقلام، آیتم)",
         "gh pr view 15: MERGED 2026-12-07T18:37:33Z توسط MrOsram، merge commit 641fa93؛ aipc و verify-and-build هر دو success"
+      ],
+      "shareAdjustments": [
+        {
+          "memberId": "jafari",
+          "delta": 0.03,
+          "reason": "کار مستقیم و آزمودهٔ پر #15 (اصلاح متن‌ها و اصطلاحات فارسی UI در ۱۰ فایل) با بازبینی کامل و سبزی CI.",
+          "comparison": "پر مستقیم Mergeشده با checks سبز و کارت نمرهٔ 66.8 در قیاس با افزایش‌های قبلی 0.02 برای طراحی غیرمستقیم پرامپت؛ متناسب با مبنای 0.5 واحدی جعفری.",
+          "evidence": "PR #15 merged 641fa930f4e60d0a1e806c2323885e102c78fd07؛ ledger entry owner-authorized در data/revenue-shares.json؛ scorecard jafari 66.8/100.",
+          "authorizedBy": "آرمان خراسانی‌نیا",
+          "missionId": "M-2026-011"
+        }
       ]
     }
   ]
