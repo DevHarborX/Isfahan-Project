@@ -1,10 +1,20 @@
 # تاریخچهٔ مشارکت (Contribution History)
 
-آخرین همگام‌سازی: `2026-12-06T15:50:52.164Z` — منبع: نویسندگان کامیت‌های هر PR از GitHub.
+آخرین همگام‌سازی: `2026-12-07T18:14:47.757Z` — منبع: نویسندگان کامیت‌های هر PR از GitHub.
+
+## SevenofSwordsVII
+
+- PR #15 (OPEN): refine Persian UI copy and terminology
+
+## DevHarborX
+
+- PR #15 (OPEN): refine Persian UI copy and terminology
 
 ## MrOsram
 
-- PR #12 (OPEN): Add POLARIS agent optimization system
+- PR #14 (MERGED): Remove root verification file
+- PR #13 (MERGED): Add root verification file
+- PR #12 (MERGED): Add POLARIS agent optimization system
 - PR #11 (MERGED): Record mission merge and tighten checks gate
 - PR #10 (MERGED): Add revenue shares, team workbench, and strict contribution governance
 - PR #9 (MERGED): chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs
@@ -19,7 +29,9 @@
 
 ## arena-agent
 
-- PR #12 (OPEN): Add POLARIS agent optimization system
+- PR #14 (MERGED): Remove root verification file
+- PR #13 (MERGED): Add root verification file
+- PR #12 (MERGED): Add POLARIS agent optimization system
 - PR #11 (MERGED): Record mission merge and tighten checks gate
 - PR #10 (MERGED): Add revenue shares, team workbench, and strict contribution governance
 - PR #9 (MERGED): chore(aipc): record PR #8 merger (MrOsram, a3f5998) + sync snapshot to 8 PRs

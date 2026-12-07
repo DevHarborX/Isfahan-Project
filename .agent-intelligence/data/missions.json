@@ -687,6 +687,113 @@
         "PR #12 at HEAD 66790ca: AIPC SUCCESS; verify-and-build SUCCESS; deploy SKIPPED; reviewDecision خالی.",
         "node .agent-intelligence/scripts/revenue-share.mjs --add ثبت +0.02 پس از تأیید هویت و شواهد؛ share table از ledger جاری بازتولید شد."
       ]
+    },
+    {
+      "id": "M-2026-010",
+      "title": "بازبینی گذشته‌نگر PRهای #13 و #14 — فایل تأیید ریشه (افزودن/حذف)",
+      "promptAuthor": {
+        "name": "نامشخص",
+        "reason": "رکورد پرامپتی برای این دو PR در Repository وجود ندارد؛ نام حدس زده نشده است."
+      },
+      "executor": {
+        "name": "Agent (Arena session)",
+        "type": "agent",
+        "note": "ثبت بازبینی گذشته‌نگر برای پوشش رکوردی PRهای Mergeشده بدون مأموریت تا sync --check و CI aipc سبز شود."
+      },
+      "contributors": [
+        {
+          "name": "آرمان خراسانی‌نیا (MrOsram)",
+          "memberId": "khorasani-nia",
+          "role": "نویسنده و Merge کنندهٔ PRهای #13 و #14",
+          "evidence": "gh pr view 13 و gh pr view 14: author=MrOsram؛ mergedAt 2026-12-06T17:04:29Z و 2026-12-06T17:18:20Z"
+        }
+      ],
+      "reviewers": [],
+      "approvers": [],
+      "merger": {
+        "name": "MrOsram (آرمان خراسانی‌نیا)",
+        "memberId": "khorasani-nia",
+        "evidence": "gh pr view 13 و gh pr view 14: state=MERGED"
+      },
+      "date": "2026-12-07",
+      "relatedPRs": [
+        13,
+        14
+      ],
+      "result": "PR #13 فایل خالی src/18116371.txt را به build.mjs اضافه کرد و PR #14 آن را ۱۴ دقیقه بعد کامل حذف کرد؛ build.mjs به blob اصلی 4d649b6 برگشت و فایل در main نیست. اثر خالص روی main صفر است؛ ثبت بازبینی گذشته‌نگر پوشش رکوردی این دو PR را کامل کرد.",
+      "promptQualityScore": null,
+      "promptQualityNote": "رکورد پرامپت موجود نیست؛ امتیاز داده نشده تا جعل نشود.",
+      "executionImpactScore": null,
+      "executionImpactNote": "بازبینی گذشته‌نگر با شواهد gh pr view 13/14 و diff معکوس آن‌ها؛ شاهد کافی برای امتیاز دقیق 0–100 وجود ندارد.",
+      "problemStatus": "tested",
+      "status": "retrospective",
+      "identityDeclaration": {
+        "askedTimes": 0,
+        "reason": "هویت درخواست‌کنندهٔ تاریخی این PRها مشخص نیست و رکورد پرامپت موجود نیست؛ نام حدس زده نشد."
+      },
+      "evidence": [
+        "gh pr view 13 (MERGED، فایل‌ها: scripts/build.mjs، src/18116371.txt)",
+        "gh pr view 14 (MERGED، همان فایل‌ها)",
+        "gh pr diff 13 و gh pr diff 14: تغییرات معکوس دقیق؛ git: build.mjs به blob اصلی 4d649b6 برگشت"
+      ]
+    },
+    {
+      "id": "M-2026-011",
+      "title": "بازبینی و Merge پر #15 (اصلاح متن‌ها و اصطلاحات فارسی UI) + رفع بدهی ثبت AIPC",
+      "promptAuthor": {
+        "name": "نامشخص (درخواست‌کنندهٔ نشست Arena)",
+        "reason": "نام و نام خانوادگی درخواست‌کننده در این نشست اعلام نشد؛ انتساب فردی پرامپت متوقف است."
+      },
+      "executor": {
+        "name": "Agent (Arena session)",
+        "type": "agent",
+        "note": "بازبینی کامل diff پر #15، رفع بدهی دادهٔ AIPC (sync + مأموریت بازبینی گذشته‌نگر #13/#14)، ثبت نمرهٔ عضو، و Merge پس از سبز شدن تمام checks."
+      },
+      "contributors": [
+        {
+          "name": "میلاد جعفری",
+          "memberId": "jafari",
+          "role": "نویسندهٔ PR #15 — اصلاح متن‌ها و اصطلاحات فارسی UI در ۱۰ فایل",
+          "evidence": "PR #15 با حساب GitHub DevHarborX؛ نام کامل «میلاد جعفری» را درخواست‌کنندهٔ نشست برای این حساب اعلام کرد (در انتظار اعلام مستقیم خود فرد برای افزایش واحد سهم)."
+        },
+        {
+          "name": "Agent (Arena session)",
+          "role": "بازبینی diff و CI، رفع بدهی ثبت AIPC، اجرای Merge",
+          "evidence": "بازبینی 1018 خط diff در این نشست؛ verify-and-build سبز؛ validate.mjs و تست‌های AIPC."
+        }
+      ],
+      "reviewers": [
+        {
+          "name": "Agent (Arena session)",
+          "role": "بازبینی کامل diff و بررسی checkهای GitHub",
+          "evidence": "gh pr view 15 statusCheckRollup؛ بررسی خط به خط تغییرات و جستجوی باقی‌ماندهٔ اصطلاحات قدیمی روی pr15."
+        }
+      ],
+      "approvers": [],
+      "merger": {
+        "name": "در انتظار سبز شدن checkها و Merge",
+        "note": "پر #15 پس از رفع بدهی داده، سبز شدن aipc و تأیید نهایی Merge می‌شود."
+      },
+      "date": "2026-12-07",
+      "relatedPRs": [
+        15
+      ],
+      "result": "بازبینی کامل 1018 خط diff پر #15: همهٔ خطوط تغییریافته فارسی و بدون هیچ تغییر منطقی؛ اصلاح نیم‌فاصله/یاء، یکدست‌سازی واژگان (اقلام/آیتم→محصولات، بخش→دسته، بونوس→پاداش، QR→کد QR)، حذف انگلیسی‌های زائد و سازگاری لحن («تو» برای بازیکن، «شما» برای همکار). verify-and-build (lint/unit/build/budget/E2E) سبز؛ باقی‌مانده‌ای از اصطلاحات قدیمی در pr15 نبود. بدهی ثبت AIPC (snapshot قدیمی + نبود رکورد #13/#14) رفع شد.",
+      "promptQualityScore": 82.65,
+      "promptQualityNote": "scripts/evaluate-prompt.mjs — general: 82.65/100؛ دستور کوتاه و اجرایی با شرط کیفیت («اگه خوبه مارجش کن»)؛ کسر بابت ابهام در نوع نمره (واحد سهم در برابر نمرهٔ 0–100) و نبود اشاره به checkهای قرمز aipc که پیش از Merge باید رفع می‌شد.",
+      "executionImpactScore": null,
+      "executionImpactNote": "بازبینی، رفع بدهی و ثبت‌ها انجام شد؛ امتیاز نهایی پس از Merge پر #15 و سبزی CI نهایی ثبت می‌شود.",
+      "problemStatus": "tested",
+      "status": "incomplete",
+      "identityDeclaration": {
+        "askedTimes": 0,
+        "reason": "نام کامل «میلاد جعفری» فقط توسط درخواست‌کنندهٔ نشست برای نویسندهٔ پر #15 اعلام شد؛ از خود فرد چندین بار خواسته نشده، بنابراین declaredFullName ثبت نمی‌شود و هیچ افزایش واحد سهمی مجاز نیست."
+      },
+      "evidence": [
+        "gh pr view 15: +143/−143، 10 فایل؛ بررسی برنامه‌ریزی‌شده: 0 خط تغییر غیرفارسی",
+        "verify-and-build SUCCESS: lint + unit + build + payload budget + E2E smoke/auto-update",
+        "git grep روی pr15: بدون باقی‌ماندهٔ اصطلاحات قدیمی (مشاهده منو بدون نیم‌فاصله، اقلام، آیتم)"
+      ]
     }
   ]
 }

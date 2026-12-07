@@ -48,7 +48,7 @@ function main() {
   const data = JSON.parse(readFileSync(join(AIPC, 'data', 'scores.json'), 'utf8'));
   const weights = weightsFromCriteria(TEAM_CRITERIA);
   const dateIdx = process.argv.indexOf('--date');
-  const date = process.argv[dateIdx + 1] ?? new Date().toISOString().slice(0, 10);
+  const date = (dateIdx !== -1 ? process.argv[dateIdx + 1] : undefined) ?? new Date().toISOString().slice(0, 10);
 
   const results = data.members.map((member) => {
     const { total, breakdown } = weightedScore(member.scores, weights);
