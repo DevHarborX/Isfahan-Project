@@ -881,7 +881,7 @@
         "npm run lint: سبز؛ npm test: 12/12؛ npm run build: سبز؛ tests/e2e/auto-update.mjs: سبز؛ سناریوی چوب‌شکن smoke: سبز",
         "شکست پیش‌موجود smoke (networkidle روی #menu/cafe1) روی کامیت پایه 855361b بازتولید شد",
         "gh pr create --repo mohamad-karimi/Isfahan-Project: PR #1 باز شد (fork شخصی، base=main).",
-        "همگام‌سازی با main (090e766) در MSG-2026-013/CHG-2026-013: merge بدون بازنویسی تاریخچه؛ تعارض فقط در دادهٔ سهم و به‌صورت union حل شد (4.73)؛ همهٔ تست‌ها و validate روی درخت ادغام‌شده سبز."
+        "همگام‌سازی با main (090e766) در MSG-2026-013/CHG-2026-013: merge بدون بازنویسی تاریخچه؛ تعارض فقط در دادهٔ سهم و به‌صورت union حل شد (4.73)؛ همهٔ تست‌ها و validate روی درخت ادغام‌شده سبز. در نهایت commit 9461bb2 با push سریع (fast-forward، بدون force) روی fork قرار گرفت و PR #1 وضعیت MERGEABLE گرفت؛ چک‌های CI روی همان head سبز شد: aipc (pass) و verify-and-build (pass، 4m12s)؛ deploy مطابق قاعدهٔ fork skip شد. Merge نهایی PR #1 انجام نشد."
       ],
       "statusNote": "کار پیاده‌سازی و آزمون کامل است؛ Merge عمداً انجام نشده و طبق درخواست نویسندهٔ پرامپت دستی است. ارزیابی Execution Impact اولیه (medium) است و در صورت بازبینی/تست نهایی توسط تیم قابل به‌روزرسانی است."
     }
