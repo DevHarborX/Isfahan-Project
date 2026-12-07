@@ -99,8 +99,8 @@
       "confidenceNote": "تنها یک PR مشاهده شده و هیچ تعامل مستقیم با فرد ثبت نشده؛ امتیازها با اطمینان پایین‌اند و با دادهٔ بیشتر بازبینی می‌شوند.",
       "stats": {
         "approvedPRs": 0,
-        "mergedPRs": 0,
-        "openPRs": 1
+        "mergedPRs": 1,
+        "openPRs": 0
       },
       "scores": {
         "technicalQuality": 66,
