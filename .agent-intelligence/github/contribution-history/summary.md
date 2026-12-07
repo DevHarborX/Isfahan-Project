@@ -1,17 +1,10 @@
 # تاریخچهٔ مشارکت (Contribution History)
 
-آخرین همگام‌سازی: `2026-12-07T18:14:47.757Z` — منبع: نویسندگان کامیت‌های هر PR از GitHub.
-
-## SevenofSwordsVII
-
-- PR #15 (OPEN): refine Persian UI copy and terminology
-
-## DevHarborX
-
-- PR #15 (OPEN): refine Persian UI copy and terminology
+آخرین همگام‌سازی: `2026-12-07T18:28:04.234Z` — منبع: نویسندگان کامیت‌های هر PR از GitHub.
 
 ## MrOsram
 
+- PR #16 (MERGED): ثبت مأموریت M-2026-010/011، نمرهٔ jafari و رفع بدهی sync پرها
 - PR #14 (MERGED): Remove root verification file
 - PR #13 (MERGED): Add root verification file
 - PR #12 (MERGED): Add POLARIS agent optimization system
@@ -29,6 +22,7 @@
 
 ## arena-agent
 
+- PR #16 (MERGED): ثبت مأموریت M-2026-010/011، نمرهٔ jafari و رفع بدهی sync پرها
 - PR #14 (MERGED): Remove root verification file
 - PR #13 (MERGED): Add root verification file
 - PR #12 (MERGED): Add POLARIS agent optimization system
@@ -43,3 +37,11 @@
 - PR #3 (MERGED): ci: فعال‌سازی خودکار GitHub Pages در اولین انتشار
 - PR #2 (MERGED): ci: اصلاح مجوز pages در جاب deploy و ارتقای اکشن‌های Pages
 - PR #1 (MERGED): استخراج ماژولار پروژه، کاهش ۸۶٪ حجم اولیه و آماده‌سازی انتشار GitHub Pages
+
+## SevenofSwordsVII
+
+- PR #15 (OPEN): refine Persian UI copy and terminology
+
+## DevHarborX
+
+- PR #15 (OPEN): refine Persian UI copy and terminology
