@@ -191,13 +191,83 @@ async function run() {
       await page.locator(".chop-fr").waitFor({ state: "visible" });
       const frame = page.frameLocator(".chop-fr");
       await frame.locator("#gameStage").waitFor({ state: "visible", timeout: 10000 });
-      await frame.locator("#gameStage").click({ position: { x: 8, y: 8 } });
-      await page.keyboard.press("Enter");
-      await frame.locator("#gameOver:not(.hidden)").waitFor({ state: "visible", timeout: 15000 });
-      await page.waitForFunction(
-        (key) => (JSON.parse(localStorage.getItem(key) || "{}").chop?.played ?? 0) >= 1,
+      // The game no longer starts by itself: the lobby is the resting state and must not post a score.
+      await frame.locator("#startCard").waitFor({ state: "visible", timeout: 10000 });
+      const playedOnLobby = await page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key) || "{}").chop?.played ?? 0,
         SAVE_KEY,
       );
+      assert.equal(playedOnLobby, 0, "opening the Chop start screen must not register a game");
+      // A stray tap on the lobby must not fire the countdown either — only the Start button may.
+      await frame.locator("#gameStage").click({ position: { x: 40, y: 40 } });
+      assert.ok(
+        await frame.locator("#countdown").evaluate((el) => el.classList.contains("hidden")),
+        "a stray lobby tap must not start the countdown",
+      );
+      await frame.locator("#startBtn").click();
+      await frame.locator("#countdown:not(.hidden)").waitFor({ state: "visible", timeout: 5000 });
+      await frame.locator("#countdown.hidden").waitFor({ state: "attached", timeout: 8000 });
+      await page.keyboard.press("Enter");
+      await frame.locator("#gameOver:not(.hidden)").waitFor({ state: "visible", timeout: 15000 });
+      // Regression: a lost round must stay lost. Taps on the play area and on the HUD, a swipe, Enter/Space and a
+      // second Retry press must not restart anything; only one deliberate Retry click may show one countdown.
+      for (const point of [{ x: 60, y: 300 }, { x: 330, y: 420 }, { x: 195, y: 30 }]) {
+        await frame.locator("#gameStage").click({ position: point });
+      }
+      await page.keyboard.press("Enter");
+      await page.keyboard.press(" ");
+      await page.waitForTimeout(250);
+      assert.ok(
+        await frame.locator("#countdown").evaluate((el) => el.classList.contains("hidden")),
+        "no stray input after game over may bring the countdown back",
+      );
+      assert.ok(
+        await frame.locator("#gameOver").evaluate((el) => !el.classList.contains("hidden")),
+        "the result card must stay up until Retry is chosen",
+      );
+      await frame.locator("#gameStage").evaluate((el) => {
+        window.__countdownShows = 0;
+        new MutationObserver(() => {
+          if (!document.getElementById("countdown").classList.contains("hidden")) window.__countdownShows++;
+        }).observe(document.getElementById("countdown"), { attributes: true, attributeFilter: ["class"] });
+      });
+      await frame.locator("#retryBtn").click();
+      await frame.locator("#countdown:not(.hidden)").waitFor({ state: "visible", timeout: 5000 });
+      await page.keyboard.press("Enter");
+      await page.keyboard.press(" ");
+      await page.waitForTimeout(200);
+      assert.equal(
+        await frame.locator("#gameStage").evaluate(() => window.__countdownShows),
+        1,
+        "one Retry press must run exactly one countdown",
+      );
+      await frame.locator("#countdown.hidden").waitFor({ state: "attached", timeout: 8000 });
+      // The power-status feed is one flow column: the transient message and the active-power chips never overlap,
+      // and the column sits clear of the HUD and the timer bar.
+      const boxes = await frame.locator("#gameStage").evaluate(() => {
+        const stage = document.getElementById("gameStage");
+        const effects = document.getElementById("effects");
+        const message = document.getElementById("powerMessage");
+        effects.innerHTML = '<span class="fx-chip fury"><b>🔥</b>خشم<i></i></span><span class="fx-chip freeze"><b>❄️</b>توقف<i></i></span>';
+        message.textContent = "❄️ توقف زمان";
+        message.classList.add("on");
+        const r = (el) => {
+          const b = el.getBoundingClientRect();
+          return { top: b.top, bottom: b.bottom, left: b.left, right: b.right };
+        };
+        const hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+        const chips = [...effects.querySelectorAll(".fx-chip")].map(r);
+        const m = r(message), hud = r(document.querySelector(".hud")), timer = r(document.querySelector(".timer"));
+        return {
+          stage: r(stage),
+          overlaps: chips.map((c) => hit(c, m)),
+          messageOverHud: hit(m, hud) || hit(m, timer),
+          chipsOverHud: chips.some((c) => hit(c, hud) || hit(c, timer)),
+        };
+      });
+      assert.deepEqual(boxes.overlaps, [false, false], "power chips and the power message must not overlap");
+      assert.equal(boxes.messageOverHud, false, "the power message must stay clear of the HUD and timer");
+      assert.equal(boxes.chipsOverHud, false, "power chips must stay clear of the HUD and timer");
       await page.click(".chop-x");
     });
 

@@ -43,7 +43,33 @@
       <div class="fury-glow" aria-hidden="true"></div>
       <img data-img="chop:kick" data-css-w="128" data-priority alt="کاراته‌کار" class="karate-man" id="karateMan"><img data-img="chop:man" data-css-w="128" data-priority alt="کاراته‌کار در حال ضربه" class="karate-man hidden" id="karateKick">
     </div>
-    <div id="effects" class="effects" aria-live="polite"></div>
+    <!-- power status feed: the active-power chips and the transient power message live in ONE column under the
+         HUD/timer, so they stack instead of being positioned over each other -->
+    <div id="powerZone" class="power-zone">
+      <div id="effects" class="effects" aria-live="polite"></div>
+      <div id="powerMessage" class="game-message" role="status" aria-live="polite"></div>
+    </div>
+
+    <section id="startCard" class="overlay poster" aria-labelledby="gameTitle">
+      <div class="poster-art">
+        <div class="p-hills" aria-hidden="true"></div>
+        <div class="p-torii" aria-hidden="true"></div>
+        <div class="poster-copy">
+          <h2 id="gameTitle">چوب‌شکن <span lang="en" dir="ltr">Chop-Shekan</span></h2>
+          <p>با ضربه‌های چپ و راست تنهٔ درخت را بشکن، از شاخه‌ها جا خالی بده و تا وقتی زمان داری پیش برو.</p>
+        </div>
+        <img data-img="chop:kick" data-css-w="240" data-priority alt="کاراته‌کار چوب‌شکن" class="hero-character">
+      </div>
+      <div class="how-to">
+        <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>ضربه به چپ</span>
+        <span>ضربه به راست<svg class="ic flip" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></span>
+      </div>
+      <p class="start-note">هر ضربهٔ موفق کمی به زمانت اضافه می‌کند.</p>
+      <button id="startBtn" class="primary" type="button"><span>شروع بازی</span><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></button>
+    </section>
+
+    <div id="countdown" class="countdown hidden" role="status" aria-live="assertive"><b id="countNum">۳</b><small>آماده باش</small></div>
+
     <div id="tapHint" class="tap-hint hidden" aria-hidden="true"><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-chev"/></svg>چپ</span><span>راست<svg class="ic flip" viewBox="0 0 24 24"><use href="#i-chev"/></svg></span></div>
 
     <div id="gameOver" class="overlay result hidden"><span class="belt" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-bolt"/></svg></span><h2 id="endTitle">پایان بازی</h2><p>امتیاز تو: <b id="finalScore">۰</b></p><span id="newBest" class="badge-new hidden">🏅 رکورد جدید!</span><div id="rankChips" class="rank-chips hidden"><span><small>رتبه امروز</small><b id="dailyRank">-</b></span><span><small>رتبه کل</small><b id="allRank">-</b></span></div><p id="rankText" class="rank-text" role="status" aria-live="polite"></p><button id="retryBtn" class="primary" type="button"><span>دوباره بازی کن</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
