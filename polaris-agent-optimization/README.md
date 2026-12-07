@@ -4,7 +4,7 @@ Small, repository-native tools and opt-in skills for reducing irrelevant context
 
 ## First thing every repository agent must see
 
-[`../AGENTS.md`](../AGENTS.md) is the repository entry point. Its opening gate requires identity and evidence-based scoring before work; POLARIS is linked there for task-scoped optimization. **Do not load every POLARIS skill by default.** Select the smallest matching `skills/*/SKILL.md` only when a task activates it. The identity, attribution, scoring, security, and merge rules in `AGENTS.md` and `.agent-intelligence/` always take precedence.
+[`../AGENTS.md`](../AGENTS.md) is the repository entry point; it mandates the autonomous recovery protocol and safe, evidence-based work. POLARIS is linked there for task-scoped optimization. **Do not load every POLARIS skill by default.** Select the smallest matching `skills/*/SKILL.md` only when a task activates it. The recovery, security, and merge rules in `AGENTS.md` and `AUTONOMOUS-RECOVERY-PROTOCOL.md` always take precedence.
 
 ## Start here
 
@@ -17,7 +17,7 @@ npm test 2>&1 | python3 polaris-agent-optimization/scripts/output_compressor.py 
 # Recover full original log later: python3 polaris-agent-optimization/scripts/output_compressor.py --retrieve <sha256>
 
 # Measure bytes/chars/lines; token fields are null unless real provider telemetry is supplied
-python3 polaris-agent-optimization/scripts/token_analyzer.py --input .agent-intelligence/CORE.md
+python3 polaris-agent-optimization/scripts/token_analyzer.py --input AGENTS.md
 
 # Track dependencies, stale inputs, and file-level parallel conflicts
 python3 polaris-agent-optimization/scripts/task_tracker.py start T-42 --input src/state/store.js --work "verify profile migration v1" --critical
@@ -38,7 +38,7 @@ Scripts load defaults from `config/settings.yaml` (JSON-compatible YAML parsed w
 - Token analyzer reports measured UTF-8 bytes, characters, lines and files. Token counts, model calls, and API cost are explicitly **unavailable** unless actual telemetry is provided; no character-to-token estimate is presented as measured data.
 - Task tracker fingerprints declared inputs, blocks overlapping active tasks, honors dependencies, and requires an independent verification label before a critical task can be marked successful. Failed tasks can be retried without replaying completed unchanged work.
 - Cache manager stores caller-supplied deterministic artifacts under a SHA-256 key derived from command/version/input bytes. It does not execute commands or cache model answers automatically.
-- Three memory horizons are defined: ephemeral short-term state under ignored `.polaris/short-term/`, project memory in `.agent-intelligence/memory/polaris-project.md`, and reusable lessons in `.agent-intelligence/memory/polaris-lessons.md`. AIPC remains the canonical shared-memory home; POLARIS's `memory/README.md` points here to avoid duplicate sources of truth.
+- Three memory horizons are defined: ephemeral short-term state under ignored `.polaris/short-term/`, project memory in `polaris-agent-optimization/memory/project.md`, and reusable lessons in `polaris-agent-optimization/memory/lessons.md`. The POLARIS `memory/` folder is the single home for these records.
 - Model routing is advisory configuration only; Arena does not expose a model-selection API here. Prompt caching is provider/runtime-owned and is not claimed as enabled.
 
 ## Skills (progressive disclosure)

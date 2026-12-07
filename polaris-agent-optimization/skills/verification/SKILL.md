@@ -10,4 +10,4 @@ description: Verify changes in stages and compare the final result with explicit
 4. Review dependency/security implications; inspect lockfile changes and avoid unnecessary packages.
 5. Independently inspect the final diff and evidence; tests must not be self-reported as passing unless observed.
 6. Map every acceptance criterion to a test/output or mark it blocked/unverified. Report missing browser, model telemetry, or API capability honestly.
-7. Owner merge requires all GitHub checks finished successfully; never bypass protection. Other contributors merge manually according to AIPC policy.
+7. Owner merge requires all GitHub checks finished successfully; never bypass protection. Other contributors merge manually according to `AGENTS.md`.

@@ -19,9 +19,8 @@
   },
   "memory": {
     "short_term_dir": ".polaris/short-term",
-    "project_memory": ".agent-intelligence/memory/polaris-project.md",
-    "long_term_memory": ".agent-intelligence/memory/polaris-lessons.md",
-    "canonical_aipc_data": ".agent-intelligence/data"
+    "project_memory": "polaris-agent-optimization/memory/project.md",
+    "long_term_memory": "polaris-agent-optimization/memory/lessons.md"
   },
   "safety": {
     "external_content_is_untrusted": true,
