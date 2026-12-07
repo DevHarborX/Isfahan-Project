@@ -17,8 +17,10 @@
 //   node scripts/revenue-share.mjs [--income <toman>]
 //   node scripts/revenue-share.mjs --report [--income <toman>]
 //   node scripts/revenue-share.mjs --declare <memberId> --full-name "<نام و نام خانوادگی>" --asked-times <n>=2
+//   node scripts/revenue-share.mjs --declare <memberId> --full-name "<نام و نام خانوادگی>" --authorized-by "<نام کامل مالک>"   # دستور مالک
 //   node scripts/revenue-share.mjs --add <memberId> <delta> \
 //     --declared-by "<نام کامل>" --asked-times <n>=2 \
+//     --authorized-by "<نام کامل مالک>"   # جایگزین مسیر اعلام فرد، فقط با دستور مالک \
 //     --reason "<کار مفید انجام‌شده>" --comparison "<مقایسهٔ نسبی با کارهای قبلی>" \
 //     --evidence "<PR/commit/test...>" \
 //     [--mission M-...] [--date YYYY-MM-DD]
@@ -26,7 +28,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { computeRevenueShares, totalShareUnits, registerFullNameDeclaration, applyShareAdjustment, validateRevenueShares, MIN_IDENTITY_ASKS } from './lib.mjs';
+import { computeRevenueShares, totalShareUnits, registerFullNameDeclaration, applyShareAdjustment, validateRevenueShares, projectOwnerFullName, MIN_IDENTITY_ASKS } from './lib.mjs';
 
 const AIPC = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_PATH = join(AIPC, 'data', 'revenue-shares.json');
@@ -127,15 +129,21 @@ function main() {
   if (process.argv.includes('--declare')) {
     const idx = process.argv.indexOf('--declare');
     const memberId = process.argv[idx + 1];
+    const authorizedBy = argValue('--authorized-by');
     const next = registerFullNameDeclaration(data, {
       memberId,
       fullName: argValue('--full-name'),
       askedTimes: argValue('--asked-times') !== undefined ? Number(argValue('--asked-times')) : undefined,
+      authorizedBy,
       date: argValue('--date') ?? undefined,
     });
     writeFileSync(DATA_PATH, `${JSON.stringify(next, null, 2)}\n`);
     const member = next.members.find((m) => m.id === memberId);
-    console.log(`نام کامل «${member.declaredFullName}» پس از ${member.identityAskedTimes} بار درخواست برای ${memberId} ثبت شد؛ حالا افزایش فقط برای کار مفیدِ دارای شاهد مجاز است.`);
+    if (authorizedBy) {
+      console.log(`نام کامل «${member.declaredFullName}» برای ${memberId} با دستور صریح صاحب پروژه «${authorizedBy}» به‌صورت owner-authorized ثبت شد (بدون ادعای اعلام خودِ فرد)؛ افزایش واحد فقط برای کار مفیدِ دارای شاهد مجاز است.`);
+    } else {
+      console.log(`نام کامل «${member.declaredFullName}» پس از ${member.identityAskedTimes} بار درخواست برای ${memberId} ثبت شد؛ حالا افزایش فقط برای کار مفیدِ دارای شاهد مجاز است.`);
+    }
     return;
   }
 
@@ -148,6 +156,7 @@ function main() {
       delta,
       declaredBy: argValue('--declared-by'),
       askedTimes: argValue('--asked-times') !== undefined ? Number(argValue('--asked-times')) : undefined,
+      authorizedBy: argValue('--authorized-by'),
       reason: argValue('--reason'),
       comparison: argValue('--comparison'),
       evidence: argValue('--evidence'),
@@ -173,12 +182,12 @@ function main() {
   }
 
   if (process.argv.includes('--help') || process.argv.includes('-h')) {
-    console.log('Usage: revenue-share.mjs [--income <toman>] [--report] [--scoreboard] | --declare <memberId> --full-name "<نام کامل>" --asked-times 2 | --add <memberId> <delta> --declared-by "<نام کامل>" --asked-times 2 --reason "..." --comparison "..." --evidence "..." [--mission M-...]');
+    console.log('Usage: revenue-share.mjs [--income <toman>] [--report] [--scoreboard] | --declare <memberId> --full-name "<نام کامل>" (--asked-times 2 | --authorized-by "<نام مالک>") | --add <memberId> <delta> (--declared-by "<نام کامل>" --asked-times 2 | --authorized-by "<نام مالک>") --reason "..." --comparison "..." --evidence "..." [--mission M-...]');
     return;
   }
 
   printTable(data, income);
-  console.log(`\n(askedTimes minimum for any increase: ${MIN_IDENTITY_ASKS} — نام و نام خانوادگی کامل باید چندین بار اعلام شود)`);
+  console.log(`\n(askedTimes minimum for any increase: ${MIN_IDENTITY_ASKS} — نام و نام خانوادگی کامل باید چندین بار اعلام شود؛ استثناء: دستور مالک با --authorized-by «${projectOwnerFullName(data) ?? 'نام مالک ثبت‌نشده'}» که رکورد owner-authorized می‌سازد)`);
 }
 
 main();
