@@ -1,9 +1,10 @@
 # تاریخچهٔ مشارکت (Contribution History)
 
-آخرین همگام‌سازی: `2026-12-07T18:28:04.234Z` — منبع: نویسندگان کامیت‌های هر PR از GitHub.
+آخرین همگام‌سازی: `2026-12-07T18:38:52.584Z` — منبع: نویسندگان کامیت‌های هر PR از GitHub.
 
 ## MrOsram
 
+- PR #17 (MERGED): پوشش رکوردی پر #16 و به‌روزرسانی snapshot پرها
 - PR #16 (MERGED): ثبت مأموریت M-2026-010/011، نمرهٔ jafari و رفع بدهی sync پرها
 - PR #14 (MERGED): Remove root verification file
 - PR #13 (MERGED): Add root verification file
@@ -22,6 +23,7 @@
 
 ## arena-agent
 
+- PR #17 (MERGED): پوشش رکوردی پر #16 و به‌روزرسانی snapshot پرها
 - PR #16 (MERGED): ثبت مأموریت M-2026-010/011، نمرهٔ jafari و رفع بدهی sync پرها
 - PR #14 (MERGED): Remove root verification file
 - PR #13 (MERGED): Add root verification file
@@ -40,8 +42,8 @@
 
 ## SevenofSwordsVII
 
-- PR #15 (OPEN): refine Persian UI copy and terminology
+- PR #15 (MERGED): refine Persian UI copy and terminology
 
 ## DevHarborX
 
-- PR #15 (OPEN): refine Persian UI copy and terminology
+- PR #15 (MERGED): refine Persian UI copy and terminology

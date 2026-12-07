@@ -2,6 +2,14 @@
 
 استخراج زنده از GitHub. خالی بودن یعنی «هیچ Review ثبت‌شده‌ای در GitHub نیست»، نه اینکه بررسی انجام نشده باشد.
 
+## PR #17 — پوشش رکوردی پر #16 و به‌روزرسانی snapshot پرها
+
+- نویسنده: MrOsram | وضعیت: MERGED | دسته: Merge شده بدون Approval ثبت‌شده
+- بررسی‌کنندگان ثبت‌شده: هیچ‌کدام (ثبت نشده)
+- تأییدهای ثبت‌شده (APPROVED): 0
+- reviewDecision: 
+- Merge توسط: MrOsram
+
 ## PR #16 — ثبت مأموریت M-2026-010/011، نمرهٔ jafari و رفع بدهی sync پرها
 
 - نویسنده: MrOsram | وضعیت: MERGED | دسته: Merge شده بدون Approval ثبت‌شده
@@ -12,11 +20,11 @@
 
 ## PR #15 — refine Persian UI copy and terminology
 
-- نویسنده: DevHarborX | وضعیت: OPEN | دسته: در انتظار بررسی
+- نویسنده: DevHarborX | وضعیت: MERGED | دسته: Merge شده بدون Approval ثبت‌شده
 - بررسی‌کنندگان ثبت‌شده: هیچ‌کدام (ثبت نشده)
 - تأییدهای ثبت‌شده (APPROVED): 0
 - reviewDecision: 
-- Merge توسط: —
+- Merge توسط: MrOsram
 
 ## PR #14 — Remove root verification file
 

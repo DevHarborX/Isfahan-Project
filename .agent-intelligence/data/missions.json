@@ -771,22 +771,23 @@
       ],
       "approvers": [],
       "merger": {
-        "name": "در انتظار سبز شدن checkها و Merge",
-        "note": "پر #15 پس از رفع بدهی داده، سبز شدن aipc و تأیید نهایی Merge می‌شود."
+        "name": "Agent (Arena session) با احراز هویت GitHub MrOsram",
+        "evidence": "gh pr merge 15 --merge پس از سبز شدن aipc (23s) و verify-and-build (3m31s)؛ mergedBy=MrOsram، mergedAt 2026-12-07T18:37:33Z، merge commit 641fa930f4e60d0a1e806c2323885e102c78fd07؛ پر #16 با merge commit 9be0fcb91cdf39f50554edb456daa5e0f12aed51 و پر #17 نیز با checks سبز توسط همین نشست Merge شدند."
       },
       "date": "2026-12-07",
       "relatedPRs": [
         15,
         16,
-        17
+        17,
+        18
       ],
-      "result": "بازبینی کامل 1018 خط diff پر #15: همهٔ خطوط تغییریافته فارسی و بدون هیچ تغییر منطقی؛ اصلاح نیم‌فاصله/یاء، یکدست‌سازی واژگان (اقلام/آیتم→محصولات، بخش→دسته، بونوس→پاداش، QR→کد QR)، حذف انگلیسی‌های زائد و سازگاری لحن («تو» برای بازیکن، «شما» برای همکار). verify-and-build (lint/unit/build/budget/E2E) سبز؛ باقی‌مانده‌ای از اصطلاحات قدیمی در pr15 نبود. بدهی ثبت AIPC (snapshot قدیمی + نبود رکورد #13/#14) رفع شد؛ پر #16 (همین رکورد داده‌ای) با checks سبز Merge شد (merge commit 9be0fcb91cdf39f50554edb456daa5e0f12aed51) و خودِ این مأموریت آن را پوشش رکوردی می‌دهد.",
+      "result": "بازبینی کامل 1018 خط diff پر #15: همهٔ خطوط تغییریافته فارسی و بدون هیچ تغییر منطقی؛ اصلاح نیم‌فاصله/یاء، یکدست‌سازی واژگان (اقلام/آیتم→محصولات، بخش→دسته، بونوس→پاداش، QR→کد QR)، حذف انگلیسی‌های زائد و سازگاری لحن («تو» برای بازیکن، «شما» برای همکار). verify-and-build (lint/unit/build/budget/E2E) سبز؛ باقی‌مانده‌ای از اصطلاحات قدیمی در pr15 نبود. بدهی ثبت AIPC (snapshot قدیمی + نبود رکورد #13/#14) رفع شد و پر #15 در تاریخ 2026-12-07 پس از سبز شدن کامل aipc و verify-and-build Merge شد؛ پر #16 (همین رکورد داده‌ای) با checks سبز Merge شد (merge commit 9be0fcb91cdf39f50554edb456daa5e0f12aed51) و خودِ این مأموریت آن را پوشش رکوردی می‌دهد.",
       "promptQualityScore": 82.65,
       "promptQualityNote": "scripts/evaluate-prompt.mjs — general: 82.65/100؛ دستور کوتاه و اجرایی با شرط کیفیت («اگه خوبه مارجش کن»)؛ کسر بابت ابهام در نوع نمره (واحد سهم در برابر نمرهٔ 0–100) و نبود اشاره به checkهای قرمز aipc که پیش از Merge باید رفع می‌شد.",
-      "executionImpactScore": null,
-      "executionImpactNote": "بازبینی، رفع بدهی و ثبت‌ها انجام شد؛ امتیاز نهایی پس از Merge پر #15 و سبزی CI نهایی ثبت می‌شود.",
+      "executionImpactScore": 86,
+      "executionImpactNote": "86/100: بازبینی کامل 1018 خط diff (0 خط تغییر غیرفارسی)، سبزی چندبارهٔ verify-and-build (lint/unit/build/budget/E2E) روی پر #15، رفع بدهی AIPC (پوشش #13/#14/#16، sync، 35/35 تست AIPC، validate OK) و Merge نهایی با تمام checks سبز (641fa93). کسر: نیاز به دو پر زیرساختی و دو close/reopen برای تازه‌سازی merge ref، نبود بازبینی بصری محلی با Chromium، و اطمینان پایین نمرهٔ عضو (low).",
       "problemStatus": "tested",
-      "status": "incomplete",
+      "status": "complete",
       "identityDeclaration": {
         "askedTimes": 0,
         "reason": "نام کامل «میلاد جعفری» فقط توسط درخواست‌کنندهٔ نشست برای نویسندهٔ پر #15 اعلام شد؛ از خود فرد چندین بار خواسته نشده، بنابراین declaredFullName ثبت نمی‌شود و هیچ افزایش واحد سهمی مجاز نیست."
@@ -794,7 +795,8 @@
       "evidence": [
         "gh pr view 15: +143/−143، 10 فایل؛ بررسی برنامه‌ریزی‌شده: 0 خط تغییر غیرفارسی",
         "verify-and-build SUCCESS: lint + unit + build + payload budget + E2E smoke/auto-update",
-        "git grep روی pr15: بدون باقی‌ماندهٔ اصطلاحات قدیمی (مشاهده منو بدون نیم‌فاصله، اقلام، آیتم)"
+        "git grep روی pr15: بدون باقی‌ماندهٔ اصطلاحات قدیمی (مشاهده منو بدون نیم‌فاصله، اقلام، آیتم)",
+        "gh pr view 15: MERGED 2026-12-07T18:37:33Z توسط MrOsram، merge commit 641fa93؛ aipc و verify-and-build هر دو success"
       ]
     }
   ]
