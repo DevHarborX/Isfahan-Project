@@ -210,11 +210,39 @@ function tone(freq = 220, duration = .05, type = 'sine', volume = .035) {
 function setStartError(msg) { ui.startError.textContent = msg }
 function newSeed() { try { return crypto.getRandomValues(new Uint32Array(1))[0] || 1 } catch { return (Math.random() * 4294967296) >>> 0 || 1 } }
 
-function reset() {
-    renderedKey = ''; ending = false; stage.classList.remove('ko', 'fury', 'frozen'); effectsKey = ''; effectsEl.innerHTML = ''; lastScore = 0; lastCombo = 1; hudScore = hudBest = hudCombo = hudFrac = -1; hudLow = hudHot = null;
+/* ---------- start screen → countdown → round ----------
+   The lobby is the resting state: no engine, no requestAnimationFrame, so the timer cannot move and nothing is
+   posted to the parent (a round still only reports itself through finish()). A round begins from startRound(). */
+const countdownEl = $('#countdown'), countNum = $('#countNum'), startBtn = $('#startBtn');
+const gameScene = stage.querySelector('.game-scene'), fxEls = () => stage.querySelectorAll('.fx');
+let counting = false, countTimer = 0;
+
+function clearBoard() {                          // wipe round visuals without touching the engine
+  renderedKey = ''; ending = false; stage.classList.remove('ko', 'fury', 'frozen'); effectsKey = ''; effectsEl.innerHTML = '';
+  lastScore = 0; lastCombo = 1; hudScore = hudBest = hudCombo = hudFrac = -1; hudLow = hudHot = null;
   karateMan.getAnimations().forEach(a => a.cancel()); karateKick.getAnimations().forEach(a => a.cancel());
+  cancelAnimationFrame(raf); raf = 0;
+  lastEngineT = 0;
+  timerStarted = false;
+  ui.over.classList.add('hidden');
+  tapHint.classList.add('hidden');
+}
+
+function showLobby() {                           // fresh start screen; the engine is not created at all here
+  counting = false; clearTimeout(countTimer);
+  state = null;
+  clearBoard();
+  document.body.classList.remove('game-active', 'counting');
+  countdownEl.classList.add('hidden');
+  ui.start.classList.remove('hidden', 'leaving');
+  applyDayNight();
+  updateHud(); renderScene();
+}
+
+function beginRound(seed) {                      // the only place a round starts: clock is anchored here
+  timerStarted = true;
   sessionStartedPerf = performance.now();
-  state = gameStart(newSeed(), 0);
+  state = gameStart(seed, 0);
   lastEngineT = 0;
   ui.over.classList.add('hidden');
   applyDayNight();
@@ -224,6 +252,39 @@ function reset() {
   tone(440, .08, 'triangle');
   updateHud(); renderScene();
   raf = requestAnimationFrame(loop);
+}
+
+function startRound() {
+  if (counting || state?.playing) return;
+  counting = true;
+  const seed = newSeed();
+  clearBoard();
+  state = gameStart(seed, 0);                    // drawn once so the tower is already standing behind the countdown;
+  updateHud(); renderScene();                    // it is never ticked, so no time is consumed
+  gameScene.classList.add('reveal');             // played once, on the first countdown of the session
+  enterGameMode();
+  document.body.classList.add('counting');
+  tone(520, .06, 'triangle');
+  ui.start.classList.add('leaving');
+  setTimeout(() => ui.start.classList.add('hidden'), REDUCED_MOTION ? 0 : 260);
+  countdownEl.classList.remove('hidden');
+  const steps = [3, 2, 1];
+  const step = () => {
+    const n = steps.shift();
+    if (n === undefined) {
+      countdownEl.classList.add('hidden');
+      document.body.classList.remove('counting');
+      counting = false;
+      gameScene.classList.remove('reveal'); fxEls().forEach(n => n.remove());
+      beginRound(seed);                          // same seed → the tower does not jump when play starts
+      return;
+    }
+    countNum.textContent = fa(n);
+    countNum.classList.remove('tick'); void countNum.offsetWidth; countNum.classList.add('tick');
+    tone(660, .05, 'sine', .03);
+    countTimer = setTimeout(step, REDUCED_MOTION ? 420 : 620);
+  };
+  step();
 }
 
 /* ---------- feedback effects (purely visual; the engine/server never see them) ---------- */
@@ -304,6 +365,7 @@ function koSequence(side) {                     // the player is hit by the bran
 function commit(next) {                         // single entry point for engine snapshots during play
   const prev = state; state = next;
   if (prev && next.actions > prev.actions) hitEffects(prev, next);
+  if (prev && next.playing) timerStarted = true; // real play has begun (see updateHud)
 }
 
 function hit(side, ev) {
@@ -325,7 +387,7 @@ function finish(reason) {
   const branchDeath = /شاخه/.test(reason || '');
   state.playing = false;
   tapHint.classList.add('hidden');
-  cancelAnimationFrame(raf);
+  cancelAnimationFrame(raf); raf = 0;
   tone(90, .35, 'sawtooth', .045);
   haptic('notificationOccurred', 'error');
   const prevBest = Math.max(bestLocal(), profile?.score || 0);
@@ -354,6 +416,7 @@ function finish(reason) {
 let lastCombo = 1, lastScore = 0;
 function pop(el) { if (REDUCED_MOTION) return; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop') }
 let hudScore = -1, hudBest = -1, hudCombo = -1, hudFrac = -1, hudLow = null, hudHot = null;
+let timerStarted = false;                       // false = the bar shows the full round length that is about to start
 function updateHud() {
   const sc = state?.score || 0, cb = state?.combo || 1;
   if (sc > lastScore) pop(ui.score.parentElement);
@@ -365,6 +428,11 @@ function updateHud() {
   const best = Math.max(bestLocal(), profile?.score || 0, sc);
   if (best !== hudBest) { hudBest = best; ui.best.textContent = fa(best) }
   if (cb !== hudCombo) { hudCombo = cb; ui.combo.textContent = '×' + fa(cb) }
+  if (!timerStarted && !state?.playing) {       // lobby / countdown: draw the full bar, not an empty one
+    if (hudFrac !== 1) { hudFrac = 1; ui.time.style.transform = 'scaleX(1)' }
+    if (hudLow !== false) { hudLow = false; ui.time.parentElement.classList.remove('low') }
+    return;
+  }
   const frac = Math.min(1, Math.max(0, (state?.time || 0) / (state?.maxTime || 1)));
   if (Math.abs(frac - hudFrac) > .002 || frac === 0 || frac === 1) { hudFrac = frac; ui.time.style.transform = `scaleX(${frac})` }
   const low = !!state?.playing && frac < .22;
@@ -451,16 +519,27 @@ function saveLocal() {
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c])) }
 
 
-$('#retryBtn').onclick = reset;
+$('#retryBtn').onclick = showLobby;            // the result card leads back to the lobby, like a native arcade cabinet
+startBtn.onclick = startRound;
 addEventListener('keydown', e => {
   if (!e.isTrusted || e.repeat || document.querySelector('dialog[open]')) return;
+  if (!state?.playing) {                        // Enter/Space on the lobby or the result card starts a round
+    if ((e.key === 'Enter' || e.key === ' ') && countdownEl.classList.contains('hidden') && !counting) {
+      e.preventDefault(); startRound();
+    }
+    return;
+  }
   const k = e.key.toLowerCase();
   if (k === 'arrowleft' || k === 'a') hit(-1, e);
   if (k === 'arrowright' || k === 'd') hit(1, e);
-  if ((k === 'enter' || k === ' ') && !state?.playing) { e.preventDefault(); reset() }
 });
 stage.addEventListener('pointerdown', e => {
-  if (!e.isTrusted || !state?.playing || (e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('button')) return;
+  if (!e.isTrusted) return;
+  if (!state?.playing) {                        // a tap anywhere on the lobby/game-over card starts the round
+    if ((e.pointerType !== 'mouse' || e.button === 0) && !e.target.closest('button, a, dialog')) startRound();
+    return;
+  }
+  if ((e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('button')) return;
   const r = stage.getBoundingClientRect();
   hit(e.clientX - r.left < r.width / 2 ? -1 : 1, e);
 });
@@ -469,7 +548,7 @@ document.addEventListener('visibilitychange', () => {
   else applyDayNight();
 });
 // Inside the app iframe, defer reload to the parent (parent waits until .chop-ov closes).
-registerUpdateGuard('chop-playing', () => window.parent !== window || !!state?.playing || !!ending || !!document.querySelector('dialog[open]'));
+registerUpdateGuard('chop-playing', () => window.parent !== window || !!state?.playing || !!ending || counting || !!document.querySelector('dialog[open]'));
 initAutoUpdate({ page: 'chop' });
 document.getElementById('splash')?.remove();
-reset();
+showLobby();

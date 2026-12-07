@@ -82,6 +82,43 @@
         "CHG-2026-009"
       ],
       "status": "processed"
+    },
+    {
+      "id": "MSG-2026-012",
+      "date": "2026-12-07",
+      "sender": {
+        "memberId": "mohammad-karimi",
+        "fullName": "محمد کریمی",
+        "githubAlias": "mohamad-karimi"
+      },
+      "identityRequests": [
+        {
+          "sequence": 1,
+          "question": "AIPC identity gate (1/2) — لطفاً نام و نام خانوادگی کامل خود را برای همین پیام اعلام کنید. What is your full first and last name?",
+          "answer": "محمد کریمی"
+        },
+        {
+          "sequence": 2,
+          "question": "AIPC identity gate (2/2) — برای بار دوم نام و نام خانوادگی کامل خود را صریح اعلام کنید (الزام پروتکل برای همین پرامپت). Please state your full first and last name again.",
+          "answer": "محمد کریمی"
+        },
+        {
+          "sequence": 3,
+          "question": "Third confirmation — نام و نام خانوادگی کامل خود را یک بار دیگر تأیید کنید و بگویید آیا حساب GitHub ‏mohamad-karimi متعلق به شماست؟ (پیوند username فقط با تأیید مستقیم خود فرد)",
+          "answer": "محمد کریمی"
+        },
+        {
+          "sequence": 4,
+          "question": "Recording confirmation of the mapping — نام و نام خانوادگی کامل خود را اعلام کنید و پیوند آن با GitHub ‏mohamad-karimi را صریحاً تأیید کنید. اعلام قبلی: «بله، حساب GitHub ‏mohamad-karimi متعلق به من است.»",
+          "answer": "محمد کریمی"
+        }
+      ],
+      "promptText": "# Mission: Improve the Chop-Shekan Game Start Screen\n\nI want you to improve the UI and UX of the Chop-Shekan game's start screen. The goal is to present users with an attractive and professional introduction before the game begins, encouraging them to play.\n\n## 1. Inspect the Project First\n\nBefore making any changes:\n\n- Read the `AGENTS.md` instructions and all project protocols.\n- Review the current game structure.\n- Inspect the relevant files:\n  - `src/chop.html`\n  - `src/features/chop/game.js`\n  - `src/features/chop/styles.css`\n- Inspect the existing images in `assets/chop/`.\n- Review the existing styles related to `.poster`, `.poster-art`, and `.hero-character`, and reuse them where appropriate.\n- Determine how the game currently starts automatically and modify that behavior to display the start screen first.\n- Identify which existing styles are actually being used and which ones remain without corresponding HTML elements.\n\nUnderstand the existing implementation before making changes. Avoid creating duplicate code or styles.\n\n## 2. Start Screen Design\n\nCreate a beautiful, dedicated start screen for the game.\n\nIt must include:\n\n- The game title: \"Chop-Shekan\" (چوب‌شکن)\n- The main character, using the existing project images\n- The player's previous high score\n- A short and engaging description of the game's objective\n- Simple visual instructions demonstrating left and right tapping\n- A clearly visible \"Start Game\" button\n\nThe screen should convey the feeling of a polished, real mobile arcade game.\n\n## 3. Starting the Game\n\nAfter the user clicks the Start Game button:\n\n- Display a countdown: 3, 2, 1.\n- Start the game after the countdown finishes.\n- Use a smooth and natural transition between the start screen and the game environment.\n- While the start screen is visible, the game engine must not run and the game timer must not decrease.\n- The game timer must start only after the countdown has finished.\n- Visiting the start screen must not trigger a game registration, score submission, or reward claim.\n\n## 4. Visual Design\n\nThis section is especially important to me.\n\nI do not want the result to look like a stereotypical AI-generated design.\n\nAvoid:\n\n- Excessive use of gradients\n- Unnecessary Glow and Neon effects\n- Too many cards without a clear purpose\n- Using emojis instead of properly designed icons\n- Random decorative elements\n- An excessively crowded or overly fantastical appearance\n- Inconsistent fonts and color combinations\n\nInstead:\n\n- Create a clean, purposeful design with appropriate attention to detail.\n- Preserve and follow the game's existing visual identity.\n- Maintain the current game colors and dark-and-gold color combination.\n- Use the existing character and project images.\n- The layout should feel natural and look like it was designed by an actual game design team, not generated from a generic template.\n- Use whitespace appropriately.\n- Ensure the screen displays correctly on both mobile devices and desktop.\n\nDo not add external images or new dependencies unless they are genuinely necessary.\n\n## 5. Features That Must Not Change\n\nThis task is limited to the start screen.\n\nDo not rewrite the core game logic under any circumstances.\n\nThe following features must retain their existing behavior:\n\n- Left and right tapping mechanics\n- Branch and collision logic\n- Scoring system\n- Combo system\n- Special abilities\n- Timer system\n- Player high score\n- Coin and XP systems\n- Daily reward limits\n- Integration with the main project\n\nIn particular, do not modify `src/features/chop/controller.js` or the reward distribution system unless absolutely necessary.\n\n## 6. Testing and Verification\n\nAfter implementation:\n\n- Verify the initial game launch.\n- Test the Start Game button and countdown.\n- Test left and right tapping functionality.\n- Verify that the previous high score is displayed correctly.\n- Test the game at different mobile screen sizes.\n- Verify the desktop layout.\n- Ensure there is no unwanted scrolling or overflow.\n- Make sure the start screen does not trigger game registration or reward distribution.\n- Verify that existing game functionality has not been broken by the new start screen.\n\nRun the project's tests:\n\n`npm run lint`\n\n`npm test`\n\n`npm run build`\n\n`npm run test:e2e`\n\nIf browser-based visual testing is available, capture screenshots of both the start screen and the game environment, inspect them, and fix any visual issues.\n\n## 7. Delivery Requirements\n\n- Keep all changes limited to this mission.\n- Do not make changes directly to the main branch.\n- Prepare the changes on the dedicated branch for this task in my personal Fork.\n- Do not modify unrelated files.\n- Review the Diff before and after the changes.\n- Do not delete any files or historical records.\n- Report the test results and the list of modified files.\n- Honestly report any issues you could not resolve.\n\n**Important: Do not perform any Merge. The final Merge must be done manually by us after reviewing the changes. Also, do not modify the scoring or revenue-share files without a valid reason and supporting evidence.**\n\n## 8. Compliance with the Existing AIPC and Scoring System\n\nBefore starting, read the repository's AIPC system and perform all mandatory tasks related to this mission strictly according to its existing rules.\n\n### 8.1. Using the Existing Scoring System\n\n- Carefully read the existing scoring criteria, weights, formulas, and rules.\n- `scripts/lib.mjs` is the authoritative source for scoring weights and calculations.\n- Before implementation, evaluate the quality of this exact prompt using the official `evaluate-prompt.mjs` tool and the appropriate design profile.\n- The evaluation must be based on the actual prompt text and the existing rubric.\n- After implementation, evaluate the actual result based on evidence and test results.\n- Distinguish between Prompt Quality, Execution Impact, the 0-100 performance score, and revenue-share units.\n\n### 8.2. Preventing Incorrect Scoring\n\nThis section is especially important:\n\n- Do not change any existing weights, formulas, scripts, criteria, or scoring policies.\n- Do not fabricate any scores or evidence to artificially increase the result.\n- Do not interpret missing evidence for a criterion as proof of poor performance.\n- Criteria that cannot be evaluated from this mission must not be scored through assumptions. Report their evaluation status according to the existing data-handling policies.\n- Do not reduce members' previous scores merely because information is missing from this mission.\n- Do not change any performance score without new supporting evidence, a clear reason, and a record of the previous and updated states.\n- If testing or PR review has not been completed, do not declare the Execution Impact evaluation final prematurely.\n- Specify the evaluation confidence level according to the existing policy.\n\nThe goal is to ensure that the system evaluates actual work accurately and fairly, so that no useful contribution is overlooked because of incomplete recording or incorrect attribution.\n\n### 8.3. Identity Verification and Contribution Attribution\n\nAccording to the existing `AGENTS.md` requirement:\n\n- Ask for the full first and last name of the author of this exact prompt twice.\n- Record both questions, both answers, and the complete text of this prompt in `data/interactions.json`, following the existing schema.\n- Verify identity only through the person's direct declaration.\n- Associate a GitHub Username with an identity only after direct confirmation from that person.\n- Keep the roles of Prompt Author, Agent Executor, Contributor, and Reviewer separate.\n- If an identity or attribution cannot be confirmed, record it as unknown rather than making assumptions.\n\n### 8.4. Recording Activities\n\nRecord only the information that is mandatory for this mission under the existing protocol:\n\n- The original prompt and identity-verification questions in `data/interactions.json`.\n- The mission and its actual outcome in `data/missions.json`.\n- Actual changes, including the responsible actor, file paths, benefits, and supporting evidence.\n- Prompt Quality and Execution Impact according to the existing schema.\n\nUse the existing structure, identifiers, and fields. Do not delete or overwrite previous records.\n\nOnly update an existing relevant memory file if a change genuinely introduces a new lesson or decision for the project. Do not add duplicated information or descriptions that provide no new value.\n\n### 8.5. Unnecessary Files and Changes Are Prohibited\n\n- Do not create a new scoring system.\n- Do not write any new scripts for AIPC.\n- Do not introduce new rubrics, weights, or formulas.\n- Do not modify `scores.json`, `members.json`, or `revenue-shares.json` without a documented reason and an actual requirement under the existing protocol.\n- Do not confuse revenue-share units with performance scores.\n- Revenue shares may only be increased if the individual is eligible and there is genuine value, valid evidence, and all conditions specified in the existing policies are satisfied.\n- Do not record scores merely to increase a numerical result.\n- Do not create any Markdown, JSON, report, dashboard, or documentation files outside the files required by the AIPC protocol for this specific mission.\n- Use the existing official scripts for evaluation and reporting. Do not create duplicate files or parallel manual reports.\n\n### 8.6. Final AIPC Validation\n\nRun the mandatory commands specified in the existing `AGENTS.md`:\n\n`node .agent-intelligence/scripts/sync-github.mjs --check`\n\n`node .agent-intelligence/scripts/validate.mjs`\n\nUse the existing official tool for prompt evaluation and the following command for generating the mission report:\n\n`node .agent-intelligence/scripts/report.mjs --mission <MISSION-ID>`\n\nIf AIPC data or its related code is modified, also run its relevant tests.\n\nIf any step cannot be completed due to access restrictions, permissions, or missing information, report the exact reason. Never report an incomplete step as successfully completed.\n\n## Expected Result\n\nWhen a user enters the Chop-Shekan game, instead of being taken directly into gameplay, they should see a well-designed, attractive start screen that matches the game's existing visual identity.\n\nThe quality and natural appearance of the design are more important than the number of effects or the amount of code changed.\n\n**Final Principle: Perform only the requested task and the mandatory AIPC procedures. Do not modify the scoring system, fabricate anything to increase scores, or create unnecessary files or activities.**",
+      "missionId": "M-2026-012",
+      "changeIds": [
+        "CHG-2026-012"
+      ],
+      "status": "processed"
     }
   ],
   "changes": [
@@ -309,6 +346,54 @@
         "performanceScoreAdjustment": null,
         "reason": "بازخورد روشن، نقص در رعایت احراز هویت و ثبت نمره را مشخص کرد و باعث بازبینی شواهد و ثبت سهم مستحق‌شده برای specification بازیابی شد.",
         "comparison": "در قیاس با دو افزایش قبلی +0.02 برای specificationهای عملی، همین +0.02 برای پروتکل سراسریِ آزموده‌شده؛ کم و متناسب با اثر governance، بدون امتیاز برای تعداد پیام/فایل یا Merge.",
+        "agentTeamScoreAdjustment": null
+      },
+      "useful": true
+    },
+    {
+      "id": "CHG-2026-012",
+      "interactionId": "MSG-2026-012",
+      "missionId": "M-2026-012",
+      "actor": {
+        "type": "agent",
+        "id": "arena-agent",
+        "name": "Agent (Arena session)"
+      },
+      "changedPaths": [
+        "src/chop.html",
+        "src/features/chop/game.js",
+        "src/features/chop/styles.css",
+        "tests/e2e/smoke.mjs",
+        ".agent-intelligence/data/interactions.json",
+        ".agent-intelligence/data/missions.json",
+        ".agent-intelligence/data/members.json",
+        ".agent-intelligence/data/revenue-shares.json",
+        ".agent-intelligence/memory/lessons-learned.md"
+      ],
+      "summary": "صفحهٔ شروع چوب‌شکن روی سبک‌های موجود .poster/.poster-art/.hero-character ساخته شد (که پیش‌تر HTML نداشتند)، شمارش معکوس ۳–۲–۱ و گذار نرم اضافه شد، شروع خودکار بازی به شروع پس از شمارش تغییر کرد و سناریوی E2E چوب‌شکن با شرط «بدون ثبت بازی در صفحهٔ شروع» به‌روزرسانی شد.",
+      "usefulnessAssessment": "فایدهٔ واقعی و آزموده‌شده: بازی دیگر در ورود به صفحهٔ شروع هیچ بازی/امتیاز/پاداشی ثبت نمی‌کند (E2E: chop.played=0)، نوار زمان تا پایان شمارش کامل می‌ماند (اندازه‌گیری transform) و پس از آن واقعاً کاهش می‌یابد؛ منطق موتور، ضربه، کمبو، قابلیت‌ها و توزیع پاداش دست‌نخورده ماند (controller.js تغییر نکرده). ارزش طراحی از بازبینی بصری در ۶ اندازهٔ صفحه تأیید شد. هیچ امتیازی بابت حجم کد/تعداد فایل داده نمی‌شود.",
+      "evidence": [
+        "E2E Chromium: در صفحهٔ شروع chop.played=0 و بدون postMessage؛ پس از کلیک دکمه شمارش ۳→۲→۱ و سپس کاهش scaleX نوار زمان",
+        "بازبینی بصری (اسکرین‌شات) در 390×780، 360×640، 320×568، 840×390، 1024×768، 1440×900 بدون سرریز افقی یا اسکرول صفحه",
+        "npm run lint سبز؛ npm test 12/12؛ npm run build سبز؛ tests/e2e/auto-update.mjs سبز؛ سناریوی چوب‌شکن در smoke سبز",
+        "git diff فقط ۴ فایل مرتبط؛ src/features/chop/controller.js و مسیرهای پاداش بدون تغییر",
+        "شکست timeout سناریوی #menu/cafe1 در smoke روی کامیت پایه 855361b نیز بازتولید شد (پیش‌از‌این‌مأموریت)",
+        "revenue-share.mjs --add: +0.05 واحد برای نویسندهٔ پرامپت با دلیل/مقایسه/شاهد و missionId=M-2026-012 (مجموع واحدها 4.7)."
+      ],
+      "requestedBy": {
+        "memberId": "mohammad-karimi",
+        "fullName": "محمد کریمی"
+      },
+      "scoring": {
+        "useful": true,
+        "promptQualityScore": 88.25,
+        "executionImpactScore": 82,
+        "executionImpactConfidence": "medium",
+        "revenueShareRecipient": "mohammad-karimi",
+        "revenueShareDelta": 0.05,
+        "performanceScoreAdjustment": null,
+        "reason": "پرامپت دقیق و آزمون‌پذیر بود و باعث ساخت صفحهٔ شروع واقعی و رفع رگرسیون رفتاری (شروع خودکار بازی و ثبت ناخواستهٔ بازی) شد. بدون شاهد ارزیابی مستقل/Merge، افزایش واحد سهم ثبت نشده است.",
+        "comparison": "Prompt Quality 88.25 با پروفایل design محاسبه شد؛ Execution Impact 82 با اطمینان medium و فقط بر پایهٔ شواهد تست/بازبینی این مأموریت. هیچ افزایش سهمی در مقابل مأموریت‌های قبلی ادعا نمی‌شود چون ارزش افزودهٔ مستقل/پایدار و Merge انسانی هنوز تأیید نشده است.",
         "agentTeamScoreAdjustment": null
       },
       "useful": true

@@ -1553,20 +1553,13 @@ body.game-active .stage-wrap {
   z-index: -1;
   background: linear-gradient(180deg,transparent,var(--card));
 }
-.p-moon {
-  position: absolute;
-  z-index: -4;
-  left: -4%;
-  top: 22%;
-  width: 54%;
-  aspect-ratio: 1;
-  background: url(assets/chop/sun.svg) center/contain no-repeat;
-}
 .p-torii {
   position: absolute;
-  z-index: -3;
-  left: 39%;
-  bottom: 19%;
+  z-index: 0;
+  right: 10%;
+  left: auto;
+  bottom: 12%;
+  opacity: .2;
   width: 27%;
   aspect-ratio: 120/104;
   background: url(assets/chop/grass.svg) center/contain no-repeat;
@@ -1594,16 +1587,6 @@ body.game-active .stage-wrap {
 .p-hills::after {
   background: linear-gradient(180deg,#0e182b,#0b1320);
   clip-path: polygon(0 100%,0 72%,18% 60%,34% 74%,55% 58%,76% 72%,100% 62%,100% 100%);
-}
-.p-branch {
-  position: absolute;
-  z-index: -1;
-  top: -6px;
-  left: -8px;
-  width: 52%;
-  max-width: none;
-  opacity: .6;
-  pointer-events: none;
 }
 .poster-copy {
   grid-column: 1;
@@ -2991,3 +2974,143 @@ body.game-active .game-scene .sun {
 .convert-box .convert-opts { display: flex; gap: 8px; flex-wrap: wrap; }
 .convert-box .convert-opts button { flex: 1 1 130px; min-height: 44px; border-radius: 12px; font: inherit; font-weight: 700; }
 .convert-box .convert-opts button:disabled { opacity: .4; }
+
+/* --- start screen (added): the lobby the game never had. It reuses the `.poster` / `.poster-art` / `.hero-character`
+   system that was written for this screen but never got matching markup, so nothing here duplicates the art direction.
+   Layout is a single flex column: the art block absorbs the leftover height, every row below it is `flex:none`, and the
+   column scrolls inside the stage only if a very short viewport cannot fit it. --- */
+.overlay.poster { gap: 0; }
+
+/* Art block: copy across the top, the hero anchored bottom-start like a boxer's weigh-in poster, so the two never
+   compete for the same pixels at any height. The hero is the same drawing used in play. */
+.poster-art { display: block; }
+.poster-copy { position: relative; z-index: 2; }
+.poster .hero-character {
+  position: absolute;
+  z-index: 1;
+  inset: auto auto 0 0;
+  height: min(76%, 420px);
+  width: auto;
+  max-width: 62%;
+  object-position: left bottom;
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,.5));
+}
+/* A shallow scrim under the copy keeps the text readable if it ever reaches the hero's silhouette. */
+.poster-art::before {
+  background:
+    linear-gradient(180deg, rgba(8,14,26,.9) 0, rgba(8,14,26,.55) 34%, rgba(8,14,26,0) 56%),
+    linear-gradient(to left, rgba(8,14,26,.5), transparent 55%);
+}
+
+/* Title reads as one name in Persian, with the Latin wordmark kept as a quiet secondary line. */
+.poster-copy h2 span {
+  display: block;
+  margin-top: clamp(2px,.5dvh,5px);
+  font-size: .42em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .22em;
+  text-align: right;                            /* the wordmark stays under the Persian title, not floating at the far edge */
+  color: rgba(233,238,247,.62);
+  text-transform: uppercase;
+}
+.poster-copy p { margin: 0; }
+
+/* Two equal tap zones, drawn the way the play area actually splits under the thumbs. */
+.how-to {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(6px,2vw,10px);
+  margin: clamp(10px,2.2dvh,16px) clamp(14px,4.4vw,22px) 0;
+  direction: ltr;                               /* left tile really is the left half of the screen */
+}
+.how-to span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: clamp(34px,4.8dvh,42px);
+  padding: 0 8px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-sm);
+  background: rgba(255,255,255,.028);
+  color: #cdd7e6;
+  font-size: clamp(11px,3.1vw,12.5px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.how-to .ic { width: 15px; height: 15px; color: var(--gold); stroke-width: 2; transform: scaleX(-1); }  /* chevron points the way the thumb goes */
+.how-to .ic.flip { transform: none; }
+
+.start-note {
+  flex: none;
+  margin: clamp(6px,1.4dvh,10px) clamp(14px,4.4vw,22px) 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: clamp(10.5px,1.6dvh,12px);
+  line-height: 1.6;
+}
+.poster .start-note + .primary { margin-top: clamp(8px,1.6dvh,14px); }
+
+/* Countdown sits over the freshly reset scene: one big numeral, no card, no glow. */
+.countdown {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+  background: rgba(5,9,17,.55);
+}
+.countdown b {
+  font-size: clamp(72px,26vw,132px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold-hi);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 10px 40px rgba(0,0,0,.6);
+}
+.countdown small {
+  color: #dbe4f2;
+  font-size: clamp(12px,3.4vw,14px);
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.countdown b.tick { animation: count-tick .34s cubic-bezier(.2,.8,.2,1); }
+@keyframes count-tick { from { opacity: 0; transform: scale(.72) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .countdown b.tick { animation: none; } }
+
+@media (max-height: 620px) {
+  .start-note { display: none; }               /* first row to go: the how-to still teaches the only input */
+}
+/* Wide screens get more breathing room between the copy and the fighter instead of a stretched single column. */
+@media (min-width: 700px) {
+  .poster-art { padding-top: clamp(24px,4.2dvh,40px); }
+  .poster-copy { max-width: 68%; }
+  .poster .hero-character { height: min(70%, 420px); max-width: 48%; }
+  .how-to, .start-note, .poster .primary, .poster .start-error { width: min(100% - 2 * clamp(14px,4.4vw,22px), 460px); margin-inline: auto; }
+  .poster .primary { margin-top: clamp(10px,1.8dvh,16px); }
+}
+
+/* Start screen is the resting state; the game HUD only belongs to a round that is actually running. */
+body:not(.game-active) .stage-wrap { touch-action: manipulation; }
+
+/* The lobby leaves with a short fade + settle while the countdown fades in over the already-standing tower, so the jump
+   from card layout to full-screen play never reads as a flash of empty stage. */
+.overlay.poster { transition: opacity .24s ease, transform .24s ease; }
+.overlay.poster.leaving { opacity: 0; transform: scale(.985); pointer-events: none; }
+.countdown:not(.hidden) { animation: count-in .18s ease both; }
+@keyframes count-in { from { opacity: 0 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  .overlay.poster { transition: none; }
+  .countdown:not(.hidden) { animation: none; }
+}
+
+/* The scene is already painted behind the countdown, so it fades up once instead of appearing on the first tap. */
+.game-scene.reveal { animation: scene-reveal .42s ease both; }
+@keyframes scene-reveal { from { opacity: 0 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { .game-scene.reveal { animation: none; } }

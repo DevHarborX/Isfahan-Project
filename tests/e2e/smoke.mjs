@@ -191,7 +191,16 @@ async function run() {
       await page.locator(".chop-fr").waitFor({ state: "visible" });
       const frame = page.frameLocator(".chop-fr");
       await frame.locator("#gameStage").waitFor({ state: "visible", timeout: 10000 });
-      await frame.locator("#gameStage").click({ position: { x: 8, y: 8 } });
+      // The game no longer starts by itself: the lobby is the resting state and must not post a score.
+      await frame.locator("#startCard").waitFor({ state: "visible", timeout: 10000 });
+      const playedOnLobby = await page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key) || "{}").chop?.played ?? 0,
+        SAVE_KEY,
+      );
+      assert.equal(playedOnLobby, 0, "opening the Chop start screen must not register a game");
+      await frame.locator("#startBtn").click();
+      await frame.locator("#countdown:not(.hidden)").waitFor({ state: "visible", timeout: 5000 });
+      await frame.locator("#countdown.hidden").waitFor({ state: "attached", timeout: 8000 });
       await page.keyboard.press("Enter");
       await frame.locator("#gameOver:not(.hidden)").waitFor({ state: "visible", timeout: 15000 });
       await page.waitForFunction(
