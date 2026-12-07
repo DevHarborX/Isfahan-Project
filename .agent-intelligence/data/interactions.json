@@ -119,6 +119,33 @@
         "CHG-2026-012"
       ],
       "status": "processed"
+    },
+    {
+      "id": "MSG-2026-013",
+      "date": "2026-12-07",
+      "sender": {
+        "memberId": "mohammad-karimi",
+        "fullName": "محمد کریمی",
+        "githubAlias": "mohamad-karimi"
+      },
+      "identityRequests": [
+        {
+          "sequence": 1,
+          "question": "AIPC identity gate (1/2) — for this new message, please state your full first and last name. لطفاً نام و نام خانوادگی کامل خود را اعلام کنید.",
+          "answer": "محمد کریمی"
+        },
+        {
+          "sequence": 2,
+          "question": "AIPC identity gate (2/2) — please declare your full first and last name a second time for this same message. برای بار دوم نام و نام خانوادگی کامل خود را اعلام کنید.",
+          "answer": "محمد کریمی"
+        }
+      ],
+      "promptText": "My fork's main branch has been updated with the latest changes from the original repository.\n\nPlease merge the latest main branch into your existing working branch for the Chop-Shekan task.\n\nImportant:\n\n- Keep all your previous work and commits.\n- Do not create a new branch.\n- Do not delete or overwrite existing changes.\n- Do not modify main.\n- Resolve any conflicts carefully.\n- Do not use force push or rewrite commit history.\n- Do not merge the Pull Request.\n\nAfter synchronization, continue working on the same task branch.",
+      "missionId": "M-2026-012",
+      "changeIds": [
+        "CHG-2026-013"
+      ],
+      "status": "processed"
     }
   ],
   "changes": [
@@ -398,6 +425,48 @@
         "agentTeamScoreAdjustment": null
       },
       "useful": true
+    },
+    {
+      "id": "CHG-2026-013",
+      "interactionId": "MSG-2026-013",
+      "missionId": "M-2026-012",
+      "actor": {
+        "type": "agent",
+        "id": "arena-agent",
+        "name": "Agent (Arena session)"
+      },
+      "changedPaths": [
+        ".agent-intelligence/data/revenue-shares.json",
+        ".agent-intelligence/team/revenue-shares.md",
+        ".agent-intelligence/data/missions.json",
+        ".agent-intelligence/data/interactions.json",
+        ".agent-intelligence/reports/missions/M-2026-012.md"
+      ],
+      "summary": "همگام‌سازی با main تازه‌شده: merge origin/main (090e766) در شاخهٔ arena/5631a611-isfahan-project بدون بازنویسی تاریخچه. دو تعارض فقط در دادهٔ سهم درآمد بود و به‌صورت اجتماع (union) حل شد: افزایش مستند main برای جعفری (+0.03، M-2026-011) و افزایش مستند این مأموریت برای محمد کریمی (+0.05، M-2026-012) هر دو حفظ شدند و totalUnits از ledger بازمحاسبه شد (4.73). جدول نمای Markdown به‌جای ادغام دستی با ابزار رسمی revenue-share.mjs --report بازتولید شد.",
+      "usefulnessAssessment": "این تغییر صرفاً نگهداشت (merge با main) است و هیچ کد محصولی/رفتار جدیدی تولید نمی‌کند؛ بنابراین useful=false ثبت می‌شود و هیچ امتیاز عملکرد یا واحد سهمی برای آن ادعا نمی‌شود. فایدهٔ آن حفظ سازگاری شاخه و حفظ هم‌زمان دو افزایش سهم مستند است، نه ارزش افزودهٔ تازه.",
+      "evidence": [
+        "git merge origin/main: فقط ۲ فایل تعارض داشت (revenue-shares.json و نمای Markdown آن)؛ هر دو فقط افزودنی بودند",
+        "کد محصول پس از merge بایت‌به‌بایت یکسان است: git diff e9d1c39 -- src tests خالی است",
+        "totalUnits=4.73 = 4.65 (مبنا) + 0.03 (جعفری/M-2026-011) + 0.05 (کریمی/M-2026-012) و با مجموع عضوها و ledger می‌خواند",
+        "validate.mjs سبز؛ node --test .agent-intelligence/tests/*.test.mjs: 38/38 سبز (۳ تست جدید main نیز پاس شدند)",
+        "sync-github.mjs --check: exit 0 (فقط drift هشدار، بدون تخلف)"
+      ],
+      "requestedBy": {
+        "memberId": "mohammad-karimi",
+        "fullName": "محمد کریمی"
+      },
+      "scoring": {
+        "useful": false,
+        "promptQualityScore": 88.25,
+        "executionImpactScore": 82,
+        "executionImpactConfidence": "medium",
+        "revenueShareRecipient": null,
+        "revenueShareDelta": 0,
+        "reason": "همگام‌سازی نگهداشتی و حل تعارض بدون کاستن از سهم هیچ عضو؛ کیفیت پرامپت همان پرامپت مرجع مأموریت M-2026-012 است و امتیاز تازه‌ای برای این کار ثبت نمی‌شود.",
+        "comparison": "در قیاس با پیاده‌سازی اصلی (M-2026-012) این کار فقط نگهداشت (maintenance) است، بنابراین نه افزایش سهم و نه افزایش نمرهٔ عملکرد برای آن ثبت نمی‌شود؛ فقط رکورد فعالیت لازم است.",
+        "agentTeamScoreAdjustment": null
+      },
+      "useful": false
     }
   ]
 }

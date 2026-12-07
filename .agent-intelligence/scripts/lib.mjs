@@ -134,6 +134,24 @@ export function validateWeights(weights) {
 // = 1,000,000,000 Toman per unit, so a member with 1 unit receives 1,000,000,000.
 export const IDENTITY_RULE_EFFECTIVE_DATE = '2026-12-06';
 export const MIN_IDENTITY_ASKS = 2; // «چندین بار» — agent must ask several times
+export const OWNER_MEMBER_ID = 'khorasani-nia';
+
+// Owner-authorization path (دستور مالک): per the project owner's standing
+// order, the canonical owner (member id khorasani-nia) may explicitly
+// authorize identity registration and share increases without the member's
+// repeated self-declaration. Such records MUST be labeled owner-authorized
+// (authorizedBy + identityStatus "owner-authorized", honest askedTimes=0)
+// and are never presented as a self-declaration that did not happen.
+export function projectOwnerFullName(data) {
+  const owner = (data?.members ?? []).find((m) => m.id === OWNER_MEMBER_ID);
+  const name = owner?.declaredFullName;
+  return typeof name === 'string' && name.trim() ? name.trim() : null;
+}
+
+export function isOwnerAuthorization(data, authorizedBy) {
+  const ownerName = projectOwnerFullName(data);
+  return Boolean(authorizedBy && ownerName && String(authorizedBy).trim() === ownerName);
+}
 
 export function roundShareUnits(n) {
   return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
@@ -193,8 +211,8 @@ export function validateRevenueShares(data) {
     if (m.declaredFullName && String(m.declaredFullName).trim().split(/\s+/).filter(Boolean).length < 2) {
       problems.push(`revenue-shares: member ${m.id}: declaredFullName must contain first and last name`);
     }
-    if (m.declaredFullName && Number(m.identityAskedTimes ?? 0) < MIN_IDENTITY_ASKS) {
-      problems.push(`revenue-shares: member ${m.id}: declaredFullName requires identityAskedTimes >= ${MIN_IDENTITY_ASKS} (full name must be asked several times)`);
+    if (m.declaredFullName && m.identityStatus !== 'owner-authorized' && Number(m.identityAskedTimes ?? 0) < MIN_IDENTITY_ASKS) {
+      problems.push(`revenue-shares: member ${m.id}: declaredFullName requires identityAskedTimes >= ${MIN_IDENTITY_ASKS} (full name must be asked several times) — or an explicit owner-authorized status`);
     }
   }
   const computed = totalShareUnits(members);
@@ -223,14 +241,22 @@ export function validateRevenueShares(data) {
     if (!entry.comparison) problems.push(`revenue-shares ledger (${entry.memberId}): missing relative comparison to prior useful work`);
     if (!entry.evidence) problems.push(`revenue-shares ledger (${entry.memberId}): missing evidence`);
     if (!entry.date) problems.push(`revenue-shares ledger (${entry.memberId}): missing date`);
+    const ownerAuthorized = isOwnerAuthorization(data, entry.authorizedBy);
+    if (entry.authorizedBy && !ownerAuthorized) {
+      problems.push(`revenue-shares ledger (${entry.memberId}): authorizedBy must be the project owner's declared full name, got "${entry.authorizedBy}"`);
+    }
     if (!entry.declaredBy) {
-      problems.push(`revenue-shares ledger (${entry.memberId}): missing declaredBy — identity must be declared several times before any increase`);
+      if (!ownerAuthorized) {
+        problems.push(`revenue-shares ledger (${entry.memberId}): missing declaredBy — identity must be declared several times before any increase (or an owner-authorized entry with authorizedBy)`);
+      }
     } else if (!member.declaredFullName || entry.declaredBy !== member.declaredFullName) {
       problems.push(`revenue-shares ledger (${entry.memberId}): declaredBy must exactly match the member's self-declared full name in data/revenue-shares.json`);
     }
-    const askedTimes = Number(entry.askedTimes);
-    if (!Number.isFinite(askedTimes) || askedTimes < MIN_IDENTITY_ASKS) {
-      problems.push(`revenue-shares ledger (${entry.memberId}): askedTimes for this adjustment must be finite and >= ${MIN_IDENTITY_ASKS}, got ${entry.askedTimes}`);
+    if (!ownerAuthorized) {
+      const askedTimes = Number(entry.askedTimes);
+      if (!Number.isFinite(askedTimes) || askedTimes < MIN_IDENTITY_ASKS) {
+        problems.push(`revenue-shares ledger (${entry.memberId}): askedTimes for this adjustment must be finite and >= ${MIN_IDENTITY_ASKS}, got ${entry.askedTimes}`);
+      }
     }
     ledgerDeltas.set(entry.memberId, roundShareUnits((ledgerDeltas.get(entry.memberId) ?? 0) + (Number.isFinite(delta) ? delta : 0)));
   }
@@ -247,6 +273,9 @@ export function validateRevenueShares(data) {
 // Register a self-declared full name only after the person explicitly gives
 // it in response to several requests. Caller records the number of asks; this
 // function does not infer a person's identity from a surname, account, or PR.
+// Owner-authorization exception (دستور مالک): when declaration.authorizedBy
+// equals the project owner's declared full name, the registration is recorded
+// as identityStatus "owner-authorized" with an honest askedTimes of 0.
 export function registerFullNameDeclaration(data, declaration) {
   const member = (data?.members ?? []).find((m) => m.id === declaration?.memberId);
   if (!member) throw new Error(`Unknown memberId "${declaration?.memberId}"`);
@@ -254,16 +283,26 @@ export function registerFullNameDeclaration(data, declaration) {
   if (fullName.split(' ').filter(Boolean).length < 2) {
     throw new Error('fullName must include at least first and last name (نام و نام خانوادگی کامل)');
   }
-  const askedTimes = Number(declaration.askedTimes ?? 0);
-  if (!Number.isFinite(askedTimes) || askedTimes < MIN_IDENTITY_ASKS) {
+  const ownerAuthorized = isOwnerAuthorization(data, declaration.authorizedBy);
+  if (declaration.authorizedBy && !ownerAuthorized) {
+    throw new Error(`authorizedBy must be the project owner's declared full name "${projectOwnerFullName(data) ?? '(owner identity not registered)'}", got "${declaration.authorizedBy}"`);
+  }
+  const askedTimes = ownerAuthorized ? 0 : Number(declaration.askedTimes ?? 0);
+  if (!ownerAuthorized && (!Number.isFinite(askedTimes) || askedTimes < MIN_IDENTITY_ASKS)) {
     throw new Error(`askedTimes must be >= ${MIN_IDENTITY_ASKS} — ask the person to state their full name several times`);
   }
   const next = structuredClone(data);
   const target = next.members.find((m) => m.id === declaration.memberId);
   target.declaredFullName = fullName;
   target.identityAskedTimes = askedTimes;
-  target.identityStatus = 'self-declared-after-repeated-asks';
   target.identityDeclaredOn = declaration.date ?? new Date().toISOString().slice(0, 10);
+  if (ownerAuthorized) {
+    target.identityStatus = 'owner-authorized';
+    target.identityAuthorizedBy = declaration.authorizedBy;
+    target.identityNote = `با دستور صریح صاحب پروژه «${declaration.authorizedBy}» ثبت شد؛ اعلام مستقیمِ چندبارهٔ خودِ فرد نیست و askedTimes صادقانه 0 است.`;
+  } else {
+    target.identityStatus = 'self-declared-after-repeated-asks';
+  }
   return next;
 }
 
@@ -280,19 +319,25 @@ export function applyShareAdjustment(data, adj) {
   }
   if (!adj.reason) throw new Error('reason is required (what useful work was done?)');
   if (!adj.evidence) throw new Error('evidence is required (PR/commit/test/report that proves the useful work)');
-  if (!member.declaredFullName) {
-    throw new Error(
-      `Member ${member.id} has no registered full name yet. First the person must explicitly declare their full name (نام و نام خانوادگی کامل) several times and it must be registered in data/revenue-shares.json — no increase before that.`,
-    );
+  const ownerAuthorized = isOwnerAuthorization(data, adj.authorizedBy);
+  if (adj.authorizedBy && !ownerAuthorized) {
+    throw new Error(`authorizedBy must be the project owner's declared full name "${projectOwnerFullName(data) ?? '(owner identity not registered)'}", got "${adj.authorizedBy}"`);
   }
-  if (Number(member.identityAskedTimes ?? 0) < MIN_IDENTITY_ASKS) {
-    throw new Error(`Member ${member.id} identityAskedTimes must be >= ${MIN_IDENTITY_ASKS}; ask them to state their full name several times before any increase.`);
+  if (!ownerAuthorized) {
+    if (!member.declaredFullName) {
+      throw new Error(
+        `Member ${member.id} has no registered full name yet. First the person must explicitly declare their full name (نام و نام خانوادگی کامل) several times and it must be registered in data/revenue-shares.json — no increase before that.`,
+      );
+    }
+    if (Number(member.identityAskedTimes ?? 0) < MIN_IDENTITY_ASKS) {
+      throw new Error(`Member ${member.id} identityAskedTimes must be >= ${MIN_IDENTITY_ASKS}; ask them to state their full name several times before any increase.`);
+    }
+    if (!adj.declaredBy || adj.declaredBy !== member.declaredFullName) {
+      throw new Error(`declaredBy must exactly match the member's declared full name "${member.declaredFullName}", got "${adj.declaredBy ?? ''}"`);
+    }
   }
-  if (!adj.declaredBy || adj.declaredBy !== member.declaredFullName) {
-    throw new Error(`declaredBy must exactly match the member's declared full name "${member.declaredFullName}", got "${adj.declaredBy ?? ''}"`);
-  }
-  const askedTimes = Number(adj.askedTimes ?? 0);
-  if (!Number.isFinite(askedTimes) || askedTimes < MIN_IDENTITY_ASKS) {
+  const askedTimes = ownerAuthorized ? null : Number(adj.askedTimes ?? 0);
+  if (!ownerAuthorized && (!Number.isFinite(askedTimes) || askedTimes < MIN_IDENTITY_ASKS)) {
     throw new Error(`askedTimes must be >= ${MIN_IDENTITY_ASKS} for this specific message/adjustment — ask for the full name several times, got ${adj.askedTimes}`);
   }
   if (!adj.comparison) {
@@ -309,8 +354,7 @@ export function applyShareAdjustment(data, adj) {
     reason: adj.reason,
     comparison: adj.comparison,
     evidence: adj.evidence,
-    declaredBy: adj.declaredBy,
-    askedTimes,
+    ...(ownerAuthorized ? { authorizedBy: adj.authorizedBy } : { declaredBy: adj.declaredBy, askedTimes }),
     date: adj.date ?? new Date().toISOString().slice(0, 10),
     missionId: adj.missionId ?? null,
   });
@@ -496,17 +540,22 @@ export function validateAttribution(mission) {
       if (!Number.isFinite(asked) || asked < 0) {
         problems.push(`Mission ${mission.id}: identityDeclaration.askedTimes must be a number >= 0`);
       }
+      const ownerAuth = decl.ownerAuthorization && typeof decl.ownerAuthorization === 'object' ? decl.ownerAuthorization : null;
+      const ownerAuthOk = Boolean(ownerAuth && typeof ownerAuth.by === 'string' && ownerAuth.by.trim());
+      if (ownerAuth && !ownerAuthOk) {
+        problems.push(`Mission ${mission.id}: identityDeclaration.ownerAuthorization.by must be a non-empty full name`);
+      }
       if (decl.declaredFullName) {
         if (!Number.isFinite(asked) || asked < MIN_IDENTITY_ASKS) {
           problems.push(
             `Mission ${mission.id}: identityDeclaration.askedTimes must be >= ${MIN_IDENTITY_ASKS} when a full name is declared — نام و نام خانوادگی کامل باید چندین بار خواسته شود, got ${decl.askedTimes}`,
           );
         }
-      } else if (!decl.reason) {
-        problems.push(`Mission ${mission.id}: identityDeclaration.declaredFullName is empty but no reason is recorded`);
+      } else if (!decl.reason && !ownerAuthOk) {
+        problems.push(`Mission ${mission.id}: identityDeclaration.declaredFullName is empty but no reason or ownerAuthorization is recorded`);
       }
-      if (Array.isArray(mission.shareAdjustments) && mission.shareAdjustments.length > 0 && !decl.declaredFullName) {
-        problems.push(`Mission ${mission.id}: shareAdjustments require a declared full name — no revenue-share increase without identity declaration`);
+      if (Array.isArray(mission.shareAdjustments) && mission.shareAdjustments.length > 0 && !decl.declaredFullName && !ownerAuthOk) {
+        problems.push(`Mission ${mission.id}: shareAdjustments require a declared full name or an ownerAuthorization — no revenue-share increase without identity basis`);
       }
     }
   }
