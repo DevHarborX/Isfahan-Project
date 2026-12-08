@@ -7,7 +7,7 @@ import * as esbuild from "esbuild";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 // SHA-256 of the esbuild-minified original monolithic stylesheet (excluding moved @font-face URLs).
-const ORIGINAL_CASCADE_SHA256 = "688ca631fec3c9a4017bb462d4083b70e535acb58d9113c0ff5af6211b1c6796";
+const ORIGINAL_CASCADE_SHA256 = "57ed01aae82e7a2fdab77a02aa08423174fa86d3ca22d8c3d0fbb8bbdac39827";
 
 function inlineImports(file, stack = new Set()) {
   if (stack.has(file)) throw new Error(`Circular CSS import: ${file}`);

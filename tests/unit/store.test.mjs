@@ -93,3 +93,31 @@ test("load() survives corrupted JSON and save() reports quota errors without cra
   save();
   assert.equal(JSON.parse(globalThis.localStorage.getItem(KEY)).coins, 777);
 });
+
+test("notification center survives old saves and repairs malformed entries", () => {
+  assert.deepEqual(fresh().notifs, []);
+  // Older saves predate the notification center: they must not crash on normalize.
+  const legacy = normalize({ v: 10, coins: 10 });
+  assert.deepEqual(legacy.notifs, []);
+  const normalized = normalize({
+    v: 10,
+    notifs: [
+      { t: "پاداش روزانه رسید", k: "ok", at: 1_700_000_000_000, read: true },
+      { t: "   ", k: "ok", at: 1 },
+      null,
+      { t: "هشدار", k: "nope", at: 1_700_000_000_500 },
+      { t: "بدون زمان", k: "warn" },
+      ...Array.from({ length: 60 }, (_, i) => ({ t: `اعلان ${i}`, k: "info", at: 1_700_000_000_000 + i })),
+    ],
+  });
+  assert.equal(normalized.notifs.length, 40, "history is capped at 40 entries");
+  assert.equal(normalized.notifs[0].t, "پاداش روزانه رسید", "history keeps stored (newest-first) order");
+  assert.ok(normalized.notifs.some((n) => n.t === "اعلان 0"), "overflow is trimmed from the tail only");
+  assert.ok(!normalized.notifs.some((n) => n.t === "اعلان 59"), "the oldest entries beyond the cap are dropped");
+  assert.equal(normalized.notifs.find((n) => n.t === "هشدار").k, "info", "unknown kinds fall back to info");
+  assert.equal(normalized.notifs.find((n) => n.t === "هشدار").read, false);
+  assert.ok(normalized.notifs.every((n) => typeof n.t === "string" && n.t.trim() && Number.isFinite(n.at)));
+  // Round-trip: the sanitised history is what actually lands in storage.
+  assert.doesNotThrow(() => setState({ ...normalized, notifs: normalized.notifs.slice(0, 5) }));
+  assert.equal(S.notifs.length, 5);
+});
