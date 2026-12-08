@@ -98,10 +98,6 @@ body:has(.onboard) #layer .overlay{z-index:100}body:has(.onboard) .toasts{z-inde
 .ba-t{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .base-zoom{bottom:auto;top:50%;transform:translateY(-50%)}
 .base-top .chip-stat{max-width:100%;min-width:0;font-size:.8rem;padding:0 10px}.base-top .chip-stat b{white-space:nowrap}
-.toasts{top:auto;bottom:calc(var(--nav) + 14px + var(--safe-b));width:min(92vw,420px)}
-.toast{padding:10px 14px;font-size:.88rem;line-height:1.5;text-align:start}.toast.out{transform:translateY(8px)}
-body.in-battle .toasts{bottom:calc(210px + var(--safe-b))}
-@media (min-width:1024px){.toasts{bottom:24px}body.in-battle .toasts{bottom:24px}}
 @media (max-width:1023px){[data-sub=map] .city-top{padding:8px 12px 0}[data-sub=map] .city-top .seg{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}}
 .city-top .seg button{min-height:40px;padding-inline:6px;font-size:.84rem;gap:4px;min-width:0}
 .city-top .seg button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
@@ -323,22 +319,15 @@ body.in-battle .toasts{bottom:calc(210px + var(--safe-b))}
 .place-card .pc-rw .rw small{font-size:.8rem}
 @media (max-width:430px){.place-card .pc-rw .rw small{display:none}}
 
-/* Notifications: full-screen page that appears, shows the message, fades away */
-.toasts,body.in-battle .toasts{position:fixed!important;inset:0!important;top:0!important;bottom:0!important;left:0!important;right:0!important;width:auto!important;transform:none!important;z-index:1100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:rgba(12,18,30,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);pointer-events:none;transition:background .35s ease,backdrop-filter .35s ease,-webkit-backdrop-filter .35s ease}
-.toasts:has(.toast:not(.out)){background:rgba(12,18,30,.62);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);pointer-events:auto;cursor:pointer}
-.toast{flex-direction:column;justify-content:center;text-align:center!important;gap:10px;width:min(86vw,360px);padding:26px 22px;border-radius:24px;font-size:1.08rem;line-height:1.7;box-shadow:0 18px 50px rgba(0,0,0,.4);animation:toastIn .32s cubic-bezier(.2,.9,.3,1.2);transition:opacity .3s ease,transform .3s ease}
-.toast>.i,.toast>svg{width:40px;height:40px;flex:none}
-.toast.out,.toast.out{opacity:0;transform:scale(.94)!important}
-@keyframes toastIn{from{opacity:0;transform:scale(.88) translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.toast{animation:none}}
+/* Notifications: placement only — geometry lives in the base component (06) */
+.toasts,body.in-battle .toasts{position:fixed!important;top:calc(var(--hud) + 10px + var(--safe-t))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:1100;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0!important;margin:0!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
+.toast{text-align:start!important;font-size:.9rem;line-height:1.55}
+.toast .t-x{position:static}
+.toast.out{transform:translateY(-8px)}
 
-/* Battle: keep notifications as a small non-blocking bar */
-body.in-battle .toasts{position:fixed!important;inset:auto!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(210px + var(--safe-b))!important;width:min(92vw,420px)!important;transform:translateX(-50%)!important;padding:0!important;gap:8px;justify-content:flex-end;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important;cursor:default}
-body.in-battle .toasts:has(.toast:not(.out)){background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important}
-body.in-battle .toast{flex-direction:row;width:auto;max-width:100%;padding:10px 14px;border-radius:14px;font-size:.88rem;line-height:1.5;text-align:start!important;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:up .25s}
-body.in-battle .toast>.i,body.in-battle .toast>svg{width:18px;height:18px}
-body.in-battle .toast.out{transform:translateY(8px)!important}
-@media (min-width:1024px){body.in-battle .toasts{bottom:24px!important}}
+/* Battle: same bar, docked above the field controls */
+body.in-battle .toasts{top:auto!important;bottom:calc(210px + var(--safe-b))!important}
+@media (min-width:1024px){.toasts,body.in-battle .toasts{top:auto!important;bottom:24px!important}}
 /* Visual fixes: proportion/alignment only */
 .sec-h>.mini-seg{flex:none}
 .tile-b small{align-items:flex-start}.tile-b small .i{margin-top:2px}
@@ -407,3 +396,29 @@ body.in-battle .toast.out{transform:translateY(8px)!important}
  .home-merchant-icon{width:36px;height:36px;border-radius:10px}
  .home-merchant-head>.btn{grid-column:1/-1;width:100%;justify-content:center}
 }
+
+/* ---------- notification center: HUD bell + history sheet ---------- */
+.hud-bell{position:relative}
+.hud-bell .badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-size:.66rem;font-weight:900;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.hud-bell .badge[hidden]{display:none}
+.notif-list{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto;padding:2px}
+.notif{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
+.notif.unread{border-color:var(--primary);box-shadow:inset 3px 0 0 var(--primary)}
+.notif .n-ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line)}
+.notif .n-ic svg{width:16px;height:16px}
+.notif.ok .n-ic{color:var(--teal2)}
+.notif.warn .n-ic,.notif.error .n-ic{color:var(--red)}
+.notif .n-bd{flex:1;min-width:0}
+.notif .n-bd p{margin:0;font-size:.88rem;font-weight:600;line-height:1.6}
+.notif .n-bd small{color:var(--muted);font-size:.72rem}
+.empty-notif{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 10px;text-align:center;color:var(--muted)}
+.empty-notif svg{width:40px;height:40px;opacity:.5}
+.empty-notif p{margin:0;font-weight:800;color:var(--text)}
+.empty-notif small{font-size:.8rem;line-height:1.6}
+
+/* notification bell: 38px in the compact HUD, same footprint as the resource pills */
+.hud-bell{width:38px;height:38px;border-radius:12px}
+@media (max-width:480px){.hud-bell{width:34px;height:34px;border-radius:10px}.hud-bell>.i{width:18px;height:18px}}
+@media (max-width:345px){.hud-bell{display:none}}
+.notif-sheet .notif-list{padding:0}
+.notif-sheet .empty-notif{padding:26px 8px}

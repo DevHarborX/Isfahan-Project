@@ -21,6 +21,7 @@ export function fresh(){
   menuProducts:JSON.parse(JSON.stringify(DEFAULT_MENU_PRODUCTS)),
   menuConfig: Object.fromEntries(Object.entries(DEFAULT_MENU_CONFIG).map(([k, v]) => [k, { ...v }])),
   customerClub:{since:now(),version:'JL-COOP-7.1',customer:'CUST-'+Math.floor(1000+Math.random()*9000),members:{},tokens:[],visits:[],coupons:[]},
+  notifs:[],
   sound:true,vibe:true,motion:true,theme:'light',big:false,route:null,recSkip:0,city:'isfahan',firstBattle:true,currentSubBizSid:'cafe1',chop:{played:0,best:0}};
 }
 export function rollDay(){if(S.day.d!==today()){S.day={d:today(),visits:[],walk:0,wins:0,quiz:0,claimed:[]};const y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();if(S.streak.last!==today()&&S.streak.last!==yd)S.streak.n=0}}
@@ -58,6 +59,8 @@ export function normalize(d){
  o.posts=(Array.isArray(o.posts)?o.posts:[]).filter(p=>p&&PL[p.pl]&&typeof p.t==='string'&&['wait','ok','rej'].includes(p.st)).map(p=>({...p,t:p.t.slice(0,220),img:typeof p.img==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(p.img)?p.img:null}));
  o.buffs=(Array.isArray(o.buffs)?o.buffs:[]).filter(b=>b&&['xp','tower'].includes(b.k)&&Number.isFinite(b.m)&&b.m>0&&Number.isFinite(b.end));
  o.badges=(Array.isArray(o.badges)?o.badges:[]).filter(k=>BADGE_IDS.includes(k));
+ o.notifs=(Array.isArray(o.notifs)?o.notifs:[]).filter(n=>n&&typeof n.t==='string'&&n.t.trim()&&Number.isFinite(n.at))
+  .map(n=>({t:n.t.slice(0,300),k:['ok','warn','error','info'].includes(n.k)?n.k:'info',at:n.at,read:!!n.read})).slice(0,40);
  o.menuSubscription=obj(d.menuSubscription);
  o.menuSubscription.periods=Array.isArray(o.menuSubscription.periods)?o.menuSubscription.periods:[];
  o.menuSubscription.invoices=Array.isArray(o.menuSubscription.invoices)?o.menuSubscription.invoices:[];

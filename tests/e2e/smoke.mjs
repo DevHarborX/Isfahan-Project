@@ -166,6 +166,50 @@ async function run() {
       assert.equal((await readSave(page)).name, "کاشف تست");
     });
 
+    await step("notification center: toast bar, HUD bell badge and history sheet", async () => {
+      const unread = () => page.evaluate((key) => (JSON.parse(localStorage.getItem(key) || "{}").notifs || []).filter((n) => !n.read).length, SAVE_KEY);
+      assert.equal(await page.locator("#hudBell .badge").isHidden(), true, "badge starts hidden without unread notifications");
+      await page.evaluate(() => window.IsfahanApp.toast("اعلان آزمایشی مرکز اعلان", "ok"));
+      await page.evaluate(() => window.IsfahanApp.toast("یک هشدار طولانی‌تر برای بررسی شکستن خطوط نوار اعلان و اینکه هرگز از کادر بیرون نزند.", "warn"));
+      await page.locator("#toasts .toast.warn .t-x").waitFor({ state: "visible" });
+      const geometry = await page.evaluate(() => {
+        const box = document.querySelector("#toasts").getBoundingClientRect();
+        const items = [...document.querySelectorAll("#toasts .toast")].map((el) => el.getBoundingClientRect());
+        return {
+          viewport: innerWidth,
+          boxLeft: box.left,
+          boxRight: box.right,
+          overflow: items.filter((r) => r.left < -0.5 || r.right > innerWidth + 0.5).length,
+          heights: items.map((r) => Math.round(r.height)),
+          bellVisible: !!document.querySelector("#hudBell")?.offsetParent,
+        };
+      });
+      assert.ok(geometry.bellVisible, "the HUD bell must be reachable on mobile");
+      assert.equal(geometry.overflow, 0, `toasts must stay inside the viewport: ${JSON.stringify(geometry)}`);
+      assert.ok(geometry.heights.every((h) => h > 24), "toast height must follow its wrapped text");
+      assert.equal(await unread(), 2, "both toasts are recorded as unread history entries");
+      assert.equal(await page.locator("#hudBell .badge").isVisible(), true);
+      assert.equal(await page.locator("#hudBell .badge").textContent(), "۲");
+
+      await page.locator("#hudBell").click();
+      await page.locator("#layer .overlay .notif").first().waitFor({ state: "visible" });
+      assert.equal(await page.locator("#layer .overlay .notif").count(), 2);
+      assert.equal(await page.locator("#layer .overlay .notif.unread").count(), 2, "fresh items stay highlighted while opening");
+      assert.equal(await unread(), 0, "opening the center marks everything as read");
+      assert.equal(await page.locator("#hudBell .badge").isHidden(), true);
+      await page.locator('#layer .overlay [data-mact="1"]').click();
+      await page.waitForSelector("#layer .overlay", { state: "detached" });
+      // History survives a reload and can be cleared from the sheet.
+      await page.reload({ waitUntil: "networkidle" });
+      await page.waitForSelector("#scr-home:not([hidden])");
+      assert.ok((await readSave(page)).notifs.length >= 2, "history persists across reloads");
+      await page.locator("#hudBell").click();
+      await page.locator('#layer .overlay [data-mact="0"]').click();
+      await page.waitForTimeout(100);
+      assert.equal((await readSave(page)).notifs.length, 0, "clear-all empties the history");
+      assert.equal(await page.locator("#hudBell .badge").isHidden(), true);
+    });
+
     await step("city map renders 20 pins and base renders 10 buildings / 236 shared tree instances", async () => {
       await page.click('.tab[data-tab="city"]');
       await page.waitForTimeout(200);
